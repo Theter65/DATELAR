@@ -14,34 +14,48 @@ import {
   Layers,
 } from "lucide-react";
 
-// Imágenes dinámicas para Sentinel Drive (buses, flotas, autos y telemetría)
+// Imágenes dinámicas para SENTNLDRIVE (buses, flotas, autos y telemetría)
 const SENTINEL_IMAGES = [
-  "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=2000&q=80",
-  "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=2000&q=80",
-  "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=80",
-  "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=2000&q=80",
+  "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1600&q=80",
+  "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1600&q=80",
+  "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80",
+  "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1600&q=80",
+  "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1600&q=80",
+  "https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=1600&q=80",
 ];
 
-// Imágenes dinámicas para Datelar Access (eventos, instituciones, discotecas y accesos)
+// Imágenes dinámicas para Datelar Access (fiestas, bodas, gimnasios, tiendas y locales)
 const ACCESS_IMAGES = [
-  "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=2000&q=80",
-  "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2000&q=80",
-  "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=2000&q=80",
-  "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=2000&q=80",
+  "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1600&q=80", // Conciertos y festivales
+  "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80", // Bodas y celebraciones
+  "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=80", // Gimnasios y clubes deportivos
+  "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80", // Tiendas y locales comerciales
+  "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1600&q=80", // Fiestas y discotecas
+  "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80", // Torniquetes institucionales
+];
+
+// Imágenes dinámicas para Hardware & IoT a medida
+const HARDWARE_IMAGES = [
+  "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1600&q=80", // Automatización industrial
+  "https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=1600&q=80", // Circuitos electrónicos y microcontroladores
+  "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1600&q=80", // Sensores IoT en fábrica
+  "https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=1600&q=80", // PCB de alta precisión
+  "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1600&q=80", // Equipos industriales
 ];
 
 export function Products() {
   return (
     <div className="w-full">
-      {/* 1. SENTINEL DRIVE */}
+      {/* 1. SENTNLDRIVE (Se desliza hacia la IZQUIERDA) */}
       <section
         id="sentnldrive"
         className="relative flex min-h-[90vh] w-full flex-col justify-center px-6 md:px-12 py-24 starlink-border-t overflow-hidden"
       >
-        {/* Fondo dinámico adaptable a modo claro y modo oscuro */}
+        {/* Fondo dinámico deslizándose hacia la izquierda */}
         <BackgroundSlideshow
           images={SENTINEL_IMAGES}
-          intervalMs={6000}
+          direction="left"
+          speedSeconds={65}
           overlayClassName="bg-white/90 dark:bg-black/85 backdrop-blur-[2px]"
         />
 
@@ -60,7 +74,7 @@ export function Products() {
               SENTNLDRIVE
             </h2>
 
-            {/* Capacidades reales de SENTNLDRIVE (sin texto excesivo) */}
+            {/* Capacidades reales de SENTNLDRIVE */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 max-w-xl">
               <div className="border border-neutral-200 dark:border-white/15 p-4 bg-white/95 dark:bg-neutral-950/90 shadow-sm flex items-center gap-3.5">
                 <MapPin className="h-5 w-5 text-neutral-900 dark:text-white shrink-0" />
@@ -141,15 +155,16 @@ export function Products() {
         </div>
       </section>
 
-      {/* 2. DATELAR ACCESS */}
+      {/* 2. DATELAR ACCESS (Se desliza hacia la DERECHA) */}
       <section
         id="accesos-qr"
         className="relative flex min-h-[90vh] w-full flex-col justify-center px-6 md:px-12 py-24 starlink-border-t overflow-hidden"
       >
-        {/* Fondo dinámico adaptable a modo claro y modo oscuro */}
+        {/* Fondo dinámico deslizándose hacia la derecha con fiestas, bodas, gimnasios y locales */}
         <BackgroundSlideshow
           images={ACCESS_IMAGES}
-          intervalMs={6000}
+          direction="right"
+          speedSeconds={65}
           overlayClassName="bg-white/90 dark:bg-black/85 backdrop-blur-[2px]"
         />
 
@@ -245,19 +260,27 @@ export function Products() {
               </div>
 
               <div className="text-[10px] font-mono text-neutral-500 text-center pt-2">
-                APTO PARA EVENTOS &middot; INSTITUCIONES &middot; DISCOTECAS
+                FIESTAS &middot; BODAS &middot; GIMNASIOS &middot; TIENDAS &middot; LOCALES
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. HARDWARE & IOT (Texto conciso y directo) */}
+      {/* 3. HARDWARE & IOT (Se desliza hacia la IZQUIERDA) */}
       <section
         id="hardware-iot"
-        className="relative flex min-h-[75vh] w-full flex-col justify-center px-6 md:px-12 py-24 starlink-border-t"
+        className="relative flex min-h-[75vh] w-full flex-col justify-center px-6 md:px-12 py-24 starlink-border-t overflow-hidden"
       >
-        <div className="max-w-3xl space-y-4">
+        {/* Fondo dinámico deslizándose hacia la izquierda con equipos electrónicos e IoT industrial */}
+        <BackgroundSlideshow
+          images={HARDWARE_IMAGES}
+          direction="left"
+          speedSeconds={65}
+          overlayClassName="bg-white/90 dark:bg-black/85 backdrop-blur-[2px]"
+        />
+
+        <div className="max-w-3xl space-y-4 relative z-10">
           <span className="text-[11px] font-semibold tracking-[0.25em] text-neutral-500 uppercase">
             03 &middot; Dispositivos a Medida
           </span>
@@ -271,8 +294,8 @@ export function Products() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-8">
-          <div className="border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 p-5 space-y-2">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-8 relative z-10">
+          <div className="border border-neutral-200 dark:border-white/10 bg-neutral-50/95 dark:bg-neutral-950/90 backdrop-blur-sm p-5 space-y-2 shadow-sm">
             <Cpu className="h-5 w-5 text-neutral-900 dark:text-white" />
             <h3 className="text-sm font-semibold text-neutral-900 dark:text-white uppercase tracking-wider">Supervisión Remota</h3>
             <p className="text-xs text-neutral-600 dark:text-neutral-400">
@@ -280,7 +303,7 @@ export function Products() {
             </p>
           </div>
 
-          <div className="border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 p-5 space-y-2">
+          <div className="border border-neutral-200 dark:border-white/10 bg-neutral-50/95 dark:bg-neutral-950/90 backdrop-blur-sm p-5 space-y-2 shadow-sm">
             <Activity className="h-5 w-5 text-neutral-900 dark:text-white" />
             <h3 className="text-sm font-semibold text-neutral-900 dark:text-white uppercase tracking-wider">Alertas Tempranas</h3>
             <p className="text-xs text-neutral-600 dark:text-neutral-400">
@@ -288,7 +311,7 @@ export function Products() {
             </p>
           </div>
 
-          <div className="border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 p-5 space-y-2">
+          <div className="border border-neutral-200 dark:border-white/10 bg-neutral-50/95 dark:bg-neutral-950/90 backdrop-blur-sm p-5 space-y-2 shadow-sm">
             <Layers className="h-5 w-5 text-neutral-900 dark:text-white" />
             <h3 className="text-sm font-semibold text-neutral-900 dark:text-white uppercase tracking-wider">Equipos Autónomos</h3>
             <p className="text-xs text-neutral-600 dark:text-neutral-400">
@@ -297,7 +320,7 @@ export function Products() {
           </div>
         </div>
 
-        <div className="pt-8">
+        <div className="pt-8 relative z-10">
           <a
             href="#contacto"
             className="inline-block border border-neutral-300 dark:border-white/40 bg-transparent px-7 py-3 text-xs font-semibold tracking-[0.18em] text-neutral-900 dark:text-white transition hover:bg-neutral-900 hover:text-white dark:hover:bg-white dark:hover:text-black uppercase"

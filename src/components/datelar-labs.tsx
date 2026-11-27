@@ -3,6 +3,15 @@
 import { useState } from "react";
 import { ArrowUpRight, Code2, X, ExternalLink, ShieldCheck, Music, Radio, Terminal } from "lucide-react";
 import { APP_LINKS } from "@/config/links";
+import { BackgroundSlideshow } from "./background-slideshow";
+
+const LABS_IMAGES = [
+  "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&q=80", // Código fuente e ingeniería de software
+  "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1600&q=80", // Interfaces móviles y diseño de apps
+  "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1600&q=80", // Audio, música y espectro sonoro
+  "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1600&q=80", // Redes de datos y telecomunicaciones
+  "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1600&q=80", // Prototipado y diseño de productos digitales
+];
 
 interface LabProject {
   id: string;
@@ -114,103 +123,113 @@ export function DatelarLabs() {
   return (
     <section
       id="datelar-labs"
-      className="relative flex min-h-[85vh] w-full flex-col justify-center px-6 md:px-12 py-24 starlink-border-t"
+      className="relative flex min-h-[85vh] w-full flex-col justify-center px-6 md:px-12 py-24 starlink-border-t overflow-hidden"
     >
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12">
-        <div className="space-y-4 max-w-2xl">
-          <span className="text-[11px] font-semibold tracking-[0.25em] text-neutral-500 uppercase">
-            04 &middot; Innovación & Software
-          </span>
+      {/* Fondo dinámico deslizándose hacia la derecha */}
+      <BackgroundSlideshow
+        images={LABS_IMAGES}
+        direction="right"
+        speedSeconds={65}
+        overlayClassName="bg-white/90 dark:bg-black/85 backdrop-blur-[2px]"
+      />
 
-          <h2 className="text-3xl font-medium tracking-tight text-neutral-900 dark:text-white sm:text-5xl lg:text-6xl">
-            DATELAR LABS
-          </h2>
+      <div className="relative z-10 w-full">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12">
+          <div className="space-y-4 max-w-2xl">
+            <span className="text-[11px] font-semibold tracking-[0.25em] text-neutral-500 uppercase">
+              04 &middot; Innovación & Software
+            </span>
 
-          <p className="text-base text-neutral-600 dark:text-neutral-300 font-normal leading-relaxed">
-            Laboratorio de innovación tecnológica de Datelar. Desarrollamos plataformas y utilidades digitales orientadas a resolver necesidades operativas.
-          </p>
-        </div>
+            <h2 className="text-3xl font-medium tracking-tight text-neutral-900 dark:text-white sm:text-5xl lg:text-6xl">
+              DATELAR LABS
+            </h2>
 
-        <div>
-          <a
-            href="#contacto"
-            className="inline-flex items-center gap-2 border border-neutral-300 dark:border-white/30 bg-transparent px-5 py-2.5 text-xs font-medium tracking-[0.15em] text-neutral-900 dark:text-white transition hover:bg-neutral-900 hover:text-white dark:hover:bg-white dark:hover:text-black uppercase"
-          >
-            <Code2 className="h-4 w-4" />
-            <span>SOLICITAR INFORMACIÓN</span>
-            <ArrowUpRight className="h-3 w-3" />
-          </a>
-        </div>
-      </div>
-
-      {/* Grid de Proyectos */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {projects.map((item) => {
-          const Icon = item.icon;
-          return (
-            <div
-              key={item.id}
-              className="border border-neutral-200 dark:border-white/10 bg-white dark:bg-neutral-950 p-6 sm:p-8 flex flex-col justify-between hover:border-neutral-400 dark:hover:border-white/20 transition shadow-sm group"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between font-mono text-[10px] text-neutral-500 tracking-wider">
-                  <span>{item.category}</span>
-                  <span className="text-neutral-700 dark:text-neutral-400 border border-neutral-200 dark:border-white/10 px-1.5 py-0.5 bg-neutral-50 dark:bg-transparent">
-                    {item.tag}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <Icon className="h-5 w-5 text-neutral-700 dark:text-white/70 group-hover:text-black dark:group-hover:text-white transition" />
-                  <h3 className="text-2xl font-medium text-neutral-900 dark:text-white tracking-wide">
-                    {item.title}
-                  </h3>
-                </div>
-
-                <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed font-sans">
-                  {item.desc}
-                </p>
-              </div>
-
-              <div className="pt-6 mt-6 border-t border-neutral-100 dark:border-white/5 flex items-center justify-between font-mono text-[11px]">
-                <span className="text-neutral-500 text-[10px] uppercase">{item.authorTag}</span>
-
-                {item.id === "access" ? (
-                  <a
-                    href={APP_LINKS.access}
-                    className="text-neutral-900 dark:text-white hover:underline transition flex items-center gap-1 font-sans text-xs font-semibold"
-                  >
-                    <span>Abrir Portal</span>
-                    <ArrowUpRight className="h-3 w-3" />
-                  </a>
-                ) : (
-                  <button
-                    onClick={() => setSelectedProject(item)}
-                    className="text-neutral-900 dark:text-white hover:underline transition flex items-center gap-1 font-sans text-xs font-semibold"
-                  >
-                    <span>Abrir Portal</span>
-                    <ArrowUpRight className="h-3 w-3" />
-                  </button>
-                )}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Attribution oficial requerida */}
-      <div className="mt-12 border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-neutral-950 p-6 sm:p-8 shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono text-xs">
-          <div>
-            <div className="text-neutral-900 dark:text-white font-medium text-sm tracking-wide uppercase">
-              DIVISIÓN DE DATELAR LABS CREADA POR GERARDO GONZA
-            </div>
-            <div className="text-neutral-600 dark:text-neutral-400 text-xs mt-1 font-sans">
-              Espacio dedicado a la creación y desarrollo de plataformas digitales y aplicaciones prácticas dentro de Datelar.
-            </div>
+            <p className="text-base text-neutral-600 dark:text-neutral-300 font-normal leading-relaxed">
+              Laboratorio de innovación tecnológica de Datelar. Desarrollamos plataformas y utilidades digitales orientadas a resolver necesidades operativas.
+            </p>
           </div>
-          <div className="text-neutral-500 text-[10px] tracking-widest uppercase sm:text-right whitespace-nowrap">
-            DATELAR LABS // INNOVACIÓN
+
+          <div>
+            <a
+              href="#contacto"
+              className="inline-flex items-center gap-2 border border-neutral-300 dark:border-white/30 bg-transparent px-5 py-2.5 text-xs font-medium tracking-[0.15em] text-neutral-900 dark:text-white transition hover:bg-neutral-900 hover:text-white dark:hover:bg-white dark:hover:text-black uppercase"
+            >
+              <Code2 className="h-4 w-4" />
+              <span>SOLICITAR INFORMACIÓN</span>
+              <ArrowUpRight className="h-3 w-3" />
+            </a>
+          </div>
+        </div>
+
+        {/* Grid de Proyectos */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {projects.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.id}
+                className="border border-neutral-200 dark:border-white/10 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm p-6 sm:p-8 flex flex-col justify-between hover:border-neutral-400 dark:hover:border-white/20 transition shadow-sm group"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between font-mono text-[10px] text-neutral-500 tracking-wider">
+                    <span>{item.category}</span>
+                    <span className="text-neutral-700 dark:text-neutral-400 border border-neutral-200 dark:border-white/10 px-1.5 py-0.5 bg-neutral-50 dark:bg-transparent">
+                      {item.tag}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <Icon className="h-5 w-5 text-neutral-700 dark:text-white/70 group-hover:text-black dark:group-hover:text-white transition" />
+                    <h3 className="text-2xl font-medium text-neutral-900 dark:text-white tracking-wide">
+                      {item.title}
+                    </h3>
+                  </div>
+
+                  <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed font-sans">
+                    {item.desc}
+                  </p>
+                </div>
+
+                <div className="pt-6 mt-6 border-t border-neutral-100 dark:border-white/5 flex items-center justify-between font-mono text-[11px]">
+                  <span className="text-neutral-500 text-[10px] uppercase">{item.authorTag}</span>
+
+                  {item.id === "access" ? (
+                    <a
+                      href={APP_LINKS.access}
+                      className="text-neutral-900 dark:text-white hover:underline transition flex items-center gap-1 font-sans text-xs font-semibold"
+                    >
+                      <span>Abrir Portal</span>
+                      <ArrowUpRight className="h-3 w-3" />
+                    </a>
+                  ) : (
+                    <button
+                      onClick={() => setSelectedProject(item)}
+                      className="text-neutral-900 dark:text-white hover:underline transition flex items-center gap-1 font-sans text-xs font-semibold"
+                    >
+                      <span>Abrir Portal</span>
+                      <ArrowUpRight className="h-3 w-3" />
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Attribution oficial requerida */}
+        <div className="mt-12 border border-neutral-200 dark:border-white/15 bg-neutral-50/95 dark:bg-neutral-950/90 backdrop-blur-sm p-6 sm:p-8 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono text-xs">
+            <div>
+              <div className="text-neutral-900 dark:text-white font-medium text-sm tracking-wide uppercase">
+                DIVISIÓN DE DATELAR LABS CREADA POR GERARDO GONZA
+              </div>
+              <div className="text-neutral-600 dark:text-neutral-400 text-xs mt-1 font-sans">
+                Espacio dedicado a la creación y desarrollo de plataformas digitales y aplicaciones prácticas dentro de Datelar.
+              </div>
+            </div>
+            <div className="text-neutral-500 text-[10px] tracking-widest uppercase sm:text-right whitespace-nowrap">
+              DATELAR LABS // INNOVACIÓN
+            </div>
           </div>
         </div>
       </div>

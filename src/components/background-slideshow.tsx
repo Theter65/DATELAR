@@ -1,53 +1,52 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 interface BackgroundSlideshowProps {
   images: string[];
-  intervalMs?: number;
+  direction?: "left" | "right";
+  speedSeconds?: number;
   overlayClassName?: string;
 }
 
 export function BackgroundSlideshow({
   images,
-  intervalMs = 6000,
-  overlayClassName = "bg-neutral-950/80 dark:bg-black/85 backdrop-blur-[2px]",
+  direction = "left",
+  speedSeconds = 65,
+  overlayClassName = "bg-white/90 dark:bg-black/85 backdrop-blur-[2px]",
 }: BackgroundSlideshowProps) {
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  useEffect(() => {
-    if (!images || images.length <= 1) return;
-
-    const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % images.length);
-    }, intervalMs);
-
-    return () => clearInterval(timer);
-  }, [images, intervalMs]);
-
   if (!images || images.length === 0) return null;
+
+  // Duplicamos el arreglo para asegurar desplazamiento infinito continuo sin saltos
+  const repeatedImages = [...images, ...images, ...images];
+  const animationClass = direction === "right" ? "animate-slide-track-right" : "animate-slide-track-left";
 
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10 select-none">
-      {images.map((src, index) => (
-        <div
-          key={src}
-          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-            index === currentIndex ? "opacity-100" : "opacity-0"
-          }`}
-        >
-          {/* Usamos img para máxima compatibilidad con URLs externas e internas */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={src}
-            alt=""
-            className="w-full h-full object-cover scale-105 motion-safe:animate-pulse-slow"
-            loading={index === 0 ? "eager" : "lazy"}
-          />
-        </div>
-      ))}
+      {/* Pista continua de imágenes deslizantes */}
+      <div
+        className={`h-full items-center py-6 flex ${animationClass}`}
+        style={{ animationDuration: `${speedSeconds}s` }}
+      >
+        {repeatedImages.map((src, index) => (
+          <div
+            key={`${src}-${index}`}
+            className="shrink-0 h-[85%] w-[320px] sm:w-[480px] md:w-[620px] mx-2 sm:mx-3 overflow-hidden rounded-lg border border-neutral-300/30 dark:border-white/10"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={src}
+              alt=""
+              className="w-full h-full object-cover opacity-35 dark:opacity-25 filter blur-[0.6px] grayscale-[20%]"
+              loading={index < 4 ? "eager" : "lazy"}
+            />
+          </div>
+        ))}
+      </div>
 
-      {/* Capa de contraste para asegurar 100% de legibilidad de los textos */}
+      {/* Degradado lateral sutil para bordes limpios */}
+      <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-white dark:from-black to-transparent pointer-events-none" />
+      <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-white dark:from-black to-transparent pointer-events-none" />
+
+      {/* Capa de contraste y difuminado para legibilidad total del texto */}
       <div className={`absolute inset-0 ${overlayClassName}`} />
     </div>
   );

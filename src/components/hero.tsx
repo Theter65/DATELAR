@@ -3,19 +3,22 @@ import { APP_LINKS } from "@/config/links";
 import { BackgroundSlideshow } from "./background-slideshow";
 
 const HERO_IMAGES = [
-  "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2000&q=80",
-  "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=2000&q=80",
-  "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=2000&q=80",
+  "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80",
+  "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=80",
+  "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1600&q=80",
+  "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80",
+  "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1600&q=80",
 ];
 
 export function Hero() {
   return (
     <section className="relative flex min-h-screen w-full flex-col justify-between pt-28 pb-12 px-6 md:px-12 overflow-hidden">
-      {/* Fondo dinámico de imágenes de tecnología y soluciones */}
+      {/* Fondo dinámico deslizándose hacia la derecha */}
       <BackgroundSlideshow
         images={HERO_IMAGES}
-        intervalMs={6000}
-        overlayClassName="bg-white/85 dark:bg-black/85 backdrop-blur-[1px]"
+        direction="right"
+        speedSeconds={70}
+        overlayClassName="bg-white/85 dark:bg-black/85 backdrop-blur-[2px]"
       />
 
       {/* Top spacing */}
