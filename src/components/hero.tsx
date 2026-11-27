@@ -3,11 +3,11 @@ import { APP_LINKS } from "@/config/links";
 import { BackgroundSlideshow } from "./background-slideshow";
 
 const HERO_IMAGES = [
+  "/backgrounds/hero-tech.jpg",
+  "/backgrounds/hero-tech-alt.jpg",
   "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80",
   "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=80",
   "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1600&q=80",
-  "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80",
-  "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1600&q=80",
 ];
 
 export function Hero() {

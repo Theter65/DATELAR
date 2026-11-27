@@ -6,11 +6,11 @@ import { APP_LINKS } from "@/config/links";
 import { BackgroundSlideshow } from "./background-slideshow";
 
 const LABS_IMAGES = [
+  "/backgrounds/labs-software.jpg",
   "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&q=80", // Código fuente e ingeniería de software
   "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1600&q=80", // Interfaces móviles y diseño de apps
   "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1600&q=80", // Audio, música y espectro sonoro
   "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1600&q=80", // Redes de datos y telecomunicaciones
-  "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1600&q=80", // Prototipado y diseño de productos digitales
 ];
 
 interface LabProject {

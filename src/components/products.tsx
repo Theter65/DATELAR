@@ -16,31 +16,30 @@ import {
 
 // Imágenes dinámicas para SENTNLDRIVE (buses, flotas, autos y telemetría)
 const SENTINEL_IMAGES = [
+  "/backgrounds/sentnldrive-fleet.jpg",
   "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1600&q=80",
   "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1600&q=80",
   "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80",
-  "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1600&q=80",
   "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1600&q=80",
-  "https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=1600&q=80",
 ];
 
 // Imágenes dinámicas para Datelar Access (fiestas, bodas, gimnasios, tiendas y locales)
 const ACCESS_IMAGES = [
+  "/backgrounds/access-events.jpg",
+  "/backgrounds/access-events-alt.jpg",
   "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1600&q=80", // Conciertos y festivales
   "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80", // Bodas y celebraciones
   "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=80", // Gimnasios y clubes deportivos
   "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80", // Tiendas y locales comerciales
-  "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1600&q=80", // Fiestas y discotecas
-  "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80", // Torniquetes institucionales
 ];
 
 // Imágenes dinámicas para Hardware & IoT a medida
 const HARDWARE_IMAGES = [
+  "/backgrounds/hardware-iot.jpg",
+  "/backgrounds/hardware-iot-alt.jpg",
   "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1600&q=80", // Automatización industrial
   "https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=1600&q=80", // Circuitos electrónicos y microcontroladores
-  "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1600&q=80", // Sensores IoT en fábrica
   "https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=1600&q=80", // PCB de alta precisión
-  "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1600&q=80", // Equipos industriales
 ];
 
 export function Products() {
