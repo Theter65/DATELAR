@@ -11,7 +11,7 @@ export function BackgroundSlideshow({
   images,
   direction = "left",
   speedSeconds = 60,
-  overlayClassName = "bg-gradient-to-r from-white/90 via-white/75 to-white/40 dark:from-black/88 dark:via-black/65 dark:to-black/30",
+  overlayClassName = "bg-gradient-to-r from-white/92 via-white/78 to-white/45 dark:from-black/90 dark:via-black/70 dark:to-black/35",
 }: BackgroundSlideshowProps) {
   if (!images || images.length === 0) return null;
 
@@ -28,7 +28,7 @@ export function BackgroundSlideshow({
 
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 select-none">
-      {/* Pista continua de imágenes deslizantes */}
+      {/* Pista continua de imágenes deslizantes rectangulares panorámicas */}
       <div
         className={`h-full items-center py-6 flex ${animationClass}`}
         style={{ animationDuration: `${speedSeconds}s` }}
@@ -36,7 +36,7 @@ export function BackgroundSlideshow({
         {trackImages.map((src, index) => (
           <div
             key={`${src}-${index}`}
-            className="shrink-0 h-[80%] sm:h-[86%] w-[300px] sm:w-[480px] md:w-[640px] lg:w-[740px] mx-3 sm:mx-4 overflow-hidden rounded-xl border border-neutral-300/40 dark:border-white/15 shadow-2xl bg-neutral-900/40"
+            className="shrink-0 h-[64%] sm:h-[70%] md:h-[75%] max-h-[500px] w-[360px] sm:w-[560px] md:w-[760px] lg:w-[920px] xl:w-[1040px] mx-3 sm:mx-4 overflow-hidden rounded-2xl border border-neutral-300/40 dark:border-white/15 shadow-2xl bg-neutral-900/40"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

@@ -14,13 +14,13 @@ import {
   Layers,
 } from "lucide-react";
 
-// Imágenes dinámicas para SENTNLDRIVE (buses, flotas, autos y telemetría)
+// Imágenes dinámicas para SENTNLDRIVE (buses, camiones de carga, flotas comerciales y telemetría)
 const SENTINEL_IMAGES = [
   "/backgrounds/sentnldrive-fleet.jpg",
   "/backgrounds/sentnldrive-fleet-alt.jpg",
   "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1600&q=80",
   "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1600&q=80",
-  "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80",
+  "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1600&q=80", // Camión de carga y logística en autopista (sustituye al Porsche)
   "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1600&q=80",
 ];
 
@@ -51,12 +51,12 @@ export function Products() {
         id="sentnldrive"
         className="relative isolate flex min-h-[90vh] w-full flex-col justify-center px-6 md:px-12 py-24 starlink-border-t overflow-hidden"
       >
-        {/* Fondo dinámico deslizándose hacia la izquierda */}
+        {/* Fondo dinámico deslizándose hacia la izquierda con mayor opacidad/contraste para nitidez de letreros */}
         <BackgroundSlideshow
           images={SENTINEL_IMAGES}
           direction="left"
           speedSeconds={65}
-          overlayClassName="bg-gradient-to-r from-white/92 via-white/75 to-white/40 dark:from-black/88 dark:via-black/65 dark:to-black/30"
+          overlayClassName="bg-gradient-to-r from-white/96 via-white/88 to-white/60 dark:from-black/96 dark:via-black/85 dark:to-black/55"
         />
 
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center relative z-10">
