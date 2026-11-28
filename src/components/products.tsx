@@ -49,14 +49,14 @@ export function Products() {
       {/* 1. SENTNLDRIVE (Se desliza hacia la IZQUIERDA) */}
       <section
         id="sentnldrive"
-        className="relative flex min-h-[90vh] w-full flex-col justify-center px-6 md:px-12 py-24 starlink-border-t overflow-hidden"
+        className="relative isolate flex min-h-[90vh] w-full flex-col justify-center px-6 md:px-12 py-24 starlink-border-t overflow-hidden"
       >
         {/* Fondo dinámico deslizándose hacia la izquierda */}
         <BackgroundSlideshow
           images={SENTINEL_IMAGES}
           direction="left"
           speedSeconds={65}
-          overlayClassName="bg-gradient-to-r from-white/95 via-white/80 to-white/55 dark:from-black/92 dark:via-black/75 dark:to-black/40"
+          overlayClassName="bg-gradient-to-r from-white/92 via-white/75 to-white/40 dark:from-black/88 dark:via-black/65 dark:to-black/30"
         />
 
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center relative z-10">
@@ -158,14 +158,14 @@ export function Products() {
       {/* 2. DATELAR ACCESS (Se desliza hacia la DERECHA) */}
       <section
         id="accesos-qr"
-        className="relative flex min-h-[90vh] w-full flex-col justify-center px-6 md:px-12 py-24 starlink-border-t overflow-hidden"
+        className="relative isolate flex min-h-[90vh] w-full flex-col justify-center px-6 md:px-12 py-24 starlink-border-t overflow-hidden"
       >
         {/* Fondo dinámico deslizándose hacia la derecha con fiestas, bodas, gimnasios y locales */}
         <BackgroundSlideshow
           images={ACCESS_IMAGES}
           direction="right"
           speedSeconds={65}
-          overlayClassName="bg-gradient-to-r from-white/95 via-white/80 to-white/55 dark:from-black/92 dark:via-black/75 dark:to-black/40"
+          overlayClassName="bg-gradient-to-r from-white/92 via-white/75 to-white/40 dark:from-black/88 dark:via-black/65 dark:to-black/30"
         />
 
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center relative z-10">
@@ -270,14 +270,14 @@ export function Products() {
       {/* 3. HARDWARE & IOT (Se desliza hacia la IZQUIERDA) */}
       <section
         id="hardware-iot"
-        className="relative flex min-h-[75vh] w-full flex-col justify-center px-6 md:px-12 py-24 starlink-border-t overflow-hidden"
+        className="relative isolate flex min-h-[75vh] w-full flex-col justify-center px-6 md:px-12 py-24 starlink-border-t overflow-hidden"
       >
         {/* Fondo dinámico deslizándose hacia la izquierda con equipos electrónicos e IoT industrial */}
         <BackgroundSlideshow
           images={HARDWARE_IMAGES}
           direction="left"
           speedSeconds={65}
-          overlayClassName="bg-gradient-to-r from-white/95 via-white/80 to-white/55 dark:from-black/92 dark:via-black/75 dark:to-black/40"
+          overlayClassName="bg-gradient-to-r from-white/92 via-white/75 to-white/40 dark:from-black/88 dark:via-black/65 dark:to-black/30"
         />
 
         <div className="max-w-3xl space-y-4 relative z-10">

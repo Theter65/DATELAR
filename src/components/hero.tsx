@@ -12,20 +12,20 @@ const HERO_IMAGES = [
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-screen w-full flex-col justify-between pt-28 pb-12 px-6 md:px-12 overflow-hidden">
+    <section className="relative isolate flex min-h-screen w-full flex-col justify-between pt-28 pb-12 px-6 md:px-12 overflow-hidden">
       {/* Fondo dinámico deslizándose hacia la derecha */}
       <BackgroundSlideshow
         images={HERO_IMAGES}
         direction="right"
         speedSeconds={65}
-        overlayClassName="bg-gradient-to-r from-white/95 via-white/80 to-white/55 dark:from-black/92 dark:via-black/75 dark:to-black/40"
+        overlayClassName="bg-gradient-to-r from-white/92 via-white/75 to-white/40 dark:from-black/88 dark:via-black/65 dark:to-black/30"
       />
 
       {/* Top spacing */}
       <div className="w-full" />
 
       {/* Center / Main Hero Block */}
-      <div className="max-w-4xl space-y-6">
+      <div className="relative z-10 max-w-4xl space-y-6">
         <h1 className="text-4xl font-medium tracking-tight text-neutral-900 dark:text-white sm:text-6xl lg:text-7xl leading-[1.05]">
           Hardware y plataformas digitales de alta confiabilidad.
         </h1>
@@ -51,7 +51,7 @@ export function Hero() {
       </div>
 
       {/* Bottom Minimal Specs / Status Bar (Starlink style) */}
-      <div className="w-full pt-16">
+      <div className="relative z-10 w-full pt-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 starlink-border-t pt-8">
           <a href={APP_LINKS.sentnldrive} className="block group transition">
             <div className="text-xs font-medium tracking-[0.15em] text-neutral-500 uppercase group-hover:text-black dark:group-hover:text-neutral-300 transition">

@@ -11,7 +11,7 @@ export function BackgroundSlideshow({
   images,
   direction = "left",
   speedSeconds = 60,
-  overlayClassName = "bg-gradient-to-r from-white/95 via-white/80 to-white/55 dark:from-black/92 dark:via-black/75 dark:to-black/40",
+  overlayClassName = "bg-gradient-to-r from-white/90 via-white/75 to-white/40 dark:from-black/88 dark:via-black/65 dark:to-black/30",
 }: BackgroundSlideshowProps) {
   if (!images || images.length === 0) return null;
 
@@ -27,7 +27,7 @@ export function BackgroundSlideshow({
   const animationClass = direction === "right" ? "animate-slide-track-right" : "animate-slide-track-left";
 
   return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10 select-none">
+    <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 select-none">
       {/* Pista continua de imágenes deslizantes */}
       <div
         className={`h-full items-center py-6 flex ${animationClass}`}
@@ -36,13 +36,13 @@ export function BackgroundSlideshow({
         {trackImages.map((src, index) => (
           <div
             key={`${src}-${index}`}
-            className="shrink-0 h-[80%] sm:h-[86%] w-[300px] sm:w-[480px] md:w-[640px] lg:w-[740px] mx-3 sm:mx-4 overflow-hidden rounded-xl border border-neutral-300/40 dark:border-white/10 shadow-2xl bg-neutral-900/20"
+            className="shrink-0 h-[80%] sm:h-[86%] w-[300px] sm:w-[480px] md:w-[640px] lg:w-[740px] mx-3 sm:mx-4 overflow-hidden rounded-xl border border-neutral-300/40 dark:border-white/15 shadow-2xl bg-neutral-900/40"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={src}
               alt=""
-              className="w-full h-full object-cover opacity-85 dark:opacity-65 contrast-[1.05] brightness-95 dark:brightness-90 transition-opacity"
+              className="w-full h-full object-cover opacity-90 dark:opacity-75 contrast-[1.05] brightness-95 dark:brightness-95 transition-opacity"
               loading={index < 4 ? "eager" : "lazy"}
             />
           </div>
@@ -58,7 +58,7 @@ export function BackgroundSlideshow({
       <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white dark:from-black to-transparent pointer-events-none z-10" />
 
       {/* Capa de contraste y gradiente direccional para legibilidad total del texto */}
-      <div className={`absolute inset-0 ${overlayClassName}`} />
+      <div className={`absolute inset-0 ${overlayClassName} z-10`} />
     </div>
   );
 }

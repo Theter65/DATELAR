@@ -124,14 +124,14 @@ export function DatelarLabs() {
   return (
     <section
       id="datelar-labs"
-      className="relative flex min-h-[85vh] w-full flex-col justify-center px-6 md:px-12 py-24 starlink-border-t overflow-hidden"
+      className="relative isolate flex min-h-[85vh] w-full flex-col justify-center px-6 md:px-12 py-24 starlink-border-t overflow-hidden"
     >
       {/* Fondo dinámico deslizándose hacia la derecha */}
       <BackgroundSlideshow
         images={LABS_IMAGES}
         direction="right"
         speedSeconds={65}
-        overlayClassName="bg-gradient-to-b from-white/92 via-white/80 to-white/92 dark:from-black/90 dark:via-black/72 dark:to-black/90"
+        overlayClassName="bg-gradient-to-b from-white/90 via-white/75 to-white/90 dark:from-black/85 dark:via-black/60 dark:to-black/85"
       />
 
       <div className="relative z-10 w-full">
