@@ -10,7 +10,7 @@ interface BackgroundSlideshowProps {
 export function BackgroundSlideshow({
   images,
   direction = "left",
-  speedSeconds = 60,
+  speedSeconds = 110,
   overlayClassName = "bg-gradient-to-r from-white/92 via-white/78 to-white/45 dark:from-black/90 dark:via-black/70 dark:to-black/35",
 }: BackgroundSlideshowProps) {
   if (!images || images.length === 0) return null;

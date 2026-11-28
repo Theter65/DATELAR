@@ -125,13 +125,13 @@ html:not(.dark) .subtle-grid {
 .animate-slide-track-left {
   display: flex;
   width: max-content;
-  animation: slideLeft 65s linear infinite;
+  animation: slideLeft 110s linear infinite;
   will-change: transform;
 }
 
 .animate-slide-track-right {
   display: flex;
   width: max-content;
-  animation: slideRight 65s linear infinite;
+  animation: slideRight 110s linear infinite;
   will-change: transform;
 }

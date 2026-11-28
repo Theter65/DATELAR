@@ -55,7 +55,7 @@ export function Products() {
         <BackgroundSlideshow
           images={SENTINEL_IMAGES}
           direction="left"
-          speedSeconds={65}
+          speedSeconds={110}
           overlayClassName="bg-gradient-to-r from-white/96 via-white/88 to-white/60 dark:from-black/96 dark:via-black/85 dark:to-black/55"
         />
 
@@ -164,7 +164,7 @@ export function Products() {
         <BackgroundSlideshow
           images={ACCESS_IMAGES}
           direction="right"
-          speedSeconds={65}
+          speedSeconds={110}
           overlayClassName="bg-gradient-to-r from-white/92 via-white/75 to-white/40 dark:from-black/88 dark:via-black/65 dark:to-black/30"
         />
 
@@ -276,7 +276,7 @@ export function Products() {
         <BackgroundSlideshow
           images={HARDWARE_IMAGES}
           direction="left"
-          speedSeconds={65}
+          speedSeconds={110}
           overlayClassName="bg-gradient-to-r from-white/92 via-white/75 to-white/40 dark:from-black/88 dark:via-black/65 dark:to-black/30"
         />
 

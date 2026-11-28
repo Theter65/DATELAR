@@ -130,7 +130,7 @@ export function DatelarLabs() {
       <BackgroundSlideshow
         images={LABS_IMAGES}
         direction="right"
-        speedSeconds={65}
+        speedSeconds={110}
         overlayClassName="bg-gradient-to-b from-white/90 via-white/75 to-white/90 dark:from-black/85 dark:via-black/60 dark:to-black/85"
       />
 
