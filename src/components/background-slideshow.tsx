@@ -10,13 +10,20 @@ interface BackgroundSlideshowProps {
 export function BackgroundSlideshow({
   images,
   direction = "left",
-  speedSeconds = 65,
-  overlayClassName = "bg-white/90 dark:bg-black/85 backdrop-blur-[2px]",
+  speedSeconds = 60,
+  overlayClassName = "bg-gradient-to-r from-white/95 via-white/80 to-white/55 dark:from-black/92 dark:via-black/75 dark:to-black/40",
 }: BackgroundSlideshowProps) {
   if (!images || images.length === 0) return null;
 
-  // Duplicamos el arreglo para asegurar desplazamiento infinito continuo sin saltos
-  const repeatedImages = [...images, ...images, ...images];
+  // Aseguramos que la unidad base tenga al menos 4 imágenes para una cadencia visual fluida
+  let baseUnit = images;
+  while (baseUnit.length < 4) {
+    baseUnit = [...baseUnit, ...images];
+  }
+
+  // Duplicamos exactamente 2 veces la unidad base:
+  // Al desplazarse con @keyframes de 0% a -50%, la pista se mueve exactamente 1 unidad base y reinicia a 0% sin ningún salto visual.
+  const trackImages = [...baseUnit, ...baseUnit];
   const animationClass = direction === "right" ? "animate-slide-track-right" : "animate-slide-track-left";
 
   return (
@@ -26,16 +33,16 @@ export function BackgroundSlideshow({
         className={`h-full items-center py-6 flex ${animationClass}`}
         style={{ animationDuration: `${speedSeconds}s` }}
       >
-        {repeatedImages.map((src, index) => (
+        {trackImages.map((src, index) => (
           <div
             key={`${src}-${index}`}
-            className="shrink-0 h-[85%] w-[320px] sm:w-[480px] md:w-[620px] mx-2 sm:mx-3 overflow-hidden rounded-lg border border-neutral-300/30 dark:border-white/10"
+            className="shrink-0 h-[80%] sm:h-[86%] w-[300px] sm:w-[480px] md:w-[640px] lg:w-[740px] mx-3 sm:mx-4 overflow-hidden rounded-xl border border-neutral-300/40 dark:border-white/10 shadow-2xl bg-neutral-900/20"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={src}
               alt=""
-              className="w-full h-full object-cover opacity-35 dark:opacity-25 filter blur-[0.6px] grayscale-[20%]"
+              className="w-full h-full object-cover opacity-85 dark:opacity-65 contrast-[1.05] brightness-95 dark:brightness-90 transition-opacity"
               loading={index < 4 ? "eager" : "lazy"}
             />
           </div>
@@ -43,10 +50,14 @@ export function BackgroundSlideshow({
       </div>
 
       {/* Degradado lateral sutil para bordes limpios */}
-      <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-white dark:from-black to-transparent pointer-events-none" />
-      <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-white dark:from-black to-transparent pointer-events-none" />
+      <div className="absolute inset-y-0 left-0 w-24 sm:w-40 bg-gradient-to-r from-white dark:from-black to-transparent pointer-events-none z-10" />
+      <div className="absolute inset-y-0 right-0 w-24 sm:w-40 bg-gradient-to-l from-white dark:from-black to-transparent pointer-events-none z-10" />
 
-      {/* Capa de contraste y difuminado para legibilidad total del texto */}
+      {/* Degradados verticales superior e inferior para fundirse armónicamente entre secciones */}
+      <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white dark:from-black to-transparent pointer-events-none z-10" />
+      <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white dark:from-black to-transparent pointer-events-none z-10" />
+
+      {/* Capa de contraste y gradiente direccional para legibilidad total del texto */}
       <div className={`absolute inset-0 ${overlayClassName}`} />
     </div>
   );

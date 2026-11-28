@@ -17,8 +17,8 @@ export function Hero() {
       <BackgroundSlideshow
         images={HERO_IMAGES}
         direction="right"
-        speedSeconds={70}
-        overlayClassName="bg-white/85 dark:bg-black/85 backdrop-blur-[2px]"
+        speedSeconds={65}
+        overlayClassName="bg-gradient-to-r from-white/95 via-white/80 to-white/55 dark:from-black/92 dark:via-black/75 dark:to-black/40"
       />
 
       {/* Top spacing */}

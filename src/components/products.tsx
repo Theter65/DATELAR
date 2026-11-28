@@ -17,6 +17,7 @@ import {
 // Imágenes dinámicas para SENTNLDRIVE (buses, flotas, autos y telemetría)
 const SENTINEL_IMAGES = [
   "/backgrounds/sentnldrive-fleet.jpg",
+  "/backgrounds/sentnldrive-fleet-alt.jpg",
   "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1600&q=80",
   "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1600&q=80",
   "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80",
@@ -55,7 +56,7 @@ export function Products() {
           images={SENTINEL_IMAGES}
           direction="left"
           speedSeconds={65}
-          overlayClassName="bg-white/90 dark:bg-black/85 backdrop-blur-[2px]"
+          overlayClassName="bg-gradient-to-r from-white/95 via-white/80 to-white/55 dark:from-black/92 dark:via-black/75 dark:to-black/40"
         />
 
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center relative z-10">
@@ -164,7 +165,7 @@ export function Products() {
           images={ACCESS_IMAGES}
           direction="right"
           speedSeconds={65}
-          overlayClassName="bg-white/90 dark:bg-black/85 backdrop-blur-[2px]"
+          overlayClassName="bg-gradient-to-r from-white/95 via-white/80 to-white/55 dark:from-black/92 dark:via-black/75 dark:to-black/40"
         />
 
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center relative z-10">
@@ -276,7 +277,7 @@ export function Products() {
           images={HARDWARE_IMAGES}
           direction="left"
           speedSeconds={65}
-          overlayClassName="bg-white/90 dark:bg-black/85 backdrop-blur-[2px]"
+          overlayClassName="bg-gradient-to-r from-white/95 via-white/80 to-white/55 dark:from-black/92 dark:via-black/75 dark:to-black/40"
         />
 
         <div className="max-w-3xl space-y-4 relative z-10">

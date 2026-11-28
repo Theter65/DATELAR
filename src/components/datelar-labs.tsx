@@ -7,6 +7,7 @@ import { BackgroundSlideshow } from "./background-slideshow";
 
 const LABS_IMAGES = [
   "/backgrounds/labs-software.jpg",
+  "/backgrounds/labs-software-alt.jpg",
   "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&q=80", // Código fuente e ingeniería de software
   "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1600&q=80", // Interfaces móviles y diseño de apps
   "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1600&q=80", // Audio, música y espectro sonoro
@@ -130,7 +131,7 @@ export function DatelarLabs() {
         images={LABS_IMAGES}
         direction="right"
         speedSeconds={65}
-        overlayClassName="bg-white/90 dark:bg-black/85 backdrop-blur-[2px]"
+        overlayClassName="bg-gradient-to-b from-white/92 via-white/80 to-white/92 dark:from-black/90 dark:via-black/72 dark:to-black/90"
       />
 
       <div className="relative z-10 w-full">
