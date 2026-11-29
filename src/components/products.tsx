@@ -49,23 +49,23 @@ export function Products() {
       {/* 1. SENTNLDRIVE (Se desliza hacia la IZQUIERDA) */}
       <section
         id="sentnldrive"
-        className="relative isolate flex min-h-[90vh] w-full flex-col justify-center px-6 md:px-12 py-24 starlink-border-t overflow-hidden"
+        className="relative isolate flex min-h-0 lg:min-h-[90vh] w-full flex-col justify-center px-4 sm:px-6 md:px-12 py-16 sm:py-24 starlink-border-t overflow-hidden"
       >
         {/* Fondo dinámico deslizándose hacia la izquierda con mayor opacidad/contraste para nitidez de letreros */}
         <BackgroundSlideshow
           images={SENTINEL_IMAGES}
           direction="left"
           speedSeconds={110}
-          overlayClassName="bg-gradient-to-r from-white from-0% via-white via-55% to-white/20 to-100% dark:from-black dark:from-0% dark:via-black/92 dark:via-55% dark:to-black/35 dark:to-100%"
+          overlayClassName="bg-gradient-to-b from-white/95 via-white/90 to-white/85 lg:bg-gradient-to-r lg:from-white lg:from-0% lg:via-white lg:via-55% lg:to-white/20 lg:to-100% dark:from-black/95 dark:via-black/88 dark:to-black/82 dark:lg:from-black dark:lg:from-0% dark:lg:via-black/92 dark:lg:via-55% dark:lg:to-black/35 dark:lg:to-100%"
         />
 
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center relative z-10">
+        <div className="grid gap-10 lg:gap-12 lg:grid-cols-12 lg:items-center relative z-10">
           <div className="space-y-6 lg:col-span-7">
-            <div className="flex items-center gap-3">
-              <span className="text-[11px] font-semibold tracking-[0.25em] text-neutral-500 dark:text-neutral-400 uppercase">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] sm:tracking-[0.25em] text-neutral-500 dark:text-neutral-400 uppercase">
                 01 &middot; Telemetría Vehicular
               </span>
-              <span className="border border-neutral-300 dark:border-white/20 bg-neutral-100 dark:bg-white/5 px-2 py-0.5 text-[10px] font-mono tracking-wider text-neutral-800 dark:text-white">
+              <span className="border border-neutral-300 dark:border-white/20 bg-neutral-100 dark:bg-white/5 px-2 py-0.5 text-[10px] font-mono tracking-wider text-neutral-800 dark:text-white whitespace-nowrap">
                 FASE BETA
               </span>
             </div>
@@ -105,16 +105,16 @@ export function Products() {
               </div>
             </div>
 
-            <div className="pt-4 flex flex-wrap items-center gap-3">
+            <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <a
                 href={APP_LINKS.sentnldrive}
-                className="inline-block border border-neutral-900 bg-neutral-900 text-white hover:bg-neutral-800 dark:border-white dark:bg-white dark:text-black dark:hover:bg-neutral-200 px-7 py-3 text-xs font-semibold tracking-[0.18em] transition uppercase"
+                className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center border border-neutral-900 bg-neutral-900 text-white hover:bg-neutral-800 dark:border-white dark:bg-white dark:text-black dark:hover:bg-neutral-200 px-6 sm:px-7 py-3 text-xs font-semibold tracking-[0.18em] transition uppercase"
               >
                 INGRESAR A SENTNLDRIVE &rarr;
               </a>
               <a
                 href="#contacto"
-                className="inline-block border border-neutral-300 dark:border-white/30 bg-white/95 hover:bg-white dark:bg-neutral-900/80 dark:hover:bg-neutral-800 backdrop-blur-sm px-7 py-3 text-xs font-semibold tracking-[0.18em] text-neutral-900 dark:text-white transition uppercase"
+                className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center border border-neutral-300 dark:border-white/30 bg-white/95 hover:bg-white dark:bg-neutral-900/80 dark:hover:bg-neutral-800 backdrop-blur-sm px-6 sm:px-7 py-3 text-xs font-semibold tracking-[0.18em] text-neutral-900 dark:text-white transition uppercase"
               >
                 SOLICITAR ACCESO BETA
               </a>
@@ -158,23 +158,23 @@ export function Products() {
       {/* 2. DATELAR ACCESS (Se desliza hacia la DERECHA) */}
       <section
         id="accesos-qr"
-        className="relative isolate flex min-h-[90vh] w-full flex-col justify-center px-6 md:px-12 py-24 starlink-border-t overflow-hidden"
+        className="relative isolate flex min-h-0 lg:min-h-[90vh] w-full flex-col justify-center px-4 sm:px-6 md:px-12 py-16 sm:py-24 starlink-border-t overflow-hidden"
       >
         {/* Fondo dinámico deslizándose hacia la derecha con fiestas, bodas, gimnasios y locales */}
         <BackgroundSlideshow
           images={ACCESS_IMAGES}
           direction="right"
           speedSeconds={110}
-          overlayClassName="bg-gradient-to-r from-white from-0% via-white via-55% to-white/20 to-100% dark:from-black dark:from-0% dark:via-black/92 dark:via-55% dark:to-black/35 dark:to-100%"
+          overlayClassName="bg-gradient-to-b from-white/95 via-white/90 to-white/85 lg:bg-gradient-to-r lg:from-white lg:from-0% lg:via-white lg:via-55% lg:to-white/20 lg:to-100% dark:from-black/95 dark:via-black/88 dark:to-black/82 dark:lg:from-black dark:lg:from-0% dark:lg:via-black/92 dark:lg:via-55% dark:lg:to-black/35 dark:lg:to-100%"
         />
 
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center relative z-10">
+        <div className="grid gap-10 lg:gap-12 lg:grid-cols-12 lg:items-center relative z-10">
           <div className="space-y-6 lg:col-span-7">
-            <div className="flex items-center gap-3">
-              <span className="text-[11px] font-semibold tracking-[0.25em] text-neutral-500 dark:text-neutral-400 uppercase">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] sm:tracking-[0.25em] text-neutral-500 dark:text-neutral-400 uppercase">
                 02 &middot; Control de Accesos
               </span>
-              <span className="border border-neutral-300 dark:border-white/20 bg-neutral-100 dark:bg-white/5 px-2 py-0.5 text-[10px] font-mono tracking-wider text-neutral-800 dark:text-white">
+              <span className="border border-neutral-300 dark:border-white/20 bg-neutral-100 dark:bg-white/5 px-2 py-0.5 text-[10px] font-mono tracking-wider text-neutral-800 dark:text-white whitespace-nowrap">
                 PRODUCTO DE DATELAR LABS
               </span>
             </div>
@@ -206,16 +206,16 @@ export function Products() {
               </div>
             </div>
 
-            <div className="pt-4 flex flex-wrap items-center gap-3">
+            <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <a
                 href={APP_LINKS.access}
-                className="inline-block border-2 border-neutral-900 bg-neutral-900 text-white hover:bg-neutral-800 dark:border-white dark:bg-white dark:text-black dark:hover:bg-neutral-200 px-7 py-3 text-xs font-semibold tracking-[0.18em] transition uppercase"
+                className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center border-2 border-neutral-900 bg-neutral-900 text-white hover:bg-neutral-800 dark:border-white dark:bg-white dark:text-black dark:hover:bg-neutral-200 px-6 sm:px-7 py-3 text-xs font-semibold tracking-[0.18em] transition uppercase"
               >
                 INGRESAR A DATELAR ACCESS &rarr;
               </a>
               <a
                 href="#contacto"
-                className="inline-block border border-neutral-300 dark:border-white/40 bg-white/95 hover:bg-white dark:bg-neutral-900/80 dark:hover:bg-neutral-800 backdrop-blur-sm px-7 py-3 text-xs font-semibold tracking-[0.18em] text-neutral-900 dark:text-white transition uppercase"
+                className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center border border-neutral-300 dark:border-white/40 bg-white/95 hover:bg-white dark:bg-neutral-900/80 dark:hover:bg-neutral-800 backdrop-blur-sm px-6 sm:px-7 py-3 text-xs font-semibold tracking-[0.18em] text-neutral-900 dark:text-white transition uppercase"
               >
                 COTIZAR SERVICIO
               </a>
@@ -270,18 +270,18 @@ export function Products() {
       {/* 3. HARDWARE & IOT (Se desliza hacia la IZQUIERDA) */}
       <section
         id="hardware-iot"
-        className="relative isolate flex min-h-[75vh] w-full flex-col justify-center px-6 md:px-12 py-24 starlink-border-t overflow-hidden"
+        className="relative isolate flex min-h-0 lg:min-h-[75vh] w-full flex-col justify-center px-4 sm:px-6 md:px-12 py-16 sm:py-24 starlink-border-t overflow-hidden"
       >
         {/* Fondo dinámico deslizándose hacia la izquierda con equipos electrónicos e IoT industrial */}
         <BackgroundSlideshow
           images={HARDWARE_IMAGES}
           direction="left"
           speedSeconds={110}
-          overlayClassName="bg-gradient-to-r from-white from-0% via-white via-55% to-white/20 to-100% dark:from-black dark:from-0% dark:via-black/92 dark:via-55% dark:to-black/35 dark:to-100%"
+          overlayClassName="bg-gradient-to-b from-white/95 via-white/90 to-white/85 lg:bg-gradient-to-r lg:from-white lg:from-0% lg:via-white lg:via-55% lg:to-white/20 lg:to-100% dark:from-black/95 dark:via-black/88 dark:to-black/82 dark:lg:from-black dark:lg:from-0% dark:lg:via-black/92 dark:lg:via-55% dark:lg:to-black/35 dark:lg:to-100%"
         />
 
         <div className="max-w-3xl space-y-4 relative z-10">
-          <span className="text-[11px] font-semibold tracking-[0.25em] text-neutral-500 uppercase">
+          <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] sm:tracking-[0.25em] text-neutral-500 uppercase">
             03 &middot; Dispositivos a Medida
           </span>
 
@@ -323,7 +323,7 @@ export function Products() {
         <div className="pt-8 relative z-10">
           <a
             href="#contacto"
-            className="inline-block border border-neutral-300 dark:border-white/40 bg-white/95 hover:bg-white dark:bg-neutral-900/80 dark:hover:bg-neutral-800 backdrop-blur-sm px-7 py-3 text-xs font-semibold tracking-[0.18em] text-neutral-900 dark:text-white transition uppercase"
+            className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center border border-neutral-300 dark:border-white/40 bg-white/95 hover:bg-white dark:bg-neutral-900/80 dark:hover:bg-neutral-800 backdrop-blur-sm px-7 py-3 text-xs font-semibold tracking-[0.18em] text-neutral-900 dark:text-white transition uppercase"
           >
             SOLICITAR EQUIPO A MEDIDA
           </a>

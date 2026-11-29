@@ -20,7 +20,7 @@ export function Navbar() {
 
   return (
     <header className="fixed top-0 left-0 z-50 w-full bg-white/90 dark:bg-black/80 backdrop-blur-md starlink-border-b transition-colors">
-      <div className="flex h-16 w-full items-center justify-between px-6 md:px-12">
+      <div className="flex h-16 w-full items-center justify-between px-4 sm:px-6 md:px-12">
         <a href="#" className="transition opacity-90 hover:opacity-100">
           <BrandLogo size={24} />
         </a>
@@ -53,7 +53,7 @@ export function Navbar() {
           {/* Mobile menu trigger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="text-neutral-800 dark:text-white lg:hidden"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-neutral-800 dark:text-white lg:hidden transition hover:border-neutral-300 dark:hover:border-neutral-700"
             aria-label="Abrir menú"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -63,14 +63,14 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="h-screen w-full bg-white dark:bg-black px-6 py-8 lg:hidden transition-colors">
-          <div className="flex flex-col gap-6">
+        <div className="h-[calc(100dvh-4rem)] overflow-y-auto w-full bg-white dark:bg-black px-6 py-8 lg:hidden transition-colors border-t border-neutral-200 dark:border-white/10">
+          <div className="flex flex-col gap-3">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-sm font-medium tracking-[0.2em] text-neutral-800 dark:text-neutral-300 hover:text-black dark:hover:text-white"
+                className="min-h-[44px] flex items-center text-sm font-medium tracking-[0.2em] text-neutral-800 dark:text-neutral-300 hover:text-black dark:hover:text-white border-b border-neutral-100 dark:border-white/5 pb-2"
               >
                 {link.label}
               </a>
@@ -78,7 +78,7 @@ export function Navbar() {
             <a
               href="#contacto"
               onClick={() => setMobileMenuOpen(false)}
-              className="mt-4 inline-block text-center border border-neutral-900 bg-neutral-900 dark:border-white dark:bg-white py-3 text-xs font-semibold tracking-[0.2em] text-white dark:text-black uppercase"
+              className="mt-4 min-h-[48px] flex items-center justify-center text-center border border-neutral-900 bg-neutral-900 dark:border-white dark:bg-white py-3 text-xs font-semibold tracking-[0.2em] text-white dark:text-black uppercase"
             >
               CONTACTO DIRECTO
             </a>

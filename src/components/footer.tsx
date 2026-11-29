@@ -3,11 +3,11 @@ import { APP_LINKS } from "@/config/links";
 
 export function Footer() {
   return (
-    <footer className="w-full bg-neutral-50 dark:bg-black py-12 px-6 md:px-12 starlink-border-t transition-colors">
+    <footer className="w-full bg-neutral-50 dark:bg-black py-12 px-4 sm:px-6 md:px-12 starlink-border-t transition-colors">
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-neutral-200 dark:border-white/10">
         <BrandLogo size={22} />
 
-        <div className="flex flex-wrap gap-6 text-[11px] font-mono tracking-wider text-neutral-600 dark:text-neutral-400">
+        <div className="flex flex-wrap gap-x-5 gap-y-3 text-[11px] font-mono tracking-wider text-neutral-600 dark:text-neutral-400">
           <a href={APP_LINKS.sentnldrive} className="hover:text-black dark:hover:text-white transition">SENTNLDRIVE</a>
           <a href={APP_LINKS.access} className="hover:text-black dark:hover:text-white transition">DATELAR ACCESS</a>
           <a href="/#hardware-iot" className="hover:text-black dark:hover:text-white transition">HARDWARE & IOT</a>

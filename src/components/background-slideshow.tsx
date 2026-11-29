@@ -36,13 +36,13 @@ export function BackgroundSlideshow({
         {trackImages.map((src, index) => (
           <div
             key={`${src}-${index}`}
-            className="shrink-0 h-[88%] sm:h-[92%] md:h-[95%] w-[420px] sm:w-[620px] md:w-[860px] lg:w-[1100px] xl:w-[1260px] mx-3 sm:mx-4 overflow-hidden rounded-2xl sm:rounded-3xl border border-neutral-300/40 dark:border-white/15 shadow-2xl bg-neutral-900/40"
+            className="shrink-0 h-[92%] sm:h-[92%] md:h-[95%] w-[92vw] sm:w-[620px] md:w-[860px] lg:w-[1100px] xl:w-[1260px] mx-2 sm:mx-4 overflow-hidden rounded-xl sm:rounded-3xl border-0 sm:border sm:border-neutral-300/40 dark:sm:border-white/15 shadow-none sm:shadow-2xl bg-neutral-900/20 sm:bg-neutral-900/40"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={src}
               alt=""
-              className="w-full h-full object-cover opacity-90 dark:opacity-75 contrast-[1.05] brightness-95 dark:brightness-95 transition-opacity"
+              className="w-full h-full object-cover opacity-55 sm:opacity-90 dark:opacity-45 dark:sm:opacity-75 contrast-[1.05] brightness-95 dark:brightness-95 transition-opacity"
               loading={index < 4 ? "eager" : "lazy"}
             />
           </div>

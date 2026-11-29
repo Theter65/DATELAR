@@ -15,10 +15,10 @@ export function Founders() {
   ];
 
   return (
-    <section id="equipo" className="w-full px-6 md:px-12 py-24 starlink-border-t">
-      <div className="space-y-16">
+    <section id="equipo" className="w-full px-4 sm:px-6 md:px-12 py-16 sm:py-24 starlink-border-t">
+      <div className="space-y-10 sm:space-y-16">
         <div>
-          <span className="text-[11px] font-semibold tracking-[0.25em] text-neutral-500 uppercase">
+          <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] sm:tracking-[0.25em] text-neutral-500 uppercase">
             06 &middot; Liderazgo Técnico
           </span>
           <h2 className="text-3xl font-medium tracking-tight text-neutral-900 dark:text-white sm:text-5xl lg:text-6xl mt-3">
@@ -29,11 +29,11 @@ export function Founders() {
           </p>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="grid gap-6 sm:gap-8 md:grid-cols-2">
           {founders.map((f) => (
             <div
               key={f.name}
-              className="border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 p-8 sm:p-10 space-y-6 shadow-sm"
+              className="border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 p-6 sm:p-10 space-y-5 sm:space-y-6 shadow-sm"
             >
               <div>
                 <span className="text-[10px] font-mono tracking-widest text-neutral-500 uppercase">

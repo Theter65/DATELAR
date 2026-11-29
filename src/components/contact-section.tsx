@@ -18,11 +18,11 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contacto" className="w-full px-6 md:px-12 py-24 starlink-border-t">
-      <div className="grid gap-12 lg:grid-cols-12">
+    <section id="contacto" className="w-full px-4 sm:px-6 md:px-12 py-16 sm:py-24 starlink-border-t">
+      <div className="grid gap-10 lg:gap-12 lg:grid-cols-12">
         {/* Left Column: Direct Info */}
         <div className="space-y-6 lg:col-span-5">
-          <span className="text-[11px] font-semibold tracking-[0.25em] text-neutral-500 uppercase">
+          <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] sm:tracking-[0.25em] text-neutral-500 uppercase">
             07 &middot; Consulta Directa
           </span>
 
@@ -63,8 +63,8 @@ export function ContactSection() {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-neutral-950 p-8 space-y-6 shadow-sm">
-              <div className="grid gap-6 sm:grid-cols-2">
+            <form onSubmit={handleSubmit} className="border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-neutral-950 p-5 sm:p-8 space-y-5 sm:space-y-6 shadow-sm">
+              <div className="grid gap-5 sm:gap-6 sm:grid-cols-2">
                 <div className="space-y-2">
                   <label className="text-[11px] font-mono tracking-wider text-neutral-600 dark:text-neutral-400 uppercase">
                     NOMBRE O EMPRESA *
@@ -75,7 +75,7 @@ export function ContactSection() {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Identificación"
-                    className="w-full border border-neutral-300 dark:border-white/20 bg-white dark:bg-black px-4 py-3 text-sm text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-600 focus:border-black dark:focus:border-white focus:outline-none"
+                    className="w-full min-h-[44px] border border-neutral-300 dark:border-white/20 bg-white dark:bg-black px-4 py-3 text-base sm:text-sm text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-600 focus:border-black dark:focus:border-white focus:outline-none"
                   />
                 </div>
 
@@ -89,12 +89,12 @@ export function ContactSection() {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="nombre@empresa.com"
-                    className="w-full border border-neutral-300 dark:border-white/20 bg-white dark:bg-black px-4 py-3 text-sm text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-600 focus:border-black dark:focus:border-white focus:outline-none"
+                    className="w-full min-h-[44px] border border-neutral-300 dark:border-white/20 bg-white dark:bg-black px-4 py-3 text-base sm:text-sm text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-600 focus:border-black dark:focus:border-white focus:outline-none"
                   />
                 </div>
               </div>
 
-              <div className="grid gap-6 sm:grid-cols-2">
+              <div className="grid gap-5 sm:gap-6 sm:grid-cols-2">
                 <div className="space-y-2">
                   <label className="text-[11px] font-mono tracking-wider text-neutral-600 dark:text-neutral-400 uppercase">
                     TELÉFONO // WHATSAPP
@@ -104,7 +104,7 @@ export function ContactSection() {
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="+593 ..."
-                    className="w-full border border-neutral-300 dark:border-white/20 bg-white dark:bg-black px-4 py-3 text-sm text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-600 focus:border-black dark:focus:border-white focus:outline-none"
+                    className="w-full min-h-[44px] border border-neutral-300 dark:border-white/20 bg-white dark:bg-black px-4 py-3 text-base sm:text-sm text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-600 focus:border-black dark:focus:border-white focus:outline-none"
                   />
                 </div>
 
@@ -115,7 +115,7 @@ export function ContactSection() {
                   <select
                     value={formData.service}
                     onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                    className="w-full border border-neutral-300 dark:border-white/20 bg-white dark:bg-black px-4 py-3 text-sm text-neutral-900 dark:text-white focus:border-black dark:focus:border-white focus:outline-none"
+                    className="w-full min-h-[44px] border border-neutral-300 dark:border-white/20 bg-white dark:bg-black px-4 py-3 text-base sm:text-sm text-neutral-900 dark:text-white focus:border-black dark:focus:border-white focus:outline-none"
                   >
                     <option value="SENTNLDRIVE" className="bg-white dark:bg-black text-neutral-900 dark:text-white">SENTNLDRIVE (TELEMETRÍA VEHICULAR)</option>
                     <option value="DATELAR ACCESS" className="bg-white dark:bg-black text-neutral-900 dark:text-white">DATELAR ACCESS (CONTROL DE ACCESO)</option>
@@ -135,13 +135,13 @@ export function ContactSection() {
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="Especifica número de vehículos, requerimientos de aforo o alcance del hardware..."
-                  className="w-full border border-neutral-300 dark:border-white/20 bg-white dark:bg-black px-4 py-3 text-sm text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-600 focus:border-black dark:focus:border-white focus:outline-none"
+                  className="w-full border border-neutral-300 dark:border-white/20 bg-white dark:bg-black px-4 py-3 text-base sm:text-sm text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-600 focus:border-black dark:focus:border-white focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full border border-neutral-900 bg-neutral-900 dark:border-white dark:bg-white py-3.5 text-xs font-semibold tracking-[0.2em] text-white dark:text-black transition hover:bg-neutral-800 dark:hover:bg-neutral-200 uppercase"
+                className="w-full min-h-[48px] border border-neutral-900 bg-neutral-900 dark:border-white dark:bg-white py-3.5 text-xs font-semibold tracking-[0.2em] text-white dark:text-black transition hover:bg-neutral-800 dark:hover:bg-neutral-200 uppercase"
               >
                 ENVIAR MENSAJE
               </button>
