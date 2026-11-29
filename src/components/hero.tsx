@@ -18,7 +18,7 @@ export function Hero() {
         images={HERO_IMAGES}
         direction="right"
         speedSeconds={110}
-        overlayClassName="bg-gradient-to-r from-white/92 via-white/75 to-white/40 dark:from-black/88 dark:via-black/65 dark:to-black/30"
+        overlayClassName="bg-gradient-to-r from-white from-0% via-white via-55% to-white/20 to-100% dark:from-black dark:from-0% dark:via-black/92 dark:via-55% dark:to-black/35 dark:to-100%"
       />
 
       {/* Top spacing */}
@@ -43,7 +43,7 @@ export function Hero() {
           </a>
           <a
             href="#contacto"
-            className="border border-neutral-300 dark:border-white/40 text-neutral-900 dark:text-white hover:bg-neutral-100 dark:hover:bg-white/10 bg-transparent px-7 py-3 text-xs font-semibold tracking-[0.18em] transition uppercase"
+            className="border border-neutral-300 dark:border-white/30 text-neutral-900 dark:text-white bg-white/95 hover:bg-white dark:bg-neutral-900/80 dark:hover:bg-neutral-800 backdrop-blur-sm px-7 py-3 text-xs font-semibold tracking-[0.18em] transition uppercase"
           >
             CONTACTO
           </a>

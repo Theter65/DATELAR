@@ -56,7 +56,7 @@ export function Products() {
           images={SENTINEL_IMAGES}
           direction="left"
           speedSeconds={110}
-          overlayClassName="bg-gradient-to-r from-white/96 via-white/88 to-white/60 dark:from-black/96 dark:via-black/85 dark:to-black/55"
+          overlayClassName="bg-gradient-to-r from-white from-0% via-white via-55% to-white/20 to-100% dark:from-black dark:from-0% dark:via-black/92 dark:via-55% dark:to-black/35 dark:to-100%"
         />
 
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center relative z-10">
@@ -114,7 +114,7 @@ export function Products() {
               </a>
               <a
                 href="#contacto"
-                className="inline-block border border-neutral-300 dark:border-white/30 bg-transparent px-7 py-3 text-xs font-semibold tracking-[0.18em] text-neutral-900 dark:text-white transition hover:bg-neutral-100 dark:hover:bg-white/10 uppercase"
+                className="inline-block border border-neutral-300 dark:border-white/30 bg-white/95 hover:bg-white dark:bg-neutral-900/80 dark:hover:bg-neutral-800 backdrop-blur-sm px-7 py-3 text-xs font-semibold tracking-[0.18em] text-neutral-900 dark:text-white transition uppercase"
               >
                 SOLICITAR ACCESO BETA
               </a>
@@ -165,7 +165,7 @@ export function Products() {
           images={ACCESS_IMAGES}
           direction="right"
           speedSeconds={110}
-          overlayClassName="bg-gradient-to-r from-white/92 via-white/75 to-white/40 dark:from-black/88 dark:via-black/65 dark:to-black/30"
+          overlayClassName="bg-gradient-to-r from-white from-0% via-white via-55% to-white/20 to-100% dark:from-black dark:from-0% dark:via-black/92 dark:via-55% dark:to-black/35 dark:to-100%"
         />
 
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center relative z-10">
@@ -215,7 +215,7 @@ export function Products() {
               </a>
               <a
                 href="#contacto"
-                className="inline-block border border-neutral-300 dark:border-white/40 bg-transparent px-7 py-3 text-xs font-semibold tracking-[0.18em] text-neutral-900 dark:text-white transition hover:bg-neutral-100 dark:hover:bg-white/10 uppercase"
+                className="inline-block border border-neutral-300 dark:border-white/40 bg-white/95 hover:bg-white dark:bg-neutral-900/80 dark:hover:bg-neutral-800 backdrop-blur-sm px-7 py-3 text-xs font-semibold tracking-[0.18em] text-neutral-900 dark:text-white transition uppercase"
               >
                 COTIZAR SERVICIO
               </a>
@@ -277,7 +277,7 @@ export function Products() {
           images={HARDWARE_IMAGES}
           direction="left"
           speedSeconds={110}
-          overlayClassName="bg-gradient-to-r from-white/92 via-white/75 to-white/40 dark:from-black/88 dark:via-black/65 dark:to-black/30"
+          overlayClassName="bg-gradient-to-r from-white from-0% via-white via-55% to-white/20 to-100% dark:from-black dark:from-0% dark:via-black/92 dark:via-55% dark:to-black/35 dark:to-100%"
         />
 
         <div className="max-w-3xl space-y-4 relative z-10">
@@ -323,7 +323,7 @@ export function Products() {
         <div className="pt-8 relative z-10">
           <a
             href="#contacto"
-            className="inline-block border border-neutral-300 dark:border-white/40 bg-transparent px-7 py-3 text-xs font-semibold tracking-[0.18em] text-neutral-900 dark:text-white transition hover:bg-neutral-900 hover:text-white dark:hover:bg-white dark:hover:text-black uppercase"
+            className="inline-block border border-neutral-300 dark:border-white/40 bg-white/95 hover:bg-white dark:bg-neutral-900/80 dark:hover:bg-neutral-800 backdrop-blur-sm px-7 py-3 text-xs font-semibold tracking-[0.18em] text-neutral-900 dark:text-white transition uppercase"
           >
             SOLICITAR EQUIPO A MEDIDA
           </a>
