@@ -11,7 +11,7 @@ export function BackgroundSlideshow({
   images,
   direction = "left",
   speedSeconds = 110,
-  overlayClassName = "bg-gradient-to-r from-white from-0% via-white via-50% to-white/20 to-100% dark:from-black dark:from-0% dark:via-black/92 dark:via-50% dark:to-black/35 dark:to-100%",
+  overlayClassName = "bg-gradient-to-b from-white/95 via-white/90 to-white/85 lg:bg-gradient-to-r lg:from-white lg:from-0% lg:via-white lg:via-55% lg:to-white/20 lg:to-100% dark:from-black/95 dark:via-black/90 dark:to-black/80 dark:lg:from-black dark:lg:from-0% dark:lg:via-black/95 dark:lg:via-55% dark:lg:to-black/35 dark:lg:to-100%",
 }: BackgroundSlideshowProps) {
   if (!images || images.length === 0) return null;
 
@@ -36,7 +36,7 @@ export function BackgroundSlideshow({
         {trackImages.map((src, index) => (
           <div
             key={`${src}-${index}`}
-            className="shrink-0 h-[92%] sm:h-[92%] md:h-[95%] w-[100vw] sm:w-[620px] md:w-[860px] lg:w-[1100px] xl:w-[1260px] mx-0 sm:mx-4 overflow-hidden rounded-none sm:rounded-3xl border-0 sm:border sm:border-neutral-300/40 dark:sm:border-white/15 shadow-none sm:shadow-2xl bg-neutral-900/20 sm:bg-neutral-900/40"
+            className="shrink-0 h-[92%] sm:h-[92%] md:h-[95%] w-[100vw] sm:w-[620px] md:w-[860px] lg:w-[1100px] xl:w-[1260px] mx-0 sm:mx-4 overflow-hidden rounded-none sm:rounded-3xl border-0 sm:border sm:border-neutral-300/40 dark:sm:border-white/15 shadow-none sm:shadow-2xl bg-transparent sm:bg-neutral-900/40 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] sm:[mask-image:none]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

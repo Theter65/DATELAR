@@ -124,20 +124,20 @@ export function DatelarLabs() {
   return (
     <section
       id="datelar-labs"
-      className="relative isolate flex min-h-0 lg:min-h-[85vh] w-full flex-col justify-center px-4 sm:px-6 md:px-12 py-16 sm:py-24 starlink-border-t overflow-hidden"
+      className="relative isolate flex min-h-0 lg:min-h-[85vh] w-full flex-col justify-center px-4 sm:px-6 md:px-12 py-14 sm:py-24 starlink-border-t overflow-hidden"
     >
-      {/* Fondo dinámico deslizándose hacia la derecha */}
+      {/* Fondo dinámico deslizándose hacia la derecha (opacidades válidas Tailwind v3) */}
       <BackgroundSlideshow
         images={LABS_IMAGES}
         direction="right"
         speedSeconds={110}
-        overlayClassName="bg-gradient-to-b from-white/95 via-white/90 to-white/95 dark:from-black/94 dark:via-black/82 dark:to-black/94"
+        overlayClassName="bg-gradient-to-b from-white/95 via-white/90 to-white/95 dark:from-black/95 dark:via-black/85 dark:to-black/95"
       />
 
       <div className="relative z-10 w-full">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 sm:pb-12">
-          <div className="space-y-4 max-w-2xl">
-            <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] sm:tracking-[0.25em] text-neutral-500 uppercase">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 pb-8 sm:pb-12">
+          <div className="space-y-3 sm:space-y-4 max-w-2xl">
+            <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] sm:tracking-[0.25em] text-neutral-500 dark:text-neutral-400 uppercase">
               04 &middot; Innovación & Software
             </span>
 
@@ -153,7 +153,7 @@ export function DatelarLabs() {
           <div className="w-full md:w-auto">
             <a
               href="#contacto"
-              className="w-full md:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 border border-neutral-300 dark:border-white/30 bg-white/95 dark:bg-neutral-900/80 backdrop-blur-sm px-5 py-2.5 text-xs font-medium tracking-[0.15em] text-neutral-900 dark:text-white transition hover:bg-neutral-900 hover:text-white dark:hover:bg-white dark:hover:text-black uppercase"
+              className="w-full md:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 border border-neutral-300 dark:border-white/30 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm px-5 py-2.5 text-xs font-semibold tracking-[0.15em] text-neutral-900 dark:text-white transition hover:bg-neutral-100 dark:hover:bg-neutral-900 uppercase"
             >
               <Code2 className="h-4 w-4" />
               <span>SOLICITAR INFORMACIÓN</span>
@@ -163,25 +163,25 @@ export function DatelarLabs() {
         </div>
 
         {/* Grid de Proyectos */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-6">
           {projects.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.id}
-                className="border border-neutral-200 dark:border-white/10 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm p-5 sm:p-8 flex flex-col justify-between hover:border-neutral-400 dark:hover:border-white/20 transition shadow-sm group"
+                className="border border-neutral-200 dark:border-white/10 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm p-4 sm:p-8 flex flex-col justify-between hover:border-neutral-400 dark:hover:border-white/20 transition shadow-sm group"
               >
-                <div className="space-y-4">
+                <div className="space-y-2.5 sm:space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-neutral-500 tracking-wider">
-                    <span>{item.category}</span>
-                    <span className="text-neutral-700 dark:text-neutral-400 border border-neutral-200 dark:border-white/10 px-1.5 py-0.5 bg-neutral-50 dark:bg-transparent whitespace-nowrap">
+                    <span className="truncate">{item.category}</span>
+                    <span className="text-neutral-700 dark:text-neutral-400 border border-neutral-200 dark:border-white/10 px-1.5 py-0.5 bg-neutral-50 dark:bg-white/5 whitespace-nowrap">
                       {item.tag}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2.5 sm:gap-3">
                     <Icon className="h-5 w-5 text-neutral-700 dark:text-white/70 group-hover:text-black dark:group-hover:text-white transition shrink-0" />
-                    <h3 className="text-xl sm:text-2xl font-medium text-neutral-900 dark:text-white tracking-wide">
+                    <h3 className="text-lg sm:text-2xl font-medium text-neutral-900 dark:text-white tracking-wide">
                       {item.title}
                     </h3>
                   </div>
@@ -191,8 +191,9 @@ export function DatelarLabs() {
                   </p>
                 </div>
 
-                <div className="pt-4 mt-5 border-t border-neutral-100 dark:border-white/5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
-                  <span className="text-neutral-500 text-[10px] uppercase">{item.authorTag}</span>
+                <div className="pt-3 sm:pt-4 mt-3.5 sm:mt-5 border-t border-neutral-100 dark:border-white/5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+                  <span className="hidden sm:inline text-neutral-500 text-[10px] uppercase">{item.authorTag}</span>
+                  <span className="sm:hidden text-neutral-500 text-[10px] uppercase">DATELAR LABS</span>
 
                   {item.id === "access" ? (
                     <a
@@ -218,13 +219,13 @@ export function DatelarLabs() {
         </div>
 
         {/* Attribution oficial requerida */}
-        <div className="mt-12 border border-neutral-200 dark:border-white/15 bg-neutral-50/95 dark:bg-neutral-950/90 backdrop-blur-sm p-6 sm:p-8 shadow-sm">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono text-xs">
+        <div className="mt-6 sm:mt-12 border border-neutral-200 dark:border-white/10 bg-neutral-50/95 dark:bg-neutral-950/90 backdrop-blur-sm p-4 sm:p-8 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 font-mono text-xs">
             <div>
-              <div className="text-neutral-900 dark:text-white font-medium text-sm tracking-wide uppercase">
+              <div className="text-neutral-900 dark:text-white font-medium text-xs sm:text-sm tracking-wide uppercase">
                 DIVISIÓN DE DATELAR LABS CREADA POR GERARDO GONZA
               </div>
-              <div className="text-neutral-600 dark:text-neutral-400 text-xs mt-1 font-sans">
+              <div className="hidden sm:block text-neutral-600 dark:text-neutral-400 text-xs mt-1 font-sans">
                 Espacio dedicado a la creación y desarrollo de plataformas digitales y aplicaciones prácticas dentro de Datelar.
               </div>
             </div>

@@ -14,7 +14,7 @@ export function Footer() {
           <a href="/#datelar-labs" className="hover:text-black dark:hover:text-white transition">DATELAR LABS</a>
           <a href="/#mision" className="hover:text-black dark:hover:text-white transition">MISIÓN</a>
           <a href="/#equipo" className="hover:text-black dark:hover:text-white transition">EQUIPO</a>
-          <a href="/#contacto" className="hover:text-black dark:hover:text-white transition">CONTACTO</a>
+          <a href="/contacto" className="hover:text-black dark:hover:text-white transition">CONTACTO</a>
         </div>
       </div>
 

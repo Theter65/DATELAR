@@ -18,7 +18,7 @@ export function Hero() {
         images={HERO_IMAGES}
         direction="right"
         speedSeconds={110}
-        overlayClassName="bg-gradient-to-b from-white/95 via-white/90 to-white/85 lg:bg-gradient-to-r lg:from-white lg:from-0% lg:via-white lg:via-55% lg:to-white/20 lg:to-100% dark:from-black/95 dark:via-black/88 dark:to-black/82 dark:lg:from-black dark:lg:from-0% dark:lg:via-black/92 dark:lg:via-55% dark:lg:to-black/35 dark:lg:to-100%"
+        overlayClassName="bg-gradient-to-b from-white/95 via-white/90 to-white/85 lg:bg-gradient-to-r lg:from-white lg:from-0% lg:via-white lg:via-55% lg:to-white/20 lg:to-100% dark:from-black/95 dark:via-black/90 dark:to-black/80 dark:lg:from-black dark:lg:from-0% dark:lg:via-black/95 dark:lg:via-55% dark:lg:to-black/35 dark:lg:to-100%"
       />
 
       {/* Top spacing */}

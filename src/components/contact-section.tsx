@@ -1,6 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { ArrowUpRight, Nfc } from "lucide-react";
+import { CONTACT_INFO, SOCIAL_LINKS } from "@/config/links";
+import { GithubIcon, InstagramIcon, LinkedinIcon, WhatsappIcon } from "./social-icons";
 
 export function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
@@ -18,29 +22,119 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contacto" className="w-full px-4 sm:px-6 md:px-12 py-16 sm:py-24 starlink-border-t">
-      <div className="grid gap-10 lg:gap-12 lg:grid-cols-12">
-        {/* Left Column: Direct Info */}
-        <div className="space-y-6 lg:col-span-5">
+    <section id="contacto" className="w-full px-4 sm:px-6 md:px-12 py-14 sm:py-24 starlink-border-t">
+      <div className="grid gap-8 sm:gap-10 lg:gap-12 lg:grid-cols-12">
+        {/* Left Column: Direct Info & Social Channels */}
+        <div className="space-y-5 sm:space-y-6 lg:col-span-5">
           <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] sm:tracking-[0.25em] text-neutral-500 uppercase">
             07 &middot; Consulta Directa
           </span>
 
           <h2 className="text-3xl font-medium tracking-tight text-neutral-900 dark:text-white sm:text-5xl">
-            CONTACTO & COTIZACIONES
+            CONTACTO &amp; COTIZACIONES
           </h2>
 
-          <p className="text-sm text-neutral-600 dark:text-neutral-400 font-light leading-relaxed max-w-md">
-            Consulta sobre el despliegue de <strong>SENTNLDRIVE</strong> (telemetría vehicular), 
-            la implementación de <strong>Datelar Access</strong> para tu evento o el desarrollo de 
-            hardware y soluciones a medida.
+          <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 font-light leading-relaxed max-w-md">
+            Consulta sobre <strong>SENTNLDRIVE</strong>, <strong>Datelar Access</strong> o desarrollo de hardware y soluciones a medida.
           </p>
 
-          <div className="pt-6 font-mono text-xs text-neutral-600 dark:text-neutral-400 space-y-2 border-t border-neutral-200 dark:border-white/10">
-            <div>&bull; EMAIL: contacto@datelar.com</div>
-            <div>&bull; LÍNEA CORPORATIVA: Próximamente (En proceso de habilitación)</div>
-            <div>&bull; SEDE: Ecuador &middot; Operación Regional</div>
-            <div>&bull; TIEMPO ESTIMADO DE RESPUESTA: &lt; 24 HORAS</div>
+          <div className="pt-4 sm:pt-6 font-mono text-[11px] sm:text-xs text-neutral-600 dark:text-neutral-400 space-y-2 border-t border-neutral-200 dark:border-white/10">
+            <div>&bull; EMAIL: {CONTACT_INFO.email}</div>
+            <div>&bull; WHATSAPP / TEL: {CONTACT_INFO.primaryPhoneDisplay} / {CONTACT_INFO.secondaryPhoneDisplay}</div>
+            <div>&bull; SEDE: {CONTACT_INFO.location}</div>
+            <div>&bull; RESPUESTA ESTIMADA: &lt; 24 HORAS</div>
+          </div>
+
+          {/* Redes Sociales & Acceso NFC */}
+          <div className="pt-2 space-y-3">
+            <div className="text-[10px] font-mono tracking-widest text-neutral-500 uppercase">
+              CANALES DIRECTOS &amp; REDES
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <a
+                href={SOCIAL_LINKS.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-neutral-900 dark:text-white transition"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <WhatsappIcon className="h-4 w-4" />
+                  <span>WhatsApp</span>
+                </span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />
+              </a>
+
+              <a
+                href={SOCIAL_LINKS.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-neutral-900 dark:text-white transition"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <GithubIcon className="h-4 w-4" />
+                  <span>GitHub</span>
+                </span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />
+              </a>
+
+              {SOCIAL_LINKS.instagram ? (
+                <a
+                  href={SOCIAL_LINKS.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-neutral-900 dark:text-white transition"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <InstagramIcon className="h-4 w-4" />
+                    <span>Instagram</span>
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />
+                </a>
+              ) : (
+                <div className="min-h-[44px] border border-neutral-200/70 dark:border-white/10 bg-neutral-50/50 dark:bg-neutral-950/50 px-3.5 py-2.5 flex items-center justify-between text-xs text-neutral-500">
+                  <span className="inline-flex items-center gap-2">
+                    <InstagramIcon className="h-4 w-4" />
+                    <span>Instagram</span>
+                  </span>
+                  <span className="text-[9px] font-mono uppercase">Pronto</span>
+                </div>
+              )}
+
+              {SOCIAL_LINKS.linkedin ? (
+                <a
+                  href={SOCIAL_LINKS.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-neutral-900 dark:text-white transition"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <LinkedinIcon className="h-4 w-4" />
+                    <span>LinkedIn</span>
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />
+                </a>
+              ) : (
+                <div className="min-h-[44px] border border-neutral-200/70 dark:border-white/10 bg-neutral-50/50 dark:bg-neutral-950/50 px-3.5 py-2.5 flex items-center justify-between text-xs text-neutral-500">
+                  <span className="inline-flex items-center gap-2">
+                    <LinkedinIcon className="h-4 w-4" />
+                    <span>LinkedIn</span>
+                  </span>
+                  <span className="text-[9px] font-mono uppercase">Pronto</span>
+                </div>
+              )}
+            </div>
+
+            <Link
+              href="/contacto"
+              className="w-full min-h-[44px] inline-flex items-center justify-between border border-neutral-300 dark:border-white/20 bg-white dark:bg-neutral-950 hover:border-neutral-900 dark:hover:border-white px-4 py-2.5 text-[11px] font-mono tracking-wider text-neutral-900 dark:text-white transition uppercase"
+            >
+              <span className="inline-flex items-center gap-2">
+                <Nfc className="h-4 w-4" />
+                <span>TARJETA DIGITAL &amp; PORTAL /CONTACTO</span>
+              </span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
         </div>
 
