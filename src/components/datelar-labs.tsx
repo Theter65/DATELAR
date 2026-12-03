@@ -217,23 +217,6 @@ export function DatelarLabs() {
             );
           })}
         </div>
-
-        {/* Attribution oficial requerida */}
-        <div className="mt-6 sm:mt-12 border border-neutral-200 dark:border-white/10 bg-neutral-50/95 dark:bg-neutral-950/90 backdrop-blur-sm p-4 sm:p-8 shadow-sm">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 font-mono text-xs">
-            <div>
-              <div className="text-neutral-900 dark:text-white font-medium text-xs sm:text-sm tracking-wide uppercase">
-                DIVISIÓN DE DATELAR LABS CREADA POR GERARDO GONZA
-              </div>
-              <div className="hidden sm:block text-neutral-600 dark:text-neutral-400 text-xs mt-1 font-sans">
-                Espacio dedicado a la creación y desarrollo de plataformas digitales y aplicaciones prácticas dentro de Datelar.
-              </div>
-            </div>
-            <div className="text-neutral-500 text-[10px] tracking-widest uppercase sm:text-right whitespace-nowrap">
-              DATELAR LABS // INNOVACIÓN
-            </div>
-          </div>
-        </div>
       </div>
 
       {/* Modal Interactivo de Información del Portal */}

@@ -27,23 +27,17 @@ export function Hero() {
       {/* Center / Main Hero Block */}
       <div className="relative z-10 max-w-4xl space-y-5 sm:space-y-6">
         <h1 className="text-[2rem] leading-[1.1] font-medium tracking-tight text-neutral-900 dark:text-white sm:text-5xl lg:text-7xl lg:leading-[1.05]">
-          Hardware y plataformas digitales de alta confiabilidad.
+          Hardware y plataformas digitales.
         </h1>
 
         <p className="max-w-xl text-sm sm:text-base text-neutral-700 dark:text-neutral-300 font-normal leading-relaxed">
-          Telemetría vehicular satelital, validación de accesos sin colas y automatización industrial a medida.
+          Telemetría vehicular, validación de acceso y automatización industrial.
         </p>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2 sm:pt-4">
           <a
-            href={APP_LINKS.sentnldrive}
-            className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center border border-neutral-900 bg-neutral-900 text-white hover:bg-neutral-800 dark:border-white dark:bg-white dark:text-black dark:hover:bg-neutral-200 px-6 sm:px-7 py-3 text-xs font-semibold tracking-[0.18em] transition uppercase"
-          >
-            INGRESAR A SENTNLDRIVE &rarr;
-          </a>
-          <a
             href="#contacto"
-            className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center border border-neutral-300 dark:border-white/30 text-neutral-900 dark:text-white bg-white/95 hover:bg-white dark:bg-neutral-900/80 dark:hover:bg-neutral-800 backdrop-blur-sm px-6 sm:px-7 py-3 text-xs font-semibold tracking-[0.18em] transition uppercase"
+            className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center border border-neutral-900 bg-neutral-900 text-white hover:bg-neutral-800 dark:border-white dark:bg-white dark:text-black dark:hover:bg-neutral-200 px-8 py-3 text-xs font-semibold tracking-[0.18em] transition uppercase"
           >
             CONTACTO
           </a>

@@ -20,9 +20,6 @@ export function MissionVision() {
             <p className="text-base sm:text-2xl lg:text-3xl font-light text-neutral-900 dark:text-white leading-relaxed sm:leading-snug">
               “Diseñar, integrar y desplegar soluciones de <span className="font-medium text-neutral-900 dark:text-white">hardware IoT y software</span> que transformen datos en decisiones operativas eficientes.”
             </p>
-            <div className="pt-2 sm:pt-4 text-[10px] sm:text-xs font-mono text-neutral-600 dark:text-neutral-400">
-              SEGURIDAD &bull; CONECTIVIDAD &bull; CONTROL EN TIEMPO REAL
-            </div>
           </div>
 
           {/* Visión */}
@@ -33,9 +30,6 @@ export function MissionVision() {
             <p className="text-base sm:text-2xl lg:text-3xl font-light text-neutral-900 dark:text-white leading-relaxed sm:leading-snug">
               “Consolidarnos como el referente en soluciones de seguridad, rastreo y control de accesos, reconocidos por la confiabilidad de nuestros servicios y la satisfacción de nuestros clientes.”
             </p>
-            <div className="pt-2 sm:pt-4 text-[10px] sm:text-xs font-mono text-neutral-600 dark:text-neutral-400">
-              CONFIABILIDAD &bull; FACILIDAD DE USO &bull; RESULTADOS
-            </div>
           </div>
         </div>
       </div>

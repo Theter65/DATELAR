@@ -27,16 +27,12 @@ export function ContactSection() {
         {/* Left Column: Direct Info & Social Channels */}
         <div className="space-y-5 sm:space-y-6 lg:col-span-5">
           <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] sm:tracking-[0.25em] text-neutral-500 uppercase">
-            07 &middot; Consulta Directa
+            06 &middot; Consulta Directa
           </span>
 
           <h2 className="text-3xl font-medium tracking-tight text-neutral-900 dark:text-white sm:text-5xl">
             CONTACTO &amp; COTIZACIONES
           </h2>
-
-          <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 font-light leading-relaxed max-w-md">
-            Consulta sobre <strong>SENTNLDRIVE</strong>, <strong>Datelar Access</strong> o desarrollo de hardware y soluciones a medida.
-          </p>
 
           <div className="pt-4 sm:pt-6 font-mono text-[11px] sm:text-xs text-neutral-600 dark:text-neutral-400 space-y-2 border-t border-neutral-200 dark:border-white/10">
             <div>&bull; EMAIL: {CONTACT_INFO.email}</div>

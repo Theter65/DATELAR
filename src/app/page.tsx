@@ -3,7 +3,6 @@ import { Hero } from "@/components/hero";
 import { Products } from "@/components/products";
 import { DatelarLabs } from "@/components/datelar-labs";
 import { MissionVision } from "@/components/mission-vision";
-import { Founders } from "@/components/founders";
 import { ContactSection } from "@/components/contact-section";
 import { Footer } from "@/components/footer";
 
@@ -27,10 +26,7 @@ export default function Home() {
         {/* 4. Misión & Visión */}
         <MissionVision />
 
-        {/* 5. Equipo Fundador (Elio Romero & Gerardo Gonza) */}
-        <Founders />
-
-        {/* 6. Formulario de Contacto & Cotizaciones */}
+        {/* 5. Formulario de Contacto & Cotizaciones */}
         <ContactSection />
       </main>
 

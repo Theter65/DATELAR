@@ -1,5 +1,6 @@
 import { APP_LINKS } from "@/config/links";
 import { BackgroundSlideshow } from "./background-slideshow";
+import { SentinelConsole } from "./sentinel-console";
 import {
   MapPin,
   AlertTriangle,
@@ -79,28 +80,28 @@ export function Products() {
               <div className="border border-neutral-200 dark:border-white/10 p-3 sm:p-4 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3.5">
                 <MapPin className="h-4 w-4 sm:h-5 sm:w-5 text-neutral-900 dark:text-white shrink-0" />
                 <span className="text-[11px] sm:text-xs font-semibold text-neutral-900 dark:text-white tracking-wide uppercase leading-snug">
-                  Monitoreo GPS <span className="hidden sm:inline">en tiempo real</span>
+                  Monitoreo GPS en tiempo real
                 </span>
               </div>
 
               <div className="border border-neutral-200 dark:border-white/10 p-3 sm:p-4 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3.5">
                 <AlertTriangle className="h-4 w-4 sm:h-5 sm:w-5 text-neutral-900 dark:text-white shrink-0" />
                 <span className="text-[11px] sm:text-xs font-semibold text-neutral-900 dark:text-white tracking-wide uppercase leading-snug">
-                  Eventos de riesgo
+                  Detección de eventos de riesgo
                 </span>
               </div>
 
               <div className="border border-neutral-200 dark:border-white/10 p-3 sm:p-4 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3.5">
                 <Wrench className="h-4 w-4 sm:h-5 sm:w-5 text-neutral-900 dark:text-white shrink-0" />
                 <span className="text-[11px] sm:text-xs font-semibold text-neutral-900 dark:text-white tracking-wide uppercase leading-snug">
-                  Gestión de flotas
+                  Gestión de flotas &amp; mantenimiento
                 </span>
               </div>
 
               <div className="border border-neutral-200 dark:border-white/10 p-3 sm:p-4 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3.5">
                 <Gauge className="h-4 w-4 sm:h-5 sm:w-5 text-neutral-900 dark:text-white shrink-0" />
                 <span className="text-[11px] sm:text-xs font-semibold text-neutral-900 dark:text-white tracking-wide uppercase leading-snug">
-                  Alertas en ruta
+                  Alertas de velocidad en ruta
                 </span>
               </div>
             </div>
@@ -121,36 +122,9 @@ export function Products() {
             </div>
           </div>
 
-          {/* Right: Operational Status Console Compact */}
+          {/* Right: Operational Status Console Interactivo */}
           <div className="lg:col-span-5">
-            <div className="border border-neutral-200 dark:border-white/10 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm p-4 sm:p-6 font-mono text-xs shadow-sm">
-              <div className="flex items-center justify-between border-b border-neutral-200 dark:border-white/10 pb-4">
-                <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-neutral-900 dark:bg-white animate-pulse" />
-                  <span className="text-neutral-900 dark:text-white font-semibold tracking-wider">VEHÍCULO MONITOREADO</span>
-                </div>
-                <span className="text-neutral-600 dark:text-neutral-400 text-[10px] tracking-widest border border-neutral-200 dark:border-white/10 px-2 py-0.5">
-                  EN RUTA
-                </span>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4 py-4 border-b border-neutral-200 dark:border-white/10">
-                <div>
-                  <div className="text-neutral-500 text-[10px] tracking-widest uppercase">VELOCIDAD</div>
-                  <div className="text-2xl font-normal text-neutral-900 dark:text-white mt-1">45.0 <span className="text-xs text-neutral-500">KM/H</span></div>
-                </div>
-
-                <div>
-                  <div className="text-neutral-500 text-[10px] tracking-widest uppercase">EVENTOS DE RIESGO</div>
-                  <div className="text-2xl font-normal text-neutral-900 dark:text-white mt-1">0 <span className="text-xs text-neutral-500">NORMAL</span></div>
-                </div>
-              </div>
-
-              <div className="pt-3 text-neutral-600 dark:text-neutral-400 text-[11px] space-y-1">
-                <div>&gt; RASTREO SATELITAL: EN LÍNEA</div>
-                <div>&gt; TELEMETRÍA: TRANSMITIENDO POR MQTT</div>
-              </div>
-            </div>
+            <SentinelConsole />
           </div>
         </div>
       </section>

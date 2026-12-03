@@ -13,14 +13,13 @@ export function Footer() {
           <a href="/#hardware-iot" className="hover:text-black dark:hover:text-white transition">HARDWARE & IOT</a>
           <a href="/#datelar-labs" className="hover:text-black dark:hover:text-white transition">DATELAR LABS</a>
           <a href="/#mision" className="hover:text-black dark:hover:text-white transition">MISIÓN</a>
-          <a href="/#equipo" className="hover:text-black dark:hover:text-white transition">EQUIPO</a>
           <a href="/contacto" className="hover:text-black dark:hover:text-white transition">CONTACTO</a>
         </div>
       </div>
 
       <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[10px] font-mono text-neutral-500">
         <div>
-          DATELAR &copy; {new Date().getFullYear()} &middot; FUNDADA POR ELIO ROMERO Y GERARDO GONZA &middot; INGENIEROS EN TELECOMUNICACIONES (UNL) &middot; TODOS LOS DERECHOS RESERVADOS
+          DATELAR &copy; {new Date().getFullYear()} &middot; FUNDADA POR ELIO ROMERO Y GERARDO GONZA &middot; TODOS LOS DERECHOS RESERVADOS
         </div>
 
         <div>

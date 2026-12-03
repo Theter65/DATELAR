@@ -15,7 +15,6 @@ export function Navbar() {
     { label: "HARDWARE & IOT", href: "/#hardware-iot" },
     { label: "DATELAR LABS", href: "/#datelar-labs" },
     { label: "MISIÓN", href: "/#mision" },
-    { label: "EQUIPO", href: "/#equipo" },
   ];
 
   return (
