@@ -38,7 +38,7 @@ export function ContactoNfcView() {
       `URL:${APP_LINKS.home}/`,
       `URL:${CONTACT_INFO.nfcUrl}`,
       `ADR;TYPE=WORK:;;Loja;;Ecuador`,
-      `NOTE:${CONTACT_INFO.headlineTag} | ${CONTACT_INFO.subTagline}`,
+      `NOTE:${CONTACT_INFO.headlineTag}`,
       "END:VCARD",
     ].join("\r\n");
 
@@ -117,11 +117,8 @@ export function ContactoNfcView() {
         <section className="border border-neutral-200 dark:border-white/15 bg-neutral-50/95 dark:bg-neutral-950/95 p-6 space-y-5 shadow-sm">
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-1.5 text-[10px] font-mono tracking-[0.18em] text-neutral-500 dark:text-neutral-400 uppercase">
-              <Nfc className="h-3.5 w-3.5 text-[#3CC6D9]" />
+              <Nfc className="h-3.5 w-3.5 text-neutral-900 dark:text-white" />
               <span>CONEXIÓN DIRECTA · NFC</span>
-            </span>
-            <span className="border border-neutral-200 dark:border-white/15 bg-white dark:bg-white/5 px-2 py-0.5 text-[10px] font-mono tracking-wider text-neutral-700 dark:text-neutral-300 uppercase">
-              LOJA, ECUADOR
             </span>
           </div>
 
@@ -130,16 +127,13 @@ export function ContactoNfcView() {
               <h1 className="text-3xl font-medium tracking-tight text-neutral-900 dark:text-white">
                 {CONTACT_INFO.company}
               </h1>
-              <span className="text-xs font-mono tracking-wider text-[#3CC6D9] uppercase">
+              <span className="text-xs font-mono tracking-wider text-neutral-600 dark:text-neutral-300 uppercase">
                 &middot; {CONTACT_INFO.headlineTag}
               </span>
             </div>
 
             <p className="text-xs font-mono tracking-wider text-neutral-700 dark:text-neutral-200 uppercase">
               {CONTACT_INFO.tagline}
-            </p>
-            <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
-              {CONTACT_INFO.subTagline}.
             </p>
           </div>
 
@@ -290,12 +284,11 @@ export function ContactoNfcView() {
           <div>WEB: https://datelar.com/</div>
           <div>EMAIL: {CONTACT_INFO.email}</div>
           <div>WHATSAPP / TEL: {CONTACT_INFO.primaryPhoneInternational}</div>
-          <div>UBICACIÓN: {CONTACT_INFO.location}</div>
         </section>
       </main>
 
       <footer className="border-t border-neutral-200 dark:border-white/10 py-6 px-4 text-center text-[10px] font-mono text-neutral-500">
-        DATELAR &copy; {new Date().getFullYear()} &middot; TEJEMOS TECNOLOGÍA &middot; LOJA, ECUADOR
+        DATELAR &copy; {new Date().getFullYear()} &middot; TEJEMOS TECNOLOGÍA
       </footer>
     </div>
   );
