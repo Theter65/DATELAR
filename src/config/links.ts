@@ -11,7 +11,7 @@ export const APP_LINKS = {
   access: process.env.NEXT_PUBLIC_ACCESS_URL || "https://access.datelar.com",
 
   // Subdominio de SENTNLDRIVE (Telemetría y rastreo vehicular)
-  sentnldrive: process.env.NEXT_PUBLIC_SENTINELDRIVE_URL || "https://sentineldrive.datelar.com",
+  sentnldrive: process.env.NEXT_PUBLIC_SENTINELDRIVE_URL || "https://sentnldrive.datelar.com",
 
   // Sección interna de Datelar Labs
   labs: "#datelar-labs",
