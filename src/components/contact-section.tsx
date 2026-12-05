@@ -4,7 +4,14 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Nfc } from "lucide-react";
 import { CONTACT_INFO, SOCIAL_LINKS } from "@/config/links";
-import { GithubIcon, InstagramIcon, LinkedinIcon, WhatsappIcon } from "./social-icons";
+import {
+  FacebookIcon,
+  GithubIcon,
+  InstagramIcon,
+  LinkedinIcon,
+  TiktokIcon,
+  WhatsappIcon,
+} from "./social-icons";
 
 export function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
@@ -36,7 +43,7 @@ export function ContactSection() {
 
           <div className="pt-4 sm:pt-6 font-mono text-[11px] sm:text-xs text-neutral-600 dark:text-neutral-400 space-y-2 border-t border-neutral-200 dark:border-white/10">
             <div>&bull; EMAIL: {CONTACT_INFO.email}</div>
-            <div>&bull; WHATSAPP / TEL: {CONTACT_INFO.primaryPhoneDisplay} / {CONTACT_INFO.secondaryPhoneDisplay}</div>
+            <div>&bull; WHATSAPP / TEL: {CONTACT_INFO.primaryPhoneInternational}</div>
             <div>&bull; SEDE: {CONTACT_INFO.location}</div>
             <div>&bull; RESPUESTA ESTIMADA: &lt; 24 HORAS</div>
           </div>
@@ -44,10 +51,62 @@ export function ContactSection() {
           {/* Redes Sociales & Acceso NFC */}
           <div className="pt-2 space-y-3">
             <div className="text-[10px] font-mono tracking-widest text-neutral-500 uppercase">
-              CANALES DIRECTOS &amp; REDES
+              REDES SOCIALES &amp; CANALES DIRECTOS
             </div>
 
             <div className="grid grid-cols-2 gap-2.5">
+              <a
+                href={SOCIAL_LINKS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-neutral-900 dark:text-white transition"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <InstagramIcon className="h-4 w-4" />
+                  <span>Instagram</span>
+                </span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />
+              </a>
+
+              <a
+                href={SOCIAL_LINKS.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-neutral-900 dark:text-white transition"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <FacebookIcon className="h-4 w-4" />
+                  <span>Facebook</span>
+                </span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />
+              </a>
+
+              <a
+                href={SOCIAL_LINKS.tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-neutral-900 dark:text-white transition"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <TiktokIcon className="h-4 w-4" />
+                  <span>TikTok</span>
+                </span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />
+              </a>
+
+              <a
+                href={SOCIAL_LINKS.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-neutral-900 dark:text-white transition"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <LinkedinIcon className="h-4 w-4" />
+                  <span>LinkedIn</span>
+                </span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />
+              </a>
+
               <a
                 href={SOCIAL_LINKS.whatsapp}
                 target="_blank"
@@ -73,52 +132,6 @@ export function ContactSection() {
                 </span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />
               </a>
-
-              {SOCIAL_LINKS.instagram ? (
-                <a
-                  href={SOCIAL_LINKS.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-neutral-900 dark:text-white transition"
-                >
-                  <span className="inline-flex items-center gap-2">
-                    <InstagramIcon className="h-4 w-4" />
-                    <span>Instagram</span>
-                  </span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />
-                </a>
-              ) : (
-                <div className="min-h-[44px] border border-neutral-200/70 dark:border-white/10 bg-neutral-50/50 dark:bg-neutral-950/50 px-3.5 py-2.5 flex items-center justify-between text-xs text-neutral-500">
-                  <span className="inline-flex items-center gap-2">
-                    <InstagramIcon className="h-4 w-4" />
-                    <span>Instagram</span>
-                  </span>
-                  <span className="text-[9px] font-mono uppercase">Pronto</span>
-                </div>
-              )}
-
-              {SOCIAL_LINKS.linkedin ? (
-                <a
-                  href={SOCIAL_LINKS.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-neutral-900 dark:text-white transition"
-                >
-                  <span className="inline-flex items-center gap-2">
-                    <LinkedinIcon className="h-4 w-4" />
-                    <span>LinkedIn</span>
-                  </span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />
-                </a>
-              ) : (
-                <div className="min-h-[44px] border border-neutral-200/70 dark:border-white/10 bg-neutral-50/50 dark:bg-neutral-950/50 px-3.5 py-2.5 flex items-center justify-between text-xs text-neutral-500">
-                  <span className="inline-flex items-center gap-2">
-                    <LinkedinIcon className="h-4 w-4" />
-                    <span>LinkedIn</span>
-                  </span>
-                  <span className="text-[9px] font-mono uppercase">Pronto</span>
-                </div>
-              )}
             </div>
 
             <Link

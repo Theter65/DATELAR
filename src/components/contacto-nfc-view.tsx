@@ -16,7 +16,14 @@ import {
 import { BrandLogo } from "./brand-logo";
 import { ThemeToggle } from "./theme-toggle";
 import { APP_LINKS, CONTACT_INFO, SOCIAL_LINKS } from "@/config/links";
-import { GithubIcon, InstagramIcon, LinkedinIcon, WhatsappIcon } from "./social-icons";
+import {
+  FacebookIcon,
+  GithubIcon,
+  InstagramIcon,
+  LinkedinIcon,
+  TiktokIcon,
+  WhatsappIcon,
+} from "./social-icons";
 
 export function ContactoNfcView() {
   const handleDownloadVCard = () => {
@@ -24,14 +31,14 @@ export function ContactoNfcView() {
       "BEGIN:VCARD",
       "VERSION:3.0",
       `FN:${CONTACT_INFO.company}`,
-      `ORG:${CONTACT_INFO.company};${CONTACT_INFO.tagline}`,
+      `ORG:${CONTACT_INFO.company}`,
       `TITLE:${CONTACT_INFO.tagline}`,
       `TEL;TYPE=WORK,VOICE:${CONTACT_INFO.primaryPhoneE164}`,
-      `TEL;TYPE=CELL:${CONTACT_INFO.secondaryPhoneE164}`,
       `EMAIL;TYPE=INTERNET:${CONTACT_INFO.email}`,
-      `URL:${APP_LINKS.home}`,
+      `URL:${APP_LINKS.home}/`,
       `URL:${CONTACT_INFO.nfcUrl}`,
       `ADR;TYPE=WORK:;;Loja;;Ecuador`,
+      `NOTE:${CONTACT_INFO.headlineTag} | ${CONTACT_INFO.subTagline}`,
       "END:VCARD",
     ].join("\r\n");
 
@@ -48,28 +55,40 @@ export function ContactoNfcView() {
 
   const socialItems = [
     {
+      name: "Instagram",
+      handle: "@datelarloja",
+      href: SOCIAL_LINKS.instagram,
+      icon: InstagramIcon,
+    },
+    {
+      name: "Facebook",
+      handle: "/datelarloja",
+      href: SOCIAL_LINKS.facebook,
+      icon: FacebookIcon,
+    },
+    {
+      name: "TikTok",
+      handle: "@datelarloja",
+      href: SOCIAL_LINKS.tiktok,
+      icon: TiktokIcon,
+    },
+    {
+      name: "LinkedIn",
+      handle: "Datelar",
+      href: SOCIAL_LINKS.linkedin,
+      icon: LinkedinIcon,
+    },
+    {
       name: "WhatsApp",
-      handle: CONTACT_INFO.primaryPhoneDisplay,
+      handle: CONTACT_INFO.primaryPhoneInternational,
       href: SOCIAL_LINKS.whatsapp,
       icon: WhatsappIcon,
     },
     {
       name: "GitHub",
-      handle: "Theter65 · Datelar Labs",
+      handle: "Theter65 · Labs",
       href: SOCIAL_LINKS.github,
       icon: GithubIcon,
-    },
-    {
-      name: "Instagram",
-      handle: SOCIAL_LINKS.instagram ? "Seguir perfil" : "Próximamente",
-      href: SOCIAL_LINKS.instagram,
-      icon: InstagramIcon,
-    },
-    {
-      name: "LinkedIn",
-      handle: SOCIAL_LINKS.linkedin ? "Perfil corporativo" : "Próximamente",
-      href: SOCIAL_LINKS.linkedin,
-      icon: LinkedinIcon,
     },
   ];
 
@@ -101,17 +120,26 @@ export function ContactoNfcView() {
               <Nfc className="h-3.5 w-3.5 text-[#3CC6D9]" />
               <span>CONEXIÓN DIRECTA · NFC</span>
             </span>
-            <span className="border border-neutral-200 dark:border-white/15 bg-white dark:bg-white/5 px-2 py-0.5 text-[10px] font-mono tracking-wider text-neutral-700 dark:text-neutral-300">
-              ECUADOR
+            <span className="border border-neutral-200 dark:border-white/15 bg-white dark:bg-white/5 px-2 py-0.5 text-[10px] font-mono tracking-wider text-neutral-700 dark:text-neutral-300 uppercase">
+              LOJA, ECUADOR
             </span>
           </div>
 
           <div className="space-y-2">
-            <h1 className="text-3xl font-medium tracking-tight text-neutral-900 dark:text-white">
-              DATELAR
-            </h1>
+            <div className="flex flex-wrap items-baseline gap-2">
+              <h1 className="text-3xl font-medium tracking-tight text-neutral-900 dark:text-white">
+                {CONTACT_INFO.company}
+              </h1>
+              <span className="text-xs font-mono tracking-wider text-[#3CC6D9] uppercase">
+                &middot; {CONTACT_INFO.headlineTag}
+              </span>
+            </div>
+
+            <p className="text-xs font-mono tracking-wider text-neutral-700 dark:text-neutral-200 uppercase">
+              {CONTACT_INFO.tagline}
+            </p>
             <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
-              {CONTACT_INFO.tagline}. Telemetría vehicular satelital, control de accesos sin colas y hardware a medida.
+              {CONTACT_INFO.subTagline}.
             </p>
           </div>
 
@@ -164,32 +192,12 @@ export function ContactoNfcView() {
         {/* Redes Sociales */}
         <section className="space-y-3">
           <div className="text-[10px] font-mono tracking-[0.2em] text-neutral-500 uppercase px-1">
-            REDES SOCIALES &amp; CANALES
+            SÍGUENOS EN NUESTRAS REDES
           </div>
 
           <div className="grid grid-cols-2 gap-2.5">
             {socialItems.map((item) => {
               const Icon = item.icon;
-              if (!item.href) {
-                return (
-                  <div
-                    key={item.name}
-                    className="border border-neutral-200/70 dark:border-white/10 bg-neutral-50/50 dark:bg-neutral-950/50 p-3.5 space-y-1.5"
-                  >
-                    <div className="flex items-center justify-between text-neutral-500">
-                      <Icon className="h-4 w-4" />
-                      <span className="text-[9px] font-mono uppercase">Pronto</span>
-                    </div>
-                    <div className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-                      {item.name}
-                    </div>
-                    <div className="text-[11px] font-mono text-neutral-500 truncate">
-                      {item.handle}
-                    </div>
-                  </div>
-                );
-              }
-
               return (
                 <a
                   key={item.name}
@@ -232,7 +240,7 @@ export function ContactoNfcView() {
                     SENTNLDRIVE
                   </div>
                   <div className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                    Telemetría GPS y gestión de flotas
+                    Copiloto vial inteligente y telemetría GPS
                   </div>
                 </div>
               </div>
@@ -268,7 +276,7 @@ export function ContactoNfcView() {
                     SITIO WEB PRINCIPAL
                   </div>
                   <div className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                    Hardware IoT, Datelar Labs y portafolio
+                    datelar.com &middot; Ingeniería, Electrónica &amp; Software
                   </div>
                 </div>
               </div>
@@ -279,14 +287,15 @@ export function ContactoNfcView() {
 
         {/* Información directa */}
         <section className="border border-neutral-200 dark:border-white/10 bg-neutral-50/70 dark:bg-neutral-950/70 p-4 font-mono text-[11px] text-neutral-600 dark:text-neutral-400 space-y-1.5">
+          <div>WEB: https://datelar.com/</div>
           <div>EMAIL: {CONTACT_INFO.email}</div>
-          <div>TELÉFONOS: {CONTACT_INFO.primaryPhoneDisplay} / {CONTACT_INFO.secondaryPhoneDisplay}</div>
-          <div>PORTAL NFC: datelar.com/contacto</div>
+          <div>WHATSAPP / TEL: {CONTACT_INFO.primaryPhoneInternational}</div>
+          <div>UBICACIÓN: {CONTACT_INFO.location}</div>
         </section>
       </main>
 
       <footer className="border-t border-neutral-200 dark:border-white/10 py-6 px-4 text-center text-[10px] font-mono text-neutral-500">
-        DATELAR &copy; {new Date().getFullYear()} &middot; HARDWARE IOT, TELEMETRÍA &amp; SOFTWARE
+        DATELAR &copy; {new Date().getFullYear()} &middot; TEJEMOS TECNOLOGÍA &middot; LOJA, ECUADOR
       </footer>
     </div>
   );

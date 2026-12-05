@@ -23,25 +23,23 @@ export const APP_LINKS = {
 
 export const CONTACT_INFO = {
   company: "DATELAR",
-  tagline: "Hardware IoT, Telemetría & Software",
-  location: "Loja, Ecuador · Operación Nacional",
-  email: "contacto@datelar.com",
-  primaryPhoneDisplay: "098 404 7116",
-  primaryPhoneE164: "+593984047116",
-  secondaryPhoneDisplay: "098 711 0030",
-  secondaryPhoneE164: "+593987110030",
-  whatsappPrimary:
-    "https://wa.me/593984047116?text=Hola%20Datelar,%20deseo%20informaci%C3%B3n%20sobre%20sus%20soluciones",
-  whatsappSecondary:
-    "https://wa.me/593987110030?text=Hola%20Datelar,%20deseo%20informaci%C3%B3n%20sobre%20sus%20soluciones",
+  headlineTag: "Tejemos tecnología",
+  tagline: "Ingeniería · Electrónica · Software",
+  subTagline: "Creadores de SENTNLDRIVE, copiloto vial inteligente",
+  location: "Loja, Ecuador",
+  email: "datelar.contacto@gmail.com",
+  primaryPhoneDisplay: "098 223 4978",
+  primaryPhoneInternational: "+593 98 223 4978",
+  primaryPhoneE164: "+593982234978",
+  whatsappPrimary: "https://wa.me/593982234978",
   nfcUrl: "https://datelar.com/contacto",
 };
 
 export const SOCIAL_LINKS = {
-  whatsapp: CONTACT_INFO.whatsappPrimary,
+  instagram: "https://www.instagram.com/datelarloja/",
+  facebook: "https://www.facebook.com/datelarloja",
+  tiktok: "https://www.tiktok.com/@datelarloja",
+  linkedin: "https://www.linkedin.com/in/datelar-contacto-8291a5454",
+  whatsapp: "https://wa.me/593982234978",
   github: "https://github.com/Theter65",
-  instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "",
-  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
-  tiktok: process.env.NEXT_PUBLIC_TIKTOK_URL || "",
-  facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || "",
 };

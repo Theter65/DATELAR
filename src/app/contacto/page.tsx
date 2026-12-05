@@ -4,11 +4,11 @@ import { ContactoNfcView } from "@/components/contacto-nfc-view";
 export const metadata: Metadata = {
   title: "Contacto & Redes | Datelar",
   description:
-    "Contacto directo, tarjeta digital NFC, WhatsApp, redes sociales y plataformas digitales de Datelar.",
+    "DATELAR · Tejemos tecnología. Ingeniería, Electrónica y Software. Creadores de SENTNLDRIVE, copiloto vial inteligente. Loja, Ecuador.",
   openGraph: {
-    title: "Contacto & Redes | Datelar",
+    title: "DATELAR · Tejemos tecnología",
     description:
-      "Conecta directamente con Datelar: WhatsApp, correo corporativo, redes sociales y acceso a SENTNLDRIVE y Datelar Access.",
+      "Ingeniería · Electrónica · Software. Creadores de SENTNLDRIVE, copiloto vial inteligente. Loja, Ecuador.",
     url: "https://datelar.com/contacto",
     siteName: "Datelar",
     type: "website",

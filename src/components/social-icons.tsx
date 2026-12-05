@@ -45,3 +45,19 @@ export function WhatsappIcon({ className = "h-4 w-4" }: { className?: string }) 
     </svg>
   );
 }
+
+export function FacebookIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.87.24-1.46 1.5-1.46h1.6V4.96c-.28-.04-1.24-.12-2.35-.12-2.33 0-3.92 1.42-3.92 4.03V11H7.6v3h2.73v8h3.17Z" />
+    </svg>
+  );
+}
+
+export function TiktokIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 0 1-2.6-2.59 2.59 2.59 0 0 1 2.6-2.59c.27 0 .53.04.77.12V9.71a5.7 5.7 0 0 0-.77-.05A5.68 5.68 0 0 0 4.18 15.3a5.68 5.68 0 0 0 5.68 5.68 5.68 5.68 0 0 0 5.68-5.68V9.01a7.34 7.34 0 0 0 4.28 1.37V7.31a4.28 4.28 0 0 1-3.22-1.49Z" />
+    </svg>
+  );
+}
