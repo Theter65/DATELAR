@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Code2, X, ExternalLink, ShieldCheck, Music, Radio, Terminal } from "lucide-react";
+import { ArrowUpRight, Code2, X, ExternalLink, ShieldCheck, Music, Radio, Terminal, LayoutGrid } from "lucide-react";
 import { APP_LINKS } from "@/config/links";
 import { BackgroundSlideshow } from "./background-slideshow";
+import { BrandLogo } from "./brand-logo";
 
 const LABS_IMAGES = [
   "/backgrounds/labs-software.jpg",
@@ -33,6 +34,7 @@ interface LabProject {
 
 export function DatelarLabs() {
   const [selectedProject, setSelectedProject] = useState<LabProject | null>(null);
+  const [showProductsMobile, setShowProductsMobile] = useState(false);
 
   const projects: LabProject[] = [
     {
@@ -80,8 +82,8 @@ export function DatelarLabs() {
       },
     },
     {
-      id: "telecom-suite",
-      title: "TELECOM TOOLS SUITE",
+      id: "nexred",
+      title: "NEXRED",
       category: "DATELAR LABS // TELECOMUNICACIONES",
       desc: "Calculadoras y utilidades prácticas para diseño y validación de radioenlaces y fibra óptica.",
       tag: "INGENIERÍA",
@@ -124,36 +126,49 @@ export function DatelarLabs() {
   return (
     <section
       id="datelar-labs"
-      className="relative isolate flex min-h-0 lg:min-h-[85vh] w-full flex-col justify-center px-4 sm:px-6 md:px-12 py-14 sm:py-24 starlink-border-t overflow-hidden"
+      className="relative isolate flex min-h-[94svh] lg:min-h-[85vh] w-full flex-col justify-end lg:justify-center px-4 sm:px-6 md:px-12 pt-20 pb-10 lg:py-24 starlink-border-t overflow-hidden"
     >
-      {/* Fondo dinámico deslizándose hacia la derecha (opacidades válidas Tailwind v3) */}
+      {/* Fondo dinámico en PC / imagen vertical nítida estilo Starlink en móvil */}
       <BackgroundSlideshow
         images={LABS_IMAGES}
         direction="right"
         speedSeconds={110}
-        overlayClassName="bg-gradient-to-b from-white/95 via-white/90 to-white/95 dark:from-black/95 dark:via-black/85 dark:to-black/95"
+        overlayClassName="lg:bg-gradient-to-b lg:from-white/95 lg:via-white/90 lg:to-white/95 dark:lg:from-black/95 dark:lg:via-black/85 dark:lg:to-black/95"
+        mobileOverlayClassName="bg-gradient-to-b from-white/10 via-white/30 to-white/95 dark:from-black/15 dark:via-black/35 dark:to-black/95"
       />
 
       <div className="relative z-10 w-full">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 pb-8 sm:pb-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-4 lg:pb-12">
           <div className="space-y-3 sm:space-y-4 max-w-2xl">
-            <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] sm:tracking-[0.25em] text-neutral-500 dark:text-neutral-400 uppercase">
-              04 &middot; Innovación & Software
+            <span className="hidden lg:inline-block text-[11px] font-semibold tracking-[0.25em] text-neutral-500 dark:text-neutral-400 uppercase">
+              04 &middot; Innovación &amp; Software
             </span>
 
-            <h2 className="text-3xl font-medium tracking-tight text-neutral-900 dark:text-white sm:text-5xl lg:text-6xl">
-              DATELAR LABS
-            </h2>
+            <div className="flex items-center gap-3">
+              <BrandLogo size={32} showText={false} />
+              <h2 className="text-3xl font-medium tracking-tight text-neutral-900 dark:text-white sm:text-5xl lg:text-6xl">
+                DATELAR LABS
+              </h2>
+            </div>
 
-            <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 font-normal leading-relaxed">
+            <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-200 font-normal leading-relaxed">
               Laboratorio de innovación tecnológica de Datelar. Desarrollamos plataformas y utilidades digitales orientadas a resolver necesidades operativas.
             </p>
           </div>
 
-          <div className="w-full md:w-auto">
+          <div className="flex flex-wrap items-center justify-end gap-2.5 w-full lg:w-auto pt-1 lg:pt-0">
+            <button
+              type="button"
+              onClick={() => setShowProductsMobile((v) => !v)}
+              className="lg:hidden min-h-[42px] inline-flex items-center gap-1.5 border border-neutral-300 dark:border-white/30 bg-white/90 dark:bg-neutral-950/90 backdrop-blur-sm px-4 py-2 text-[11px] font-semibold tracking-[0.14em] text-neutral-900 dark:text-white uppercase cursor-pointer"
+            >
+              <LayoutGrid className="h-3.5 w-3.5" />
+              <span>{showProductsMobile ? "OCULTAR PRODUCTOS" : "MOSTRAR PRODUCTOS"}</span>
+            </button>
+
             <a
               href="#contacto"
-              className="w-full md:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 border border-neutral-300 dark:border-white/30 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm px-5 py-2.5 text-xs font-semibold tracking-[0.15em] text-neutral-900 dark:text-white transition hover:bg-neutral-100 dark:hover:bg-neutral-900 uppercase"
+              className="min-h-[42px] lg:min-h-[46px] inline-flex items-center justify-center gap-2 border border-neutral-900 bg-neutral-900 text-white hover:bg-neutral-800 dark:border-white dark:bg-white dark:text-black dark:hover:bg-neutral-200 px-5 py-2.5 text-[11px] lg:text-xs font-semibold tracking-[0.15em] transition uppercase"
             >
               <Code2 className="h-4 w-4" />
               <span>SOLICITAR INFORMACIÓN</span>
@@ -162,8 +177,12 @@ export function DatelarLabs() {
           </div>
         </div>
 
-        {/* Grid de Proyectos */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-6">
+        {/* Grid de Proyectos: visible siempre en PC; en móvil al pulsar "MOSTRAR PRODUCTOS" */}
+        <div
+          className={`${
+            showProductsMobile ? "grid" : "hidden lg:grid"
+          } grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-6 pt-4 lg:pt-0`}
+        >
           {projects.map((item) => {
             const Icon = item.icon;
             return (
