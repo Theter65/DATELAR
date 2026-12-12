@@ -100,7 +100,7 @@ export function Hero() {
         direction="right"
         speedSeconds={110}
         overlayClassName="lg:bg-gradient-to-r lg:from-white lg:from-0% lg:via-white lg:via-55% lg:to-white/20 lg:to-100% dark:lg:from-black dark:lg:from-0% dark:lg:via-black/95 dark:lg:via-55% dark:lg:to-black/35 dark:lg:to-100%"
-        mobileOverlayClassName="bg-gradient-to-b from-white/10 via-white/30 to-white/95 dark:from-black/15 dark:via-black/35 dark:to-black/95"
+        mobileOverlayClassName="bg-[linear-gradient(to_bottom,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.28)_34%,rgba(255,255,255,0.90)_56%,rgba(255,255,255,0.97)_100%)] dark:bg-[linear-gradient(to_bottom,rgba(0,0,0,0.12)_0%,rgba(0,0,0,0.32)_36%,rgba(0,0,0,0.85)_60%,rgba(0,0,0,0.96)_100%)]"
       />
 
       {/* Top spacing: en móvil deja respirar la fotografía vertical */}

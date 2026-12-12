@@ -81,7 +81,7 @@ export function Products() {
           direction="left"
           speedSeconds={110}
           overlayClassName="lg:bg-gradient-to-r lg:from-white lg:from-0% lg:via-white lg:via-55% lg:to-white/20 lg:to-100% dark:lg:from-black dark:lg:from-0% dark:lg:via-black/95 dark:lg:via-55% dark:lg:to-black/35 dark:lg:to-100%"
-          mobileOverlayClassName="bg-gradient-to-b from-white/10 via-white/30 to-white/95 dark:from-black/15 dark:via-black/35 dark:to-black/95"
+          mobileOverlayClassName="bg-[linear-gradient(to_bottom,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.22)_38%,rgba(255,255,255,0.88)_60%,rgba(255,255,255,0.97)_100%)] dark:bg-[linear-gradient(to_bottom,rgba(0,0,0,0.12)_0%,rgba(0,0,0,0.30)_42%,rgba(0,0,0,0.82)_65%,rgba(0,0,0,0.96)_100%)]"
         />
 
         <div className="grid gap-8 lg:gap-12 lg:grid-cols-12 lg:items-center relative z-10">
@@ -192,7 +192,7 @@ export function Products() {
           direction="right"
           speedSeconds={110}
           overlayClassName="lg:bg-gradient-to-r lg:from-white lg:from-0% lg:via-white lg:via-55% lg:to-white/20 lg:to-100% dark:lg:from-black dark:lg:from-0% dark:lg:via-black/95 dark:lg:via-55% dark:lg:to-black/35 dark:lg:to-100%"
-          mobileOverlayClassName="bg-gradient-to-b from-white/10 via-white/30 to-white/95 dark:from-black/15 dark:via-black/35 dark:to-black/95"
+          mobileOverlayClassName="bg-[linear-gradient(to_bottom,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.22)_38%,rgba(255,255,255,0.88)_60%,rgba(255,255,255,0.97)_100%)] dark:bg-[linear-gradient(to_bottom,rgba(0,0,0,0.12)_0%,rgba(0,0,0,0.30)_42%,rgba(0,0,0,0.82)_65%,rgba(0,0,0,0.96)_100%)]"
         />
 
         <div className="grid gap-8 lg:gap-12 lg:grid-cols-12 lg:items-center relative z-10">
@@ -331,7 +331,7 @@ export function Products() {
           direction="left"
           speedSeconds={110}
           overlayClassName="lg:bg-gradient-to-r lg:from-white lg:from-0% lg:via-white lg:via-55% lg:to-white/20 lg:to-100% dark:lg:from-black dark:lg:from-0% dark:lg:via-black/95 dark:lg:via-55% dark:lg:to-black/35 dark:lg:to-100%"
-          mobileOverlayClassName="bg-gradient-to-b from-white/10 via-white/30 to-white/95 dark:from-black/15 dark:via-black/35 dark:to-black/95"
+          mobileOverlayClassName="bg-[linear-gradient(to_bottom,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.22)_38%,rgba(255,255,255,0.88)_60%,rgba(255,255,255,0.97)_100%)] dark:bg-[linear-gradient(to_bottom,rgba(0,0,0,0.12)_0%,rgba(0,0,0,0.30)_42%,rgba(0,0,0,0.82)_65%,rgba(0,0,0,0.96)_100%)]"
         />
 
         <div className="max-w-3xl space-y-3 sm:space-y-4 relative z-10">
