@@ -1,6 +1,6 @@
 export function MissionVision() {
   return (
-    <section id="mision" className="w-full px-4 sm:px-6 md:px-12 py-12 sm:py-24 starlink-border-t">
+    <section id="mision" className="w-full scroll-mt-16 snap-start px-4 sm:px-6 md:px-12 py-12 sm:py-24 starlink-border-t">
       <div className="space-y-6 sm:space-y-16">
         <div>
           <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] sm:tracking-[0.25em] text-neutral-500 uppercase">

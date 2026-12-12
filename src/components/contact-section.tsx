@@ -1,8 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
-import { WhatsappIcon } from "./social-icons";
+import Link from "next/link";
+import { ArrowUpRight, Nfc } from "lucide-react";
+import { SOCIAL_LINKS } from "@/config/links";
+import {
+  FacebookIcon,
+  GithubIcon,
+  InstagramIcon,
+  LinkedinIcon,
+  TiktokIcon,
+  WhatsappIcon,
+} from "./social-icons";
 
 export function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
@@ -37,17 +46,100 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contacto" className="w-full px-4 sm:px-6 md:px-12 py-12 sm:py-24 starlink-border-t">
+    <section
+      id="contacto"
+      className="w-full scroll-mt-16 snap-start px-4 sm:px-6 md:px-12 py-12 sm:py-24 starlink-border-t"
+    >
       <div className="grid gap-6 sm:gap-10 lg:gap-12 lg:grid-cols-12 lg:items-start">
-        {/* Left Column: Título limpio sin relleno */}
-        <div className="space-y-3 sm:space-y-4 lg:col-span-5">
-          <span className="hidden lg:inline-block text-[11px] font-semibold tracking-[0.25em] text-neutral-500 uppercase">
-            06 &middot; Consulta Directa
-          </span>
+        {/* Left Column: Título limpio + botones de redes sociales (sin textos ni viñetas extra) */}
+        <div className="space-y-5 sm:space-y-6 lg:col-span-5">
+          <div className="space-y-3 sm:space-y-4">
+            <span className="hidden lg:inline-block text-[11px] font-semibold tracking-[0.25em] text-neutral-500 uppercase">
+              06 &middot; Consulta Directa
+            </span>
 
-          <h2 className="text-3xl font-medium tracking-tight text-neutral-900 dark:text-white sm:text-5xl">
-            CONTACTO &amp; COTIZACIONES
-          </h2>
+            <h2 className="text-3xl font-medium tracking-tight text-neutral-900 dark:text-white sm:text-5xl">
+              CONTACTO &amp; COTIZACIONES
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2.5 pt-1">
+            <a
+              href={SOCIAL_LINKS.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-neutral-900 dark:text-white transition"
+            >
+              <span className="inline-flex items-center gap-2">
+                <InstagramIcon className="h-4 w-4" />
+                <span>Instagram</span>
+              </span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />
+            </a>
+
+            <a
+              href={SOCIAL_LINKS.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-neutral-900 dark:text-white transition"
+            >
+              <span className="inline-flex items-center gap-2">
+                <FacebookIcon className="h-4 w-4" />
+                <span>Facebook</span>
+              </span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />
+            </a>
+
+            <a
+              href={SOCIAL_LINKS.tiktok}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-neutral-900 dark:text-white transition"
+            >
+              <span className="inline-flex items-center gap-2">
+                <TiktokIcon className="h-4 w-4" />
+                <span>TikTok</span>
+              </span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />
+            </a>
+
+            <a
+              href={SOCIAL_LINKS.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-neutral-900 dark:text-white transition"
+            >
+              <span className="inline-flex items-center gap-2">
+                <LinkedinIcon className="h-4 w-4" />
+                <span>LinkedIn</span>
+              </span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />
+            </a>
+
+            <a
+              href={SOCIAL_LINKS.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-neutral-900 dark:text-white transition"
+            >
+              <span className="inline-flex items-center gap-2">
+                <GithubIcon className="h-4 w-4" />
+                <span>GitHub</span>
+              </span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />
+            </a>
+
+            <Link
+              href="/contacto"
+              className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-neutral-900 dark:text-white transition"
+            >
+              <span className="inline-flex items-center gap-2">
+                <Nfc className="h-4 w-4" />
+                <span>Tarjeta NFC</span>
+              </span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />
+            </Link>
+          </div>
         </div>
 
         {/* Right Column: Formulario con envío directo a WhatsApp */}

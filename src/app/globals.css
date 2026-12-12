@@ -27,7 +27,14 @@ html:not(.dark) {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
   background-color: var(--background);
+}
+
+@media (max-width: 1023px) {
+  html {
+    scroll-snap-type: y proximity;
+  }
 }
 
 body {
