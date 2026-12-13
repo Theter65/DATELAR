@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowDown, ArrowUpRight, Cpu, X } from "lucide-react";
+import { ArrowUpRight, Cpu, X } from "lucide-react";
 import { APP_LINKS } from "@/config/links";
 import { BackgroundSlideshow } from "./background-slideshow";
 import { BrandLogo } from "./brand-logo";
+import { SectionScrollCue } from "./section-scroll-cue";
 
 const HERO_IMAGES = [
   "/backgrounds/hero-tech.jpg",
@@ -239,15 +240,7 @@ export function Hero() {
           </a>
         </div>
 
-        <div className="flex justify-center pt-5 sm:pt-8">
-          <a
-            href="#sentnldrive"
-            className="inline-flex items-center gap-2 text-[10px] font-medium tracking-[0.25em] text-neutral-800 dark:text-neutral-200 bg-white/85 dark:bg-neutral-900/85 border border-neutral-200 dark:border-white/15 px-4 py-2 rounded-full backdrop-blur-sm hover:text-black dark:hover:text-white uppercase transition"
-          >
-            <span>DESPLAZAR</span>
-            <ArrowDown className="h-3 w-3 animate-bounce" />
-          </a>
-        </div>
+        <SectionScrollCue href="#sentnldrive" />
       </div>
     </section>
   );

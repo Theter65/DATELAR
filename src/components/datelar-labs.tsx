@@ -5,6 +5,7 @@ import { ArrowUpRight, Code2, X, ExternalLink, ShieldCheck, Music, Radio, Termin
 import { APP_LINKS } from "@/config/links";
 import { BackgroundSlideshow } from "./background-slideshow";
 import { BrandLogo } from "./brand-logo";
+import { SectionScrollCue } from "./section-scroll-cue";
 
 const LABS_IMAGES = [
   "/backgrounds/labs-software.jpg",
@@ -126,7 +127,7 @@ export function DatelarLabs() {
   return (
     <section
       id="datelar-labs"
-      className="relative isolate scroll-mt-16 snap-start flex min-h-[calc(100dvh-4rem)] w-full flex-col justify-end lg:justify-center px-4 sm:px-6 md:px-12 pt-10 pb-8 lg:py-14 starlink-border-t overflow-hidden"
+      className="relative isolate scroll-mt-16 snap-start flex min-h-[calc(100dvh-4rem)] w-full flex-col justify-end lg:justify-between px-4 sm:px-6 md:px-12 pt-8 pb-6 lg:py-12 starlink-border-t overflow-hidden"
     >
       {/* Fondo dinámico en PC / imagen vertical nítida estilo Starlink en móvil */}
       <BackgroundSlideshow
@@ -136,6 +137,8 @@ export function DatelarLabs() {
         overlayClassName="lg:bg-gradient-to-b lg:from-white/95 lg:via-white/90 lg:to-white/95 dark:lg:from-black/95 dark:lg:via-black/85 dark:lg:to-black/95"
         mobileOverlayClassName="bg-[linear-gradient(to_bottom,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.22)_38%,rgba(255,255,255,0.88)_60%,rgba(255,255,255,0.97)_100%)] dark:bg-[linear-gradient(to_bottom,rgba(0,0,0,0.12)_0%,rgba(0,0,0,0.30)_42%,rgba(0,0,0,0.82)_65%,rgba(0,0,0,0.96)_100%)]"
       />
+
+      <div className="hidden lg:block" />
 
       <div className="relative z-10 w-full">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-4 lg:pb-12">
@@ -237,6 +240,8 @@ export function DatelarLabs() {
           })}
         </div>
       </div>
+
+      <SectionScrollCue href="#mision" />
 
       {/* Modal Interactivo de Información del Portal */}
       {selectedProject && (
