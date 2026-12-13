@@ -5,7 +5,6 @@ import { ArrowUpRight, Cpu, X } from "lucide-react";
 import { APP_LINKS } from "@/config/links";
 import { BackgroundSlideshow } from "./background-slideshow";
 import { BrandLogo } from "./brand-logo";
-import { SectionScrollCue } from "./section-scroll-cue";
 
 const HERO_IMAGES = [
   "/backgrounds/hero-tech.jpg",
@@ -94,7 +93,7 @@ export function Hero() {
   const activeDetail = HERO_ITEMS.find((item) => item.key === selectedItem) || null;
 
   return (
-    <section className="relative isolate snap-start flex min-h-[100dvh] w-full flex-col justify-between pt-20 sm:pt-28 pb-6 sm:pb-12 px-4 sm:px-6 md:px-12 overflow-hidden">
+    <section className="relative isolate snap-start flex min-h-[100dvh] w-full flex-col justify-between pt-20 sm:pt-28 pb-8 sm:pb-12 px-4 sm:px-6 md:px-12 overflow-hidden">
       {/* Fondo dinámico en PC / imagen vertical nítida en móvil */}
       <BackgroundSlideshow
         images={HERO_IMAGES}
@@ -239,8 +238,6 @@ export function Hero() {
             </div>
           </a>
         </div>
-
-        <SectionScrollCue href="#sentnldrive" />
       </div>
     </section>
   );

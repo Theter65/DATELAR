@@ -3,12 +3,13 @@
 import { useEffect } from "react";
 
 const NAVBAR_HEIGHT = 64;
-const IDLE_SETTLE_MS = 220;
+const IDLE_SETTLE_MS = 190;
 const MIN_SEAM_TRIGGER_PX = 64;
 const TALL_SECTION_GUARD_PX = 40;
 
-function easeInOutCubic(t: number): number {
-  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+// Smooth deceleration right from frame 1 (no initial dead pause)
+function easeOutCubic(t: number): number {
+  return 1 - Math.pow(1 - t, 3);
 }
 
 interface SectionMetric {
@@ -46,7 +47,6 @@ export function SmoothSectionSnap() {
     let settleTimer: number | null = null;
     let isPointerOrTouchDown = false;
     let isGliding = false;
-    let lastGlideY = window.scrollY;
     let prevSampleY = window.scrollY;
     let gestureOriginY = window.scrollY;
     let lastStepDir: 1 | -1 | 0 = 0;
@@ -72,7 +72,10 @@ export function SmoothSectionSnap() {
         window.cancelAnimationFrame(rafId);
         rafId = null;
       }
-      isGliding = false;
+      if (isGliding) {
+        isGliding = false;
+        ignoreTrailingScrollUntil = performance.now() + 80;
+      }
     };
 
     const glideTo = (rawTargetY: number) => {
@@ -94,24 +97,22 @@ export function SmoothSectionSnap() {
 
       if (prefersReducedMotion.matches) {
         window.scrollTo({ top: targetY, behavior: "instant" });
-        ignoreTrailingScrollUntil = performance.now() + 80;
+        ignoreTrailingScrollUntil = performance.now() + 90;
         resetGestureTracking(targetY);
         return;
       }
 
       isGliding = true;
-      lastGlideY = startY;
-      const duration = Math.min(840, Math.max(480, 420 + distance * 0.45));
+      const duration = Math.min(620, Math.max(380, 320 + distance * 0.35));
       const startTime = performance.now();
 
       const step = (now: number) => {
         if (!isGliding) return;
         const elapsed = now - startTime;
         const progress = Math.min(1, elapsed / duration);
-        const eased = easeInOutCubic(progress);
+        const eased = easeOutCubic(progress);
         const nextY = startY + (targetY - startY) * eased;
 
-        lastGlideY = nextY;
         window.scrollTo({ top: nextY, behavior: "instant" });
 
         if (progress < 1) {
@@ -119,7 +120,7 @@ export function SmoothSectionSnap() {
         } else {
           rafId = null;
           isGliding = false;
-          ignoreTrailingScrollUntil = performance.now() + 80;
+          ignoreTrailingScrollUntil = performance.now() + 90;
           resetGestureTracking(window.scrollY);
         }
       };
@@ -164,13 +165,13 @@ export function SmoothSectionSnap() {
         return;
       }
 
-      if (currentY <= 8) {
+      if (currentY <= 10) {
         resetGestureTracking(currentY);
         return;
       }
 
       // Already neatly aligned to a section
-      if (metrics.some((m) => Math.abs(m.snapTop - currentY) <= 8)) {
+      if (metrics.some((m) => Math.abs(m.snapTop - currentY) <= 10)) {
         resetGestureTracking(currentY);
         return;
       }
@@ -190,7 +191,7 @@ export function SmoothSectionSnap() {
       const nextViewportTop = next.snapTop + NAVBAR_HEIGHT - currentY;
       const nextVisiblePx = vh - nextViewportTop;
 
-      // If no seam with the next section is visible (e.g., reading inside a taller/expanded section), never yank back
+      // Never pull back while reading inside a taller or expanded section
       if (nextVisiblePx <= 0) {
         resetGestureTracking(currentY);
         return;
@@ -205,7 +206,7 @@ export function SmoothSectionSnap() {
       const minSeamPx = Math.min(MIN_SEAM_TRIGGER_PX, viewportBodyH * 0.12);
 
       if (effectiveDir > 0) {
-        // Intentional downward scroll: only glide forward cleanly, never pull back
+        // Downward scroll: glide forward cleanly once seam passes threshold, never pull back
         if (nextVisiblePx >= minSeamPx) {
           glideTo(next.snapTop);
         }
@@ -213,7 +214,7 @@ export function SmoothSectionSnap() {
       }
 
       if (effectiveDir < 0) {
-        // Intentional upward scroll: only glide upward cleanly, never pull forward
+        // Upward scroll: glide upward cleanly, never reverse downward
         const prevVisiblePx = nextViewportTop - NAVBAR_HEIGHT;
         if (prevVisiblePx >= minSeamPx) {
           const targetUp = isCurrTall
@@ -224,7 +225,7 @@ export function SmoothSectionSnap() {
         return;
       }
 
-      // Tiny non-directional adjustment (e.g. slight drag release near alignment)
+      // Tiny micro-adjustment near alignment without directional delta
       const distToCurr = Math.abs(currentY - curr.snapTop);
       const distToNext = Math.abs(next.snapTop - currentY);
       if (Math.min(distToCurr, distToNext) <= 48) {
@@ -234,26 +235,18 @@ export function SmoothSectionSnap() {
 
     const scheduleSettle = () => {
       clearSettleTimer();
+      if (isPointerOrTouchDown || isGliding) return;
       settleTimer = window.setTimeout(evaluateAndSnap, IDLE_SETTLE_MS);
     };
 
     const onScroll = () => {
+      // Ignore our own animation frames & immediate trailing scroll event so high-DPR mobile browsers never cancel mid-glide
+      if (isGliding) return;
+
       const nowY = window.scrollY;
-
-      if (isGliding) {
-        // External scroll (e.g. dragging scrollbar) interrupts our glide
-        if (Math.abs(nowY - lastGlideY) > 6) {
-          cancelGlide();
-        } else {
-          return;
-        }
-      }
-
-      if (
-        performance.now() < ignoreTrailingScrollUntil &&
-        Math.abs(nowY - prevSampleY) <= 4
-      ) {
+      if (performance.now() < ignoreTrailingScrollUntil) {
         prevSampleY = nowY;
+        gestureOriginY = nowY;
         return;
       }
 
@@ -290,6 +283,13 @@ export function SmoothSectionSnap() {
       scheduleSettle();
     };
 
+    const onPointerDown = (e: PointerEvent) => {
+      // Cancel glide immediately if the user grabs the browser scrollbar track
+      if (e.clientX >= document.documentElement.clientWidth - 22) {
+        onUserInterrupt();
+      }
+    };
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (
         e.key === "ArrowDown" ||
@@ -304,7 +304,6 @@ export function SmoothSectionSnap() {
       }
     };
 
-    // Unify same-page hash anchor clicks (DESPLAZAR ↓, Navbar links, Hero CTA) with the same gentle glide
     const onAnchorClick = (e: MouseEvent) => {
       if (
         e.defaultPrevented ||
@@ -365,6 +364,7 @@ export function SmoothSectionSnap() {
     window.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("touchend", onTouchEnd, { passive: true });
     window.addEventListener("touchcancel", onTouchEnd, { passive: true });
+    window.addEventListener("pointerdown", onPointerDown, { passive: true });
     window.addEventListener("keydown", onKeyDown, { passive: true });
     document.addEventListener("click", onAnchorClick);
 
@@ -376,6 +376,7 @@ export function SmoothSectionSnap() {
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchend", onTouchEnd);
       window.removeEventListener("touchcancel", onTouchEnd);
+      window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("click", onAnchorClick);
     };

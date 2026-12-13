@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Compass } from "lucide-react";
 import { BackgroundSlideshow } from "./background-slideshow";
-import { SectionScrollCue } from "./section-scroll-cue";
 
 const VISION_IMAGES = [
   "/backgrounds/hero-tech-alt.jpg",
@@ -18,7 +17,7 @@ export function MissionVision() {
   return (
     <section
       id="mision"
-      className="relative isolate scroll-mt-16 snap-start flex min-h-[calc(100dvh-4rem)] w-full flex-col justify-end lg:justify-between px-4 sm:px-6 md:px-12 pt-10 pb-6 lg:py-12 starlink-border-t overflow-hidden"
+      className="relative isolate scroll-mt-16 snap-start flex min-h-[calc(100dvh-4rem)] w-full flex-col justify-end lg:justify-center px-4 sm:px-6 md:px-12 pt-10 pb-8 lg:py-12 starlink-border-t overflow-hidden"
     >
       <BackgroundSlideshow
         images={VISION_IMAGES}
@@ -27,8 +26,6 @@ export function MissionVision() {
         overlayClassName="lg:bg-gradient-to-r lg:from-white lg:from-0% lg:via-white lg:via-55% lg:to-white/25 lg:to-100% dark:lg:from-black dark:lg:from-0% dark:lg:via-black/95 dark:lg:via-55% dark:lg:to-black/40 dark:lg:to-100%"
         mobileOverlayClassName="bg-[linear-gradient(to_bottom,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.22)_38%,rgba(255,255,255,0.88)_60%,rgba(255,255,255,0.97)_100%)] dark:bg-[linear-gradient(to_bottom,rgba(0,0,0,0.12)_0%,rgba(0,0,0,0.30)_42%,rgba(0,0,0,0.82)_65%,rgba(0,0,0,0.96)_100%)]"
       />
-
-      <div className="hidden lg:block" />
 
       <div className="relative z-10 w-full space-y-5 lg:space-y-12">
         <div className="space-y-3 sm:space-y-4">
@@ -114,8 +111,6 @@ export function MissionVision() {
           </div>
         </div>
       </div>
-
-      <SectionScrollCue href="#contacto" />
     </section>
   );
 }

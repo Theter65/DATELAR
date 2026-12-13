@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { APP_LINKS } from "@/config/links";
 import { BackgroundSlideshow } from "./background-slideshow";
 import { SentinelConsole } from "./sentinel-console";
-import { SectionScrollCue } from "./section-scroll-cue";
 import {
   MapPin,
   AlertTriangle,
@@ -75,7 +74,7 @@ export function Products() {
       {/* 1. SENTNLDRIVE */}
       <section
         id="sentnldrive"
-        className="relative isolate scroll-mt-16 snap-start flex min-h-[calc(100dvh-4rem)] w-full flex-col justify-end lg:justify-between px-4 sm:px-6 md:px-12 pt-8 pb-6 lg:py-12 starlink-border-t overflow-hidden"
+        className="relative isolate scroll-mt-16 snap-start flex min-h-[calc(100dvh-4rem)] w-full flex-col justify-end lg:justify-center px-4 sm:px-6 md:px-12 pt-8 pb-8 lg:py-12 starlink-border-t overflow-hidden"
       >
         <BackgroundSlideshow
           images={SENTINEL_IMAGES}
@@ -84,8 +83,6 @@ export function Products() {
           overlayClassName="lg:bg-gradient-to-r lg:from-white lg:from-0% lg:via-white lg:via-55% lg:to-white/20 lg:to-100% dark:lg:from-black dark:lg:from-0% dark:lg:via-black/95 dark:lg:via-55% dark:lg:to-black/35 dark:lg:to-100%"
           mobileOverlayClassName="bg-[linear-gradient(to_bottom,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.22)_38%,rgba(255,255,255,0.88)_60%,rgba(255,255,255,0.97)_100%)] dark:bg-[linear-gradient(to_bottom,rgba(0,0,0,0.12)_0%,rgba(0,0,0,0.30)_42%,rgba(0,0,0,0.82)_65%,rgba(0,0,0,0.96)_100%)]"
         />
-
-        <div className="hidden lg:block" />
 
         <div className="grid gap-8 lg:gap-12 lg:grid-cols-12 lg:items-center relative z-10">
           <div className="space-y-4 lg:space-y-6 lg:col-span-7">
@@ -183,14 +180,12 @@ export function Products() {
             <SentinelConsole />
           </div>
         </div>
-
-        <SectionScrollCue href="#accesos-qr" />
       </section>
 
       {/* 2. DATELAR ACCESS */}
       <section
         id="accesos-qr"
-        className="relative isolate scroll-mt-16 snap-start flex min-h-[calc(100dvh-4rem)] w-full flex-col justify-end lg:justify-between px-4 sm:px-6 md:px-12 pt-8 pb-6 lg:py-12 starlink-border-t overflow-hidden"
+        className="relative isolate scroll-mt-16 snap-start flex min-h-[calc(100dvh-4rem)] w-full flex-col justify-end lg:justify-center px-4 sm:px-6 md:px-12 pt-8 pb-8 lg:py-12 starlink-border-t overflow-hidden"
       >
         <BackgroundSlideshow
           images={ACCESS_IMAGES}
@@ -199,8 +194,6 @@ export function Products() {
           overlayClassName="lg:bg-gradient-to-r lg:from-white lg:from-0% lg:via-white lg:via-55% lg:to-white/20 lg:to-100% dark:lg:from-black dark:lg:from-0% dark:lg:via-black/95 dark:lg:via-55% dark:lg:to-black/35 dark:lg:to-100%"
           mobileOverlayClassName="bg-[linear-gradient(to_bottom,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.22)_38%,rgba(255,255,255,0.88)_60%,rgba(255,255,255,0.97)_100%)] dark:bg-[linear-gradient(to_bottom,rgba(0,0,0,0.12)_0%,rgba(0,0,0,0.30)_42%,rgba(0,0,0,0.82)_65%,rgba(0,0,0,0.96)_100%)]"
         />
-
-        <div className="hidden lg:block" />
 
         <div className="grid gap-8 lg:gap-12 lg:grid-cols-12 lg:items-center relative z-10">
           <div className="space-y-4 lg:space-y-6 lg:col-span-7">
@@ -326,14 +319,12 @@ export function Products() {
             </div>
           </div>
         </div>
-
-        <SectionScrollCue href="#hardware-iot" />
       </section>
 
       {/* 3. HARDWARE & IOT */}
       <section
         id="hardware-iot"
-        className="relative isolate scroll-mt-16 snap-start flex min-h-[calc(100dvh-4rem)] w-full flex-col justify-end lg:justify-between px-4 sm:px-6 md:px-12 pt-8 pb-6 lg:py-12 starlink-border-t overflow-hidden"
+        className="relative isolate scroll-mt-16 snap-start flex min-h-[calc(100dvh-4rem)] w-full flex-col justify-end lg:justify-center px-4 sm:px-6 md:px-12 pt-8 pb-8 lg:py-12 starlink-border-t overflow-hidden"
       >
         <BackgroundSlideshow
           images={HARDWARE_IMAGES}
@@ -342,8 +333,6 @@ export function Products() {
           overlayClassName="lg:bg-gradient-to-r lg:from-white lg:from-0% lg:via-white lg:via-55% lg:to-white/20 lg:to-100% dark:lg:from-black dark:lg:from-0% dark:lg:via-black/95 dark:lg:via-55% dark:lg:to-black/35 dark:lg:to-100%"
           mobileOverlayClassName="bg-[linear-gradient(to_bottom,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.22)_38%,rgba(255,255,255,0.88)_60%,rgba(255,255,255,0.97)_100%)] dark:bg-[linear-gradient(to_bottom,rgba(0,0,0,0.12)_0%,rgba(0,0,0,0.30)_42%,rgba(0,0,0,0.82)_65%,rgba(0,0,0,0.96)_100%)]"
         />
-
-        <div className="hidden lg:block" />
 
         <div>
         <div className="max-w-3xl space-y-3 sm:space-y-4 relative z-10">
@@ -416,8 +405,6 @@ export function Products() {
           </a>
         </div>
         </div>
-
-        <SectionScrollCue href="#datelar-labs" />
       </section>
     </div>
   );
