@@ -5,10 +5,12 @@ import { DatelarLabs } from "@/components/datelar-labs";
 import { MissionVision } from "@/components/mission-vision";
 import { ContactSection } from "@/components/contact-section";
 import { Footer } from "@/components/footer";
+import { SmoothSectionSnap } from "@/components/smooth-section-snap";
 
 export default function Home() {
   return (
     <div className="relative min-h-screen w-full bg-white dark:bg-black text-neutral-900 dark:text-white selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-black transition-colors duration-200">
+      <SmoothSectionSnap />
       {/* Top Starlink-style Minimalist Navbar */}
       <Navbar />
 

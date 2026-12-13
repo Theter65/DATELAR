@@ -27,7 +27,6 @@ html:not(.dark) {
 
 html {
   scroll-behavior: smooth;
-  scroll-snap-type: y proximity;
   background-color: var(--background);
 }
 
