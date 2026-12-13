@@ -126,7 +126,7 @@ export function DatelarLabs() {
   return (
     <section
       id="datelar-labs"
-      className="relative isolate scroll-mt-16 snap-start flex min-h-[calc(100svh-4rem)] lg:min-h-[85vh] w-full flex-col justify-end lg:justify-center px-4 sm:px-6 md:px-12 pt-10 pb-8 lg:py-24 starlink-border-t overflow-hidden"
+      className="relative isolate scroll-mt-16 snap-start flex min-h-[calc(100dvh-4rem)] lg:min-h-[85vh] w-full flex-col justify-end lg:justify-center px-4 sm:px-6 md:px-12 pt-10 pb-8 lg:py-24 starlink-border-t overflow-hidden"
     >
       {/* Fondo dinámico en PC / imagen vertical nítida estilo Starlink en móvil */}
       <BackgroundSlideshow
