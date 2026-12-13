@@ -74,7 +74,7 @@ export function Products() {
       {/* 1. SENTNLDRIVE */}
       <section
         id="sentnldrive"
-        className="relative isolate scroll-mt-16 snap-start flex min-h-[calc(100dvh-4rem)] lg:min-h-[90vh] w-full flex-col justify-end lg:justify-center px-4 sm:px-6 md:px-12 pt-10 pb-8 lg:py-24 starlink-border-t overflow-hidden"
+        className="relative isolate scroll-mt-16 snap-start flex min-h-[calc(100dvh-4rem)] w-full flex-col justify-end lg:justify-center px-4 sm:px-6 md:px-12 pt-10 pb-8 lg:py-16 starlink-border-t overflow-hidden"
       >
         <BackgroundSlideshow
           images={SENTINEL_IMAGES}
@@ -185,7 +185,7 @@ export function Products() {
       {/* 2. DATELAR ACCESS */}
       <section
         id="accesos-qr"
-        className="relative isolate scroll-mt-16 snap-start flex min-h-[calc(100dvh-4rem)] lg:min-h-[90vh] w-full flex-col justify-end lg:justify-center px-4 sm:px-6 md:px-12 pt-10 pb-8 lg:py-24 starlink-border-t overflow-hidden"
+        className="relative isolate scroll-mt-16 snap-start flex min-h-[calc(100dvh-4rem)] w-full flex-col justify-end lg:justify-center px-4 sm:px-6 md:px-12 pt-10 pb-8 lg:py-16 starlink-border-t overflow-hidden"
       >
         <BackgroundSlideshow
           images={ACCESS_IMAGES}
@@ -324,7 +324,7 @@ export function Products() {
       {/* 3. HARDWARE & IOT */}
       <section
         id="hardware-iot"
-        className="relative isolate scroll-mt-16 snap-start flex min-h-[calc(100dvh-4rem)] lg:min-h-[75vh] w-full flex-col justify-end lg:justify-center px-4 sm:px-6 md:px-12 pt-10 pb-8 lg:py-24 starlink-border-t overflow-hidden"
+        className="relative isolate scroll-mt-16 snap-start flex min-h-[calc(100dvh-4rem)] w-full flex-col justify-end lg:justify-center px-4 sm:px-6 md:px-12 pt-10 pb-8 lg:py-16 starlink-border-t overflow-hidden"
       >
         <BackgroundSlideshow
           images={HARDWARE_IMAGES}

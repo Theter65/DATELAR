@@ -48,7 +48,7 @@ export function ContactSection() {
   return (
     <section
       id="contacto"
-      className="w-full scroll-mt-16 snap-start min-h-[calc(100dvh-4rem)] lg:min-h-0 flex flex-col justify-center px-4 sm:px-6 md:px-12 py-12 sm:py-24 starlink-border-t"
+      className="w-full scroll-mt-16 snap-start min-h-[calc(100dvh-4rem)] flex flex-col justify-center px-4 sm:px-6 md:px-12 py-12 sm:py-16 starlink-border-t"
     >
       <div className="grid gap-6 sm:gap-10 lg:gap-12 lg:grid-cols-12 lg:items-start">
         {/* Left Column: Título limpio + botones de redes sociales (sin textos ni viñetas extra) */}
