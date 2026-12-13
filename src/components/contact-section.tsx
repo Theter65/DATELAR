@@ -58,7 +58,7 @@ export function ContactSection() {
               06 &middot; Consulta Directa
             </span>
 
-            <h2 className="text-3xl font-medium tracking-tight text-neutral-900 dark:text-white sm:text-5xl">
+            <h2 className="text-[2.1rem] leading-[1.06] font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-5xl">
               CONTACTO &amp; COTIZACIONES
             </h2>
           </div>
@@ -149,10 +149,10 @@ export function ContactSection() {
               <div className="text-xs font-mono tracking-widest text-neutral-900 dark:text-white uppercase">
                 COTIZACIÓN LISTA PARA ENVIAR
               </div>
-              <h3 className="text-xl sm:text-2xl font-medium text-neutral-900 dark:text-white">
+              <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
                 Redirigiendo a WhatsApp
               </h3>
-              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 max-w-md mx-auto">
+              <p className="text-sm sm:text-base leading-relaxed text-neutral-600 dark:text-neutral-300 max-w-md mx-auto">
                 Tu consulta ya está armada con todos tus datos. Si no se abrió WhatsApp automáticamente, pulsa el botón de abajo.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">

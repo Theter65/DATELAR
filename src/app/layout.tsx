@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
+import { Barlow } from "next/font/google";
 import "./globals.css";
+
+const barlow = Barlow({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-barlow",
+  display: "swap",
+});
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -116,7 +124,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" className="dark">
+    <html lang="es" className={`dark ${barlow.variable}`}>
       <head>
         <link rel="icon" href="/brand/06-Iconos-app-y-redes/favicon.svg" type="image/svg+xml" />
         <script
@@ -128,7 +136,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
-      <body className="min-h-screen antialiased transition-colors duration-200">
+      <body className={`${barlow.className} font-sans min-h-screen antialiased transition-colors duration-200`}>
         {children}
       </body>
     </html>

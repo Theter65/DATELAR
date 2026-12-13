@@ -9,7 +9,7 @@ import { SmoothSectionSnap } from "@/components/smooth-section-snap";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen w-full bg-white dark:bg-black text-neutral-900 dark:text-white selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-black transition-colors duration-200">
+    <div className="relative min-h-screen w-full bg-[#fafafa] dark:bg-[#0a0a0a] text-neutral-900 dark:text-neutral-100 selection:bg-neutral-900 selection:text-neutral-50 dark:selection:bg-neutral-100 dark:selection:text-neutral-900 transition-colors duration-200">
       <SmoothSectionSnap />
       {/* Top Starlink-style Minimalist Navbar */}
       <Navbar />

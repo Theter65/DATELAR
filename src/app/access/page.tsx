@@ -23,8 +23,8 @@ export default function AccessRedirectPage() {
           <div className="text-[10px] font-mono tracking-widest text-neutral-400 uppercase">
             REDIRECCIONANDO APLICACIÓN
           </div>
-          <h1 className="text-2xl font-medium tracking-tight">DATELAR ACCESS</h1>
-          <p className="text-xs text-neutral-400 font-sans leading-relaxed">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-100">DATELAR ACCESS</h1>
+          <p className="text-sm text-neutral-300 font-sans leading-relaxed">
             El portal de Datelar Access se encuentra alojado en su propia plataforma independiente.
           </p>
         </div>

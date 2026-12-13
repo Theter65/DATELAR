@@ -3,9 +3,9 @@
 import { useEffect } from "react";
 
 const NAVBAR_HEIGHT = 64;
-const IDLE_SETTLE_MS = 190;
+const IDLE_SETTLE_MS = 170;
 const MIN_SEAM_TRIGGER_PX = 64;
-const TALL_SECTION_GUARD_PX = 40;
+const TALL_SECTION_GUARD_PX = 135; // Prevents Android Chrome 100dvh address-bar height delta from falsely snapping down
 
 // Smooth deceleration right from frame 1 (no initial dead pause)
 function easeOutCubic(t: number): number {
@@ -103,7 +103,7 @@ export function SmoothSectionSnap() {
       }
 
       isGliding = true;
-      const duration = Math.min(620, Math.max(380, 320 + distance * 0.35));
+      const duration = Math.min(560, Math.max(360, 300 + distance * 0.32));
       const startTime = performance.now();
 
       const step = (now: number) => {
@@ -206,21 +206,25 @@ export function SmoothSectionSnap() {
       const minSeamPx = Math.min(MIN_SEAM_TRIGGER_PX, viewportBodyH * 0.12);
 
       if (effectiveDir > 0) {
-        // Downward scroll: glide forward cleanly once seam passes threshold, never pull back
-        if (nextVisiblePx >= minSeamPx) {
+        // Downward scroll: glide strictly forward once seam passes threshold, never pull back
+        if (nextVisiblePx >= minSeamPx && next.snapTop > currentY + 4) {
           glideTo(next.snapTop);
         }
         return;
       }
 
       if (effectiveDir < 0) {
-        // Upward scroll: glide upward cleanly, never reverse downward
+        // Upward scroll: glide strictly upward, never reverse downward (prevents trapping against URL-bar resize)
         const prevVisiblePx = nextViewportTop - NAVBAR_HEIGHT;
         if (prevVisiblePx >= minSeamPx) {
-          const targetUp = isCurrTall
-            ? Math.max(curr.snapTop, next.snapTop - viewportBodyH)
-            : curr.snapTop;
-          glideTo(targetUp);
+          const isDesktop = window.innerWidth >= 1024;
+          const targetUp =
+            isDesktop && isCurrTall
+              ? Math.max(curr.snapTop, next.snapTop - viewportBodyH)
+              : curr.snapTop;
+          if (targetUp < currentY - 4) {
+            glideTo(targetUp);
+          }
         }
         return;
       }

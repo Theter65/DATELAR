@@ -124,7 +124,7 @@ export function ContactoNfcView() {
 
           <div className="space-y-2">
             <div className="flex flex-wrap items-baseline gap-2">
-              <h1 className="text-3xl font-medium tracking-tight text-neutral-900 dark:text-white">
+              <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
                 {CONTACT_INFO.company}
               </h1>
               <span className="text-xs font-mono tracking-wider text-neutral-600 dark:text-neutral-300 uppercase">
@@ -132,7 +132,7 @@ export function ContactoNfcView() {
               </span>
             </div>
 
-            <p className="text-xs font-mono tracking-wider text-neutral-700 dark:text-neutral-200 uppercase">
+            <p className="text-xs sm:text-sm font-mono tracking-wider text-neutral-700 dark:text-neutral-300 leading-relaxed uppercase">
               {CONTACT_INFO.tagline}
             </p>
           </div>

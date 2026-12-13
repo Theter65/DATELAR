@@ -35,7 +35,7 @@ export function MissionVision() {
 
           <div className="flex items-center gap-3">
             <Compass className="h-8 w-8 sm:h-10 sm:w-10 text-neutral-900 dark:text-white shrink-0" />
-            <h2 className="text-3xl font-medium tracking-tight text-neutral-900 dark:text-white sm:text-5xl lg:text-6xl">
+            <h2 className="text-[2.1rem] leading-[1.06] font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-5xl lg:text-[4rem]">
               MISIÓN &amp; VISIÓN
             </h2>
           </div>
@@ -47,7 +47,7 @@ export function MissionVision() {
             <span className="text-[10px] font-mono tracking-widest text-neutral-500 dark:text-neutral-400 uppercase">
               {activeTab === "mision" ? "PROPÓSITO // MISIÓN" : "PROYECCIÓN // VISIÓN"}
             </span>
-            <p className="text-sm leading-relaxed font-light text-neutral-900 dark:text-white">
+            <p className="text-base leading-relaxed font-normal text-neutral-800 dark:text-neutral-200">
               {activeTab === "mision" ? (
                 <>
                   “Diseñar, integrar y desplegar soluciones de{" "}
@@ -93,19 +93,19 @@ export function MissionVision() {
         {/* Vista Escritorio (lg+): Ambas tarjetas lado a lado */}
         <div className="hidden lg:grid gap-8 lg:grid-cols-2">
           <div className="border border-neutral-200 dark:border-white/10 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm p-10 space-y-4 shadow-sm">
-            <span className="text-xs font-mono tracking-widest text-neutral-500 uppercase">
+            <span className="text-xs font-mono tracking-widest text-neutral-500 dark:text-neutral-400 uppercase">
               PROPÓSITO // MISIÓN
             </span>
-            <p className="text-2xl lg:text-3xl font-light text-neutral-900 dark:text-white leading-snug">
-              “Diseñar, integrar y desplegar soluciones de <span className="font-medium text-neutral-900 dark:text-white">hardware IoT y software</span> que transformen datos en decisiones operativas eficientes.”
+            <p className="text-2xl lg:text-[1.95rem] font-normal text-neutral-800 dark:text-neutral-200 leading-relaxed">
+              “Diseñar, integrar y desplegar soluciones de <span className="font-semibold text-neutral-900 dark:text-neutral-100">hardware IoT y software</span> que transformen datos en decisiones operativas eficientes.”
             </p>
           </div>
 
           <div className="border border-neutral-200 dark:border-white/10 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm p-10 space-y-4 shadow-sm">
-            <span className="text-xs font-mono tracking-widest text-neutral-500 uppercase">
+            <span className="text-xs font-mono tracking-widest text-neutral-500 dark:text-neutral-400 uppercase">
               PROYECCIÓN // VISIÓN
             </span>
-            <p className="text-2xl lg:text-3xl font-light text-neutral-900 dark:text-white leading-snug">
+            <p className="text-2xl lg:text-[1.95rem] font-normal text-neutral-800 dark:text-neutral-200 leading-relaxed">
               “Consolidarnos como el referente en soluciones de seguridad, rastreo y control de accesos, reconocidos por la confiabilidad de nuestros servicios y la satisfacción de nuestros clientes.”
             </p>
           </div>

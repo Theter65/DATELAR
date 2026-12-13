@@ -103,12 +103,12 @@ export function Products() {
                 alt="SENTNLDRIVE"
                 className="h-9 w-9 sm:h-11 sm:w-11 object-contain shrink-0"
               />
-              <h2 className="text-3xl font-medium tracking-tight text-neutral-900 dark:text-white sm:text-5xl lg:text-6xl">
+              <h2 className="text-[2.1rem] leading-[1.06] font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-5xl lg:text-[4rem]">
                 SENTNLDRIVE
               </h2>
             </div>
 
-            <p className="max-w-xl text-sm text-neutral-700 dark:text-neutral-200 leading-relaxed">
+            <p className="max-w-xl text-base sm:text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed">
               Monitoreo satelital GPS en vivo, alertas de velocidad y detección de eventos de riesgo para el control operativo de flotas comerciales.
             </p>
 
@@ -216,12 +216,12 @@ export function Products() {
                 alt="Datelar Access"
                 className="h-9 w-9 sm:h-11 sm:w-11 object-contain shrink-0 hidden dark:block"
               />
-              <h2 className="text-3xl font-medium tracking-tight text-neutral-900 dark:text-white sm:text-5xl lg:text-6xl">
+              <h2 className="text-[2.1rem] leading-[1.06] font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-5xl lg:text-[4rem]">
                 DATELAR ACCESS
               </h2>
             </div>
 
-            <p className="max-w-xl text-sm text-neutral-700 dark:text-neutral-200 leading-relaxed">
+            <p className="max-w-xl text-base sm:text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed">
               Boletos digitales con código QR único, control de aforo en tiempo real y validación instantánea en puertas, operativo incluso sin internet.
             </p>
 
@@ -342,12 +342,12 @@ export function Products() {
 
           <div className="flex items-center gap-3">
             <Cpu className="h-8 w-8 sm:h-10 sm:w-10 text-neutral-900 dark:text-white shrink-0" />
-            <h2 className="text-3xl font-medium tracking-tight text-neutral-900 dark:text-white sm:text-5xl lg:text-6xl">
+            <h2 className="text-[2.1rem] leading-[1.06] font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-5xl lg:text-[4rem]">
               HARDWARE &amp; IOT
             </h2>
           </div>
 
-          <p className="text-sm text-neutral-700 dark:text-neutral-300 font-normal leading-relaxed max-w-xl">
+          <p className="text-base sm:text-lg text-neutral-700 dark:text-neutral-300 font-normal leading-relaxed max-w-xl">
             Diseño e integración de equipos electrónicos dedicados para la industria.
           </p>
         </div>
@@ -358,31 +358,31 @@ export function Products() {
           } grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 pt-6 sm:pt-8 relative z-10`}
         >
           <div className="border border-neutral-200 dark:border-white/10 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm p-4 sm:p-5 space-y-1.5 sm:space-y-2 shadow-sm">
-            <Cpu className="h-5 w-5 text-neutral-900 dark:text-white" />
-            <h3 className="text-xs sm:text-sm font-semibold text-neutral-900 dark:text-white uppercase tracking-wider">
+            <Cpu className="h-5 w-5 text-neutral-900 dark:text-neutral-100" />
+            <h3 className="text-sm sm:text-base font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 uppercase">
               Supervisión Remota
             </h3>
-            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
               Lectura y transmisión de sensores en maquinaria e instalaciones de campo.
             </p>
           </div>
 
           <div className="border border-neutral-200 dark:border-white/10 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm p-4 sm:p-5 space-y-1.5 sm:space-y-2 shadow-sm">
-            <Activity className="h-5 w-5 text-neutral-900 dark:text-white" />
-            <h3 className="text-xs sm:text-sm font-semibold text-neutral-900 dark:text-white uppercase tracking-wider">
+            <Activity className="h-5 w-5 text-neutral-900 dark:text-neutral-100" />
+            <h3 className="text-sm sm:text-base font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 uppercase">
               Alertas Tempranas
             </h3>
-            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
               Detección anticipada de anomalías operativas para prevenir paradas críticas.
             </p>
           </div>
 
           <div className="border border-neutral-200 dark:border-white/10 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm p-4 sm:p-5 space-y-1.5 sm:space-y-2 shadow-sm">
-            <Layers className="h-5 w-5 text-neutral-900 dark:text-white" />
-            <h3 className="text-xs sm:text-sm font-semibold text-neutral-900 dark:text-white uppercase tracking-wider">
+            <Layers className="h-5 w-5 text-neutral-900 dark:text-neutral-100" />
+            <h3 className="text-sm sm:text-base font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 uppercase">
               Equipos Autónomos
             </h3>
-            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
               Dispositivos resistentes a ambientes severos con consumo optimizado.
             </p>
           </div>

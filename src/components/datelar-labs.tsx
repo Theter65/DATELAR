@@ -146,12 +146,12 @@ export function DatelarLabs() {
 
             <div className="flex items-center gap-3">
               <BrandLogo size={32} showText={false} />
-              <h2 className="text-3xl font-medium tracking-tight text-neutral-900 dark:text-white sm:text-5xl lg:text-6xl">
+              <h2 className="text-[2.1rem] leading-[1.06] font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-5xl lg:text-[4rem]">
                 DATELAR LABS
               </h2>
             </div>
 
-            <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-200 font-normal leading-relaxed">
+            <p className="text-base sm:text-lg text-neutral-700 dark:text-neutral-300 font-normal leading-relaxed">
               Laboratorio de innovación tecnológica de Datelar. Desarrollamos plataformas y utilidades digitales orientadas a resolver necesidades operativas.
             </p>
           </div>
@@ -188,9 +188,9 @@ export function DatelarLabs() {
             return (
               <div
                 key={item.id}
-                className="border border-neutral-200 dark:border-white/10 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm p-4 sm:p-8 flex flex-col justify-between hover:border-neutral-400 dark:hover:border-white/20 transition shadow-sm group"
+                className="border border-neutral-200 dark:border-white/10 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm p-4 sm:p-6 flex flex-col justify-between hover:border-neutral-400 dark:hover:border-white/20 transition shadow-sm group"
               >
-                <div className="space-y-2.5 sm:space-y-4">
+                <div className="space-y-2.5 sm:space-y-3.5">
                   <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-neutral-500 tracking-wider">
                     <span className="truncate">{item.category}</span>
                     <span className="text-neutral-700 dark:text-neutral-400 border border-neutral-200 dark:border-white/10 px-1.5 py-0.5 bg-neutral-50 dark:bg-white/5 whitespace-nowrap">
@@ -199,13 +199,13 @@ export function DatelarLabs() {
                   </div>
 
                   <div className="flex items-center gap-2.5 sm:gap-3">
-                    <Icon className="h-5 w-5 text-neutral-700 dark:text-white/70 group-hover:text-black dark:group-hover:text-white transition shrink-0" />
-                    <h3 className="text-lg sm:text-2xl font-medium text-neutral-900 dark:text-white tracking-wide">
+                    <Icon className="h-5 w-5 text-neutral-700 dark:text-white/70 group-hover:text-neutral-900 dark:group-hover:text-neutral-100 transition shrink-0" />
+                    <h3 className="text-xl sm:text-2xl font-semibold text-neutral-900 dark:text-neutral-100 tracking-tight">
                       {item.title}
                     </h3>
                   </div>
 
-                  <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed font-sans">
+                  <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed font-sans">
                     {item.desc}
                   </p>
                 </div>
@@ -254,11 +254,11 @@ export function DatelarLabs() {
               <div className="text-[10px] font-mono tracking-widest text-neutral-500 uppercase">
                 {selectedProject.category} &middot; {selectedProject.tag}
               </div>
-              <h3 className="text-2xl font-medium text-neutral-900 dark:text-white">{selectedProject.title}</h3>
-              <p className="text-xs font-mono text-neutral-500">{selectedProject.details.subtitle}</p>
+              <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">{selectedProject.title}</h3>
+              <p className="text-xs font-mono text-neutral-500 dark:text-neutral-400">{selectedProject.details.subtitle}</p>
             </div>
 
-            <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed font-sans">
+            <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed font-sans">
               {selectedProject.details.description}
             </p>
 

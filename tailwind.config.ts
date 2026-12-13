@@ -13,6 +13,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: [
+          "var(--font-barlow)",
           "-apple-system",
           "BlinkMacSystemFont",
           '"Segoe UI"',

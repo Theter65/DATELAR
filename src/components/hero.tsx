@@ -108,11 +108,11 @@ export function Hero() {
 
       {/* Bloque principal Hero */}
       <div className="relative z-10 max-w-4xl space-y-4 sm:space-y-6">
-        <h1 className="text-[1.85rem] leading-[1.1] font-medium tracking-tight text-neutral-900 dark:text-white sm:text-5xl lg:text-7xl lg:leading-[1.05]">
+        <h1 className="text-[2.15rem] leading-[1.08] font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-5xl lg:text-[4.75rem] lg:leading-[1.03]">
           Hardware y plataformas digitales.
         </h1>
 
-        <p className="max-w-xl text-sm sm:text-base text-neutral-700 dark:text-neutral-200 font-normal leading-relaxed">
+        <p className="max-w-xl text-base sm:text-lg lg:text-xl text-neutral-700 dark:text-neutral-300 font-normal leading-relaxed">
           Telemetría vehicular, validación de acceso y automatización industrial.
         </p>
 
@@ -149,7 +149,7 @@ export function Hero() {
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
+              <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
                 {activeDetail.desc}
               </p>
               <div className="flex justify-end">
@@ -179,7 +179,7 @@ export function Hero() {
                   }`}
                 >
                   <ItemIcon itemKey={item.key} />
-                  <span className="text-xs font-medium text-neutral-900 dark:text-white leading-tight truncate">
+                  <span className="text-[13px] font-medium text-neutral-900 dark:text-neutral-100 leading-tight truncate">
                     {item.title}
                   </span>
                 </button>
@@ -193,11 +193,11 @@ export function Hero() {
           <a href={APP_LINKS.sentnldrive} className="block group transition">
             <div className="flex items-center gap-2.5 mt-1">
               <ItemIcon itemKey="sentnldrive" />
-              <div className="text-xl font-medium text-neutral-900 dark:text-white group-hover:text-black dark:group-hover:text-neutral-300 transition">
+              <div className="text-xl lg:text-[1.35rem] font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 group-hover:text-neutral-700 dark:group-hover:text-neutral-300 transition">
                 SENTNLDRIVE
               </div>
             </div>
-            <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-1.5">
+            <div className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-1.5 leading-relaxed">
               Monitoreo GPS &amp; eventos de riesgo
             </div>
           </a>
@@ -205,11 +205,11 @@ export function Hero() {
           <a href={APP_LINKS.access} className="block group transition">
             <div className="flex items-center gap-2.5 mt-1">
               <ItemIcon itemKey="access" />
-              <div className="text-xl font-medium text-neutral-900 dark:text-white group-hover:text-black dark:group-hover:text-neutral-300 transition">
+              <div className="text-xl lg:text-[1.35rem] font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 group-hover:text-neutral-700 dark:group-hover:text-neutral-300 transition">
                 Datelar Access
               </div>
             </div>
-            <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-1.5">
+            <div className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-1.5 leading-relaxed">
               Entradas seguras sin colas
             </div>
           </a>
@@ -217,11 +217,11 @@ export function Hero() {
           <a href="#hardware-iot" className="block group transition">
             <div className="flex items-center gap-2.5 mt-1">
               <ItemIcon itemKey="hardware" />
-              <div className="text-xl font-medium text-neutral-900 dark:text-white group-hover:text-black dark:group-hover:text-neutral-300 transition">
+              <div className="text-xl lg:text-[1.35rem] font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 group-hover:text-neutral-700 dark:group-hover:text-neutral-300 transition">
                 Equipos a Medida
               </div>
             </div>
-            <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-1.5">
+            <div className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-1.5 leading-relaxed">
               Monitoreo &amp; automatización
             </div>
           </a>
@@ -229,11 +229,11 @@ export function Hero() {
           <a href="#datelar-labs" className="block group transition">
             <div className="flex items-center gap-2.5 mt-1">
               <ItemIcon itemKey="labs" />
-              <div className="text-xl font-medium text-neutral-900 dark:text-white group-hover:text-black dark:group-hover:text-neutral-300 transition">
+              <div className="text-xl lg:text-[1.35rem] font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 group-hover:text-neutral-700 dark:group-hover:text-neutral-300 transition">
                 Datelar Labs
               </div>
             </div>
-            <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-1.5">
+            <div className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-1.5 leading-relaxed">
               Software &amp; utilidades prácticas
             </div>
           </a>
