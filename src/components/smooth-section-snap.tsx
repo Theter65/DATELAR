@@ -18,8 +18,9 @@ interface SectionMetric {
 
 function getSectionMetrics(): SectionMetric[] {
   const sections = Array.from(
-    document.querySelectorAll<HTMLElement>("main > section")
-  );
+    document.querySelectorAll<HTMLElement>("main section.snap-start")
+  ).filter((section) => section.offsetParent !== null);
+
   return sections.map((section, idx) => {
     const rect = section.getBoundingClientRect();
     const snapTop =
@@ -46,14 +47,24 @@ export function SmoothSectionSnap() {
     let isPointerOrTouchDown = false;
     let isGliding = false;
     let lastGlideY = window.scrollY;
+    let prevSampleY = window.scrollY;
     let gestureOriginY = window.scrollY;
+    let lastStepDir: 1 | -1 | 0 = 0;
     let hasActiveGesture = false;
+    let ignoreTrailingScrollUntil = 0;
 
     const clearSettleTimer = () => {
       if (settleTimer !== null) {
         window.clearTimeout(settleTimer);
         settleTimer = null;
       }
+    };
+
+    const resetGestureTracking = (y = window.scrollY) => {
+      hasActiveGesture = false;
+      prevSampleY = y;
+      gestureOriginY = y;
+      lastStepDir = 0;
     };
 
     const cancelGlide = () => {
@@ -73,15 +84,18 @@ export function SmoothSectionSnap() {
       const startY = window.scrollY;
       const distance = Math.abs(targetY - startY);
 
-      if (distance < 4) return;
+      if (distance < 4) {
+        resetGestureTracking(window.scrollY);
+        return;
+      }
 
       cancelGlide();
       clearSettleTimer();
 
       if (prefersReducedMotion.matches) {
         window.scrollTo({ top: targetY, behavior: "instant" });
-        gestureOriginY = targetY;
-        hasActiveGesture = false;
+        ignoreTrailingScrollUntil = performance.now() + 80;
+        resetGestureTracking(targetY);
         return;
       }
 
@@ -105,8 +119,8 @@ export function SmoothSectionSnap() {
         } else {
           rafId = null;
           isGliding = false;
-          gestureOriginY = window.scrollY;
-          hasActiveGesture = false;
+          ignoreTrailingScrollUntil = performance.now() + 80;
+          resetGestureTracking(window.scrollY);
         }
       };
 
@@ -119,18 +133,25 @@ export function SmoothSectionSnap() {
       }
 
       // Skip while a modal/dialog is open or user is focused in a form field
-      if (document.querySelector('[role="dialog"]')) return;
+      if (document.querySelector('[role="dialog"]')) {
+        resetGestureTracking();
+        return;
+      }
       const activeTag = document.activeElement?.tagName;
       if (
         activeTag === "INPUT" ||
         activeTag === "TEXTAREA" ||
         activeTag === "SELECT"
       ) {
+        resetGestureTracking();
         return;
       }
 
       const metrics = getSectionMetrics();
-      if (metrics.length < 2) return;
+      if (metrics.length < 2) {
+        resetGestureTracking();
+        return;
+      }
 
       const currentY = window.scrollY;
       const vh = window.innerHeight;
@@ -139,21 +160,18 @@ export function SmoothSectionSnap() {
 
       // Free scrolling once inside the final contact section & footer
       if (currentY >= lastSnapTop - 12 || currentY >= maxY - 24) {
-        hasActiveGesture = false;
-        gestureOriginY = currentY;
+        resetGestureTracking(currentY);
         return;
       }
 
       if (currentY <= 8) {
-        hasActiveGesture = false;
-        gestureOriginY = currentY;
+        resetGestureTracking(currentY);
         return;
       }
 
       // Already neatly aligned to a section
       if (metrics.some((m) => Math.abs(m.snapTop - currentY) <= 8)) {
-        hasActiveGesture = false;
-        gestureOriginY = currentY;
+        resetGestureTracking(currentY);
         return;
       }
 
@@ -174,19 +192,19 @@ export function SmoothSectionSnap() {
 
       // If no seam with the next section is visible (e.g., reading inside a taller/expanded section), never yank back
       if (nextVisiblePx <= 0) {
-        hasActiveGesture = false;
-        gestureOriginY = currentY;
+        resetGestureTracking(currentY);
         return;
       }
 
       const netDelta = currentY - gestureOriginY;
-      hasActiveGesture = false;
-      gestureOriginY = currentY;
+      const effectiveDir =
+        Math.abs(netDelta) > 8 ? (netDelta > 0 ? 1 : -1) : lastStepDir;
+      resetGestureTracking(currentY);
 
       const isCurrTall = curr.height > currVisibleFrameH + TALL_SECTION_GUARD_PX;
       const minSeamPx = Math.min(MIN_SEAM_TRIGGER_PX, viewportBodyH * 0.12);
 
-      if (netDelta > 12) {
+      if (effectiveDir > 0) {
         // Intentional downward scroll: only glide forward cleanly, never pull back
         if (nextVisiblePx >= minSeamPx) {
           glideTo(next.snapTop);
@@ -194,7 +212,7 @@ export function SmoothSectionSnap() {
         return;
       }
 
-      if (netDelta < -12) {
+      if (effectiveDir < 0) {
         // Intentional upward scroll: only glide upward cleanly, never pull forward
         const prevVisiblePx = nextViewportTop - NAVBAR_HEIGHT;
         if (prevVisiblePx >= minSeamPx) {
@@ -220,28 +238,44 @@ export function SmoothSectionSnap() {
     };
 
     const onScroll = () => {
+      const nowY = window.scrollY;
+
       if (isGliding) {
         // External scroll (e.g. dragging scrollbar) interrupts our glide
-        if (Math.abs(window.scrollY - lastGlideY) > 6) {
+        if (Math.abs(nowY - lastGlideY) > 6) {
           cancelGlide();
         } else {
           return;
         }
       }
 
+      if (
+        performance.now() < ignoreTrailingScrollUntil &&
+        Math.abs(nowY - prevSampleY) <= 4
+      ) {
+        prevSampleY = nowY;
+        return;
+      }
+
+      const stepDelta = nowY - prevSampleY;
+      prevSampleY = nowY;
+
+      if (Math.abs(stepDelta) > 0.5) {
+        lastStepDir = stepDelta > 0 ? 1 : -1;
+      }
+
       if (!hasActiveGesture) {
         hasActiveGesture = true;
+        gestureOriginY = nowY - stepDelta;
       }
+
       scheduleSettle();
     };
 
     const onUserInterrupt = () => {
       if (isGliding) {
         cancelGlide();
-        gestureOriginY = window.scrollY;
-        hasActiveGesture = true;
-      } else if (!hasActiveGesture) {
-        gestureOriginY = window.scrollY;
+        resetGestureTracking(window.scrollY);
       }
     };
 
@@ -272,7 +306,14 @@ export function SmoothSectionSnap() {
 
     // Unify same-page hash anchor clicks (DESPLAZAR ↓, Navbar links, Hero CTA) with the same gentle glide
     const onAnchorClick = (e: MouseEvent) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+      if (
+        e.defaultPrevented ||
+        e.button !== 0 ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.shiftKey ||
+        e.altKey
+      ) {
         return;
       }
       const target = e.target as HTMLElement | null;
@@ -312,7 +353,9 @@ export function SmoothSectionSnap() {
       window.history.pushState(null, "", parsed.hash);
       const targetTop = Math.max(
         0,
-        Math.round(destination.getBoundingClientRect().top + window.scrollY - NAVBAR_HEIGHT)
+        Math.round(
+          destination.getBoundingClientRect().top + window.scrollY - NAVBAR_HEIGHT
+        )
       );
       glideTo(targetTop);
     };
