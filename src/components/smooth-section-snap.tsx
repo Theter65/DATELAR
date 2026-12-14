@@ -3,11 +3,11 @@
 import { useEffect } from "react";
 
 const NAVBAR_HEIGHT = 64;
-const IDLE_SETTLE_MS = 170;
+const IDLE_SETTLE_MS = 180;
+const SCROLLEND_FALLBACK_MS = 280;
 const MIN_SEAM_TRIGGER_PX = 64;
-const TALL_SECTION_GUARD_PX = 135; // Prevents Android Chrome 100dvh address-bar height delta from falsely snapping down
+const TALL_SECTION_GUARD_PX = 135;
 
-// Smooth deceleration right from frame 1 (no initial dead pause)
 function easeOutCubic(t: number): number {
   return 1 - Math.pow(1 - t, 3);
 }
@@ -17,24 +17,6 @@ interface SectionMetric {
   height: number;
 }
 
-function getSectionMetrics(): SectionMetric[] {
-  const sections = Array.from(
-    document.querySelectorAll<HTMLElement>("main section.snap-start")
-  ).filter((section) => section.offsetParent !== null);
-
-  return sections.map((section, idx) => {
-    const rect = section.getBoundingClientRect();
-    const snapTop =
-      idx === 0
-        ? 0
-        : Math.max(0, Math.round(rect.top + window.scrollY - NAVBAR_HEIGHT));
-    return {
-      snapTop,
-      height: Math.round(rect.height),
-    };
-  });
-}
-
 export function SmoothSectionSnap() {
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -42,13 +24,78 @@ export function SmoothSectionSnap() {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     );
+    const supportsScrollEnd = "onscrollend" in window;
+
+    const getContainer = (): HTMLElement | null => {
+      const el = document.getElementById("home-scroll");
+      if (!el) return null;
+      const overflowY = window.getComputedStyle(el).overflowY;
+      return overflowY === "auto" || overflowY === "scroll" ? el : null;
+    };
+
+    const getScrollY = (): number => {
+      const container = getContainer();
+      return container ? container.scrollTop : window.scrollY;
+    };
+
+    const getViewportH = (): number => {
+      const container = getContainer();
+      return container ? container.clientHeight : window.innerHeight;
+    };
+
+    const getMaxY = (): number => {
+      const container = getContainer();
+      if (container) {
+        return Math.max(0, container.scrollHeight - container.clientHeight);
+      }
+      return Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+    };
+
+    const scrollToY = (top: number) => {
+      const container = getContainer();
+      if (container) {
+        container.scrollTo({ top, behavior: "instant" });
+      } else {
+        window.scrollTo({ top, behavior: "instant" });
+      }
+    };
+
+    const getSectionMetrics = (): SectionMetric[] => {
+      const container = getContainer();
+      const containerTop = container
+        ? container.getBoundingClientRect().top
+        : 0;
+      const currentY = getScrollY();
+
+      const sections = Array.from(
+        document.querySelectorAll<HTMLElement>("main section.snap-start")
+      ).filter((section) => section.offsetParent !== null);
+
+      return sections.map((section, idx) => {
+        const rect = section.getBoundingClientRect();
+        const snapTop =
+          idx === 0
+            ? 0
+            : Math.max(
+                0,
+                Math.round(rect.top - containerTop + currentY - NAVBAR_HEIGHT)
+              );
+        return {
+          snapTop,
+          height: Math.round(rect.height),
+        };
+      });
+    };
 
     let rafId: number | null = null;
     let settleTimer: number | null = null;
     let isPointerOrTouchDown = false;
     let isGliding = false;
-    let prevSampleY = window.scrollY;
-    let gestureOriginY = window.scrollY;
+    let prevSampleY = getScrollY();
+    let gestureOriginY = getScrollY();
     let lastStepDir: 1 | -1 | 0 = 0;
     let hasActiveGesture = false;
     let ignoreTrailingScrollUntil = 0;
@@ -60,7 +107,7 @@ export function SmoothSectionSnap() {
       }
     };
 
-    const resetGestureTracking = (y = window.scrollY) => {
+    const resetGestureTracking = (y = getScrollY()) => {
       hasActiveGesture = false;
       prevSampleY = y;
       gestureOriginY = y;
@@ -74,21 +121,17 @@ export function SmoothSectionSnap() {
       }
       if (isGliding) {
         isGliding = false;
-        ignoreTrailingScrollUntil = performance.now() + 80;
+        ignoreTrailingScrollUntil = performance.now() + 90;
       }
     };
 
     const glideTo = (rawTargetY: number) => {
-      const maxY = Math.max(
-        0,
-        document.documentElement.scrollHeight - window.innerHeight
-      );
-      const targetY = Math.min(maxY, Math.max(0, Math.round(rawTargetY)));
-      const startY = window.scrollY;
+      const targetY = Math.min(getMaxY(), Math.max(0, Math.round(rawTargetY)));
+      const startY = getScrollY();
       const distance = Math.abs(targetY - startY);
 
       if (distance < 4) {
-        resetGestureTracking(window.scrollY);
+        resetGestureTracking(getScrollY());
         return;
       }
 
@@ -96,14 +139,14 @@ export function SmoothSectionSnap() {
       clearSettleTimer();
 
       if (prefersReducedMotion.matches) {
-        window.scrollTo({ top: targetY, behavior: "instant" });
+        scrollToY(targetY);
         ignoreTrailingScrollUntil = performance.now() + 90;
         resetGestureTracking(targetY);
         return;
       }
 
       isGliding = true;
-      const duration = Math.min(560, Math.max(360, 300 + distance * 0.32));
+      const duration = Math.min(540, Math.max(350, 290 + distance * 0.3));
       const startTime = performance.now();
 
       const step = (now: number) => {
@@ -113,15 +156,15 @@ export function SmoothSectionSnap() {
         const eased = easeOutCubic(progress);
         const nextY = startY + (targetY - startY) * eased;
 
-        window.scrollTo({ top: nextY, behavior: "instant" });
+        scrollToY(nextY);
 
         if (progress < 1) {
           rafId = window.requestAnimationFrame(step);
         } else {
           rafId = null;
           isGliding = false;
-          ignoreTrailingScrollUntil = performance.now() + 90;
-          resetGestureTracking(window.scrollY);
+          ignoreTrailingScrollUntil = performance.now() + 100;
+          resetGestureTracking(getScrollY());
         }
       };
 
@@ -129,6 +172,7 @@ export function SmoothSectionSnap() {
     };
 
     const evaluateAndSnap = () => {
+      clearSettleTimer();
       if (isPointerOrTouchDown || isGliding || prefersReducedMotion.matches) {
         return;
       }
@@ -154,9 +198,9 @@ export function SmoothSectionSnap() {
         return;
       }
 
-      const currentY = window.scrollY;
-      const vh = window.innerHeight;
-      const maxY = Math.max(0, document.documentElement.scrollHeight - vh);
+      const currentY = getScrollY();
+      const vh = getViewportH();
+      const maxY = getMaxY();
       const lastSnapTop = metrics[metrics.length - 1].snapTop;
 
       // Free scrolling once inside the final contact section & footer
@@ -214,7 +258,7 @@ export function SmoothSectionSnap() {
       }
 
       if (effectiveDir < 0) {
-        // Upward scroll: glide strictly upward, never reverse downward (prevents trapping against URL-bar resize)
+        // Upward scroll: glide strictly upward, never reverse downward
         const prevVisiblePx = nextViewportTop - NAVBAR_HEIGHT;
         if (prevVisiblePx >= minSeamPx) {
           const isDesktop = window.innerWidth >= 1024;
@@ -229,7 +273,6 @@ export function SmoothSectionSnap() {
         return;
       }
 
-      // Tiny micro-adjustment near alignment without directional delta
       const distToCurr = Math.abs(currentY - curr.snapTop);
       const distToNext = Math.abs(next.snapTop - currentY);
       if (Math.min(distToCurr, distToNext) <= 48) {
@@ -240,14 +283,14 @@ export function SmoothSectionSnap() {
     const scheduleSettle = () => {
       clearSettleTimer();
       if (isPointerOrTouchDown || isGliding) return;
-      settleTimer = window.setTimeout(evaluateAndSnap, IDLE_SETTLE_MS);
+      const waitMs = supportsScrollEnd ? SCROLLEND_FALLBACK_MS : IDLE_SETTLE_MS;
+      settleTimer = window.setTimeout(evaluateAndSnap, waitMs);
     };
 
     const onScroll = () => {
-      // Ignore our own animation frames & immediate trailing scroll event so high-DPR mobile browsers never cancel mid-glide
       if (isGliding) return;
 
-      const nowY = window.scrollY;
+      const nowY = getScrollY();
       if (performance.now() < ignoreTrailingScrollUntil) {
         prevSampleY = nowY;
         gestureOriginY = nowY;
@@ -269,10 +312,22 @@ export function SmoothSectionSnap() {
       scheduleSettle();
     };
 
+    const onScrollEnd = () => {
+      if (
+        isGliding ||
+        isPointerOrTouchDown ||
+        !hasActiveGesture ||
+        performance.now() < ignoreTrailingScrollUntil
+      ) {
+        return;
+      }
+      evaluateAndSnap();
+    };
+
     const onUserInterrupt = () => {
       if (isGliding) {
         cancelGlide();
-        resetGestureTracking(window.scrollY);
+        resetGestureTracking(getScrollY());
       }
     };
 
@@ -280,15 +335,20 @@ export function SmoothSectionSnap() {
       isPointerOrTouchDown = true;
       clearSettleTimer();
       onUserInterrupt();
+      // Reset origin cleanly right when finger lands so reversed swipes start with fresh coordinates
+      gestureOriginY = getScrollY();
+      prevSampleY = gestureOriginY;
+      lastStepDir = 0;
     };
 
     const onTouchEnd = () => {
       isPointerOrTouchDown = false;
-      scheduleSettle();
+      if (hasActiveGesture) {
+        scheduleSettle();
+      }
     };
 
     const onPointerDown = (e: PointerEvent) => {
-      // Cancel glide immediately if the user grabs the browser scrollbar track
       if (e.clientX >= document.documentElement.clientWidth - 22) {
         onUserInterrupt();
       }
@@ -354,16 +414,53 @@ export function SmoothSectionSnap() {
 
       e.preventDefault();
       window.history.pushState(null, "", parsed.hash);
+      const container = getContainer();
+      const containerTop = container
+        ? container.getBoundingClientRect().top
+        : 0;
       const targetTop = Math.max(
         0,
         Math.round(
-          destination.getBoundingClientRect().top + window.scrollY - NAVBAR_HEIGHT
+          destination.getBoundingClientRect().top -
+            containerTop +
+            getScrollY() -
+            NAVBAR_HEIGHT
         )
       );
       glideTo(targetTop);
     };
 
+    // Honor initial hash if mounted inside #home-scroll on mobile
+    if (window.location.hash) {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const destination = document.getElementById(id);
+      const container = getContainer();
+      if (destination && container) {
+        const containerTop = container.getBoundingClientRect().top;
+        const targetTop = Math.max(
+          0,
+          Math.round(
+            destination.getBoundingClientRect().top -
+              containerTop +
+              container.scrollTop -
+              NAVBAR_HEIGHT
+          )
+        );
+        scrollToY(targetTop);
+        resetGestureTracking(targetTop);
+      }
+    }
+
+    const scrollContainerEl = document.getElementById("home-scroll");
+
     window.addEventListener("scroll", onScroll, { passive: true });
+    scrollContainerEl?.addEventListener("scroll", onScroll, { passive: true });
+    if (supportsScrollEnd) {
+      window.addEventListener("scrollend", onScrollEnd, { passive: true });
+      scrollContainerEl?.addEventListener("scrollend", onScrollEnd, {
+        passive: true,
+      });
+    }
     window.addEventListener("wheel", onUserInterrupt, { passive: true });
     window.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("touchend", onTouchEnd, { passive: true });
@@ -376,6 +473,11 @@ export function SmoothSectionSnap() {
       cancelGlide();
       clearSettleTimer();
       window.removeEventListener("scroll", onScroll);
+      scrollContainerEl?.removeEventListener("scroll", onScroll);
+      if (supportsScrollEnd) {
+        window.removeEventListener("scrollend", onScrollEnd);
+        scrollContainerEl?.removeEventListener("scrollend", onScrollEnd);
+      }
       window.removeEventListener("wheel", onUserInterrupt);
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchend", onTouchEnd);
