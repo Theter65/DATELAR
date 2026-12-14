@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { ArrowUpRight, Code2, X, ExternalLink, ShieldCheck, Music, Radio, Terminal, LayoutGrid } from "lucide-react";
 import { APP_LINKS } from "@/config/links";
 import { BackgroundSlideshow } from "./background-slideshow";
@@ -37,6 +38,11 @@ interface LabProject {
 export function DatelarLabs() {
   const [selectedProject, setSelectedProject] = useState<LabProject | null>(null);
   const [showProductsMobile, setShowProductsMobile] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const projects: LabProject[] = [
     {
@@ -252,95 +258,98 @@ export function DatelarLabs() {
       </div>
 
       {/* Modal Interactivo de Información del Portal */}
-      {selectedProject && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Detalles de ${selectedProject.title}`}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 dark:bg-black/80 backdrop-blur-sm"
-          onClick={() => setSelectedProject(null)}
-        >
+      {selectedProject &&
+        mounted &&
+        createPortal(
           <div
-            className={`w-full ${
-              selectedProject.details.gallery ? "max-w-3xl" : "max-w-xl"
-            } max-h-[90dvh] overflow-y-auto border border-neutral-200 dark:border-white/20 bg-white dark:bg-neutral-950 p-5 sm:p-8 space-y-5 shadow-2xl relative`}
-            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Detalles de ${selectedProject.title}`}
+            className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/60 dark:bg-black/80 backdrop-blur-sm"
+            onClick={() => setSelectedProject(null)}
           >
-            <button
-              onClick={() => setSelectedProject(null)}
-              className="absolute top-5 right-5 min-w-[36px] min-h-[36px] inline-flex items-center justify-center text-neutral-400 hover:text-black dark:hover:text-white transition"
-              aria-label="Cerrar modal"
+            <div
+              className={`w-full ${
+                selectedProject.details.gallery ? "max-w-3xl" : "max-w-xl"
+              } max-h-[90dvh] overflow-y-auto border border-neutral-200 dark:border-white/20 bg-white dark:bg-neutral-950 p-5 sm:p-8 space-y-5 shadow-2xl relative`}
+              onClick={(e) => e.stopPropagation()}
             >
-              <X className="h-5 w-5" />
-            </button>
+              <button
+                onClick={() => setSelectedProject(null)}
+                className="absolute top-5 right-5 min-w-[36px] min-h-[36px] inline-flex items-center justify-center text-neutral-400 hover:text-black dark:hover:text-white transition"
+                aria-label="Cerrar modal"
+              >
+                <X className="h-5 w-5" />
+              </button>
 
-            <div className="space-y-1.5 pr-8">
-              <div className="text-[11px] font-mono tracking-widest text-neutral-500 uppercase">
-                {selectedProject.category} &middot; {selectedProject.tag}
+              <div className="space-y-1.5 pr-8">
+                <div className="text-[11px] font-mono tracking-widest text-neutral-500 uppercase">
+                  {selectedProject.category} &middot; {selectedProject.tag}
+                </div>
+                <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">{selectedProject.title}</h3>
+                <p className="text-xs sm:text-sm font-mono text-neutral-500 dark:text-neutral-400">{selectedProject.details.subtitle}</p>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">{selectedProject.title}</h3>
-              <p className="text-xs sm:text-sm font-mono text-neutral-500 dark:text-neutral-400">{selectedProject.details.subtitle}</p>
-            </div>
 
-            <div className={selectedProject.details.gallery ? "grid gap-5 md:grid-cols-12 items-start" : "space-y-5"}>
-              <div className={selectedProject.details.gallery ? "md:col-span-6 space-y-4" : "space-y-4"}>
-                <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed font-sans">
-                  {selectedProject.details.description}
-                </p>
+              <div className={selectedProject.details.gallery ? "grid gap-5 md:grid-cols-12 items-start" : "space-y-5"}>
+                <div className={selectedProject.details.gallery ? "md:col-span-6 space-y-4" : "space-y-4"}>
+                  <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed font-sans">
+                    {selectedProject.details.description}
+                  </p>
 
-                <div className="border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-black/60 p-4 space-y-2">
-                  <div className="text-xs font-semibold tracking-wider text-neutral-900 dark:text-white uppercase">
-                    CARACTERÍSTICAS DEL SISTEMA
+                  <div className="border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-black/60 p-4 space-y-2">
+                    <div className="text-xs font-semibold tracking-wider text-neutral-900 dark:text-white uppercase">
+                      CARACTERÍSTICAS DEL SISTEMA
+                    </div>
+                    <ul className="space-y-1.5 text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 font-sans leading-relaxed">
+                      {selectedProject.details.features.map((feat, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <span className="text-neutral-900 dark:text-white font-semibold">&gt;</span>
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <ul className="space-y-1.5 text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 font-sans leading-relaxed">
-                    {selectedProject.details.features.map((feat, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <span className="text-neutral-900 dark:text-white font-semibold">&gt;</span>
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
-              </div>
 
-              {selectedProject.details.gallery && (
-                <div className="md:col-span-6">
-                  <AppScreenshotGallery
-                    title={selectedProject.title}
-                    items={selectedProject.details.gallery}
-                  />
-                </div>
-              )}
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-neutral-200 dark:border-white/10">
-              <span className="text-[10px] font-mono text-neutral-500 uppercase">
-                {selectedProject.authorTag}
-              </span>
-
-              <div className="flex items-center gap-3">
-                {selectedProject.details.link && (
-                  <a
-                    href={selectedProject.details.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 border border-neutral-900 bg-neutral-900 text-white hover:bg-neutral-800 dark:border-white dark:bg-white dark:text-black dark:hover:bg-neutral-200 px-4 py-2 text-xs font-semibold transition uppercase"
-                  >
-                    <span>{selectedProject.details.linkText || "Ver Proyecto"}</span>
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
+                {selectedProject.details.gallery && (
+                  <div className="md:col-span-6">
+                    <AppScreenshotGallery
+                      title={selectedProject.title}
+                      items={selectedProject.details.gallery}
+                    />
+                  </div>
                 )}
-                <button
-                  onClick={() => setSelectedProject(null)}
-                  className="border border-neutral-300 dark:border-white/20 px-4 py-2 text-xs text-neutral-700 dark:text-neutral-300 hover:border-black dark:hover:border-white hover:text-black dark:hover:text-white transition uppercase font-mono"
-                >
-                  Cerrar
-                </button>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-neutral-200 dark:border-white/10">
+                <span className="text-[10px] font-mono text-neutral-500 uppercase">
+                  {selectedProject.authorTag}
+                </span>
+
+                <div className="flex items-center gap-3">
+                  {selectedProject.details.link && (
+                    <a
+                      href={selectedProject.details.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 border border-neutral-900 bg-neutral-900 text-white hover:bg-neutral-800 dark:border-white dark:bg-white dark:text-black dark:hover:bg-neutral-200 px-4 py-2 text-xs font-semibold transition uppercase"
+                    >
+                      <span>{selectedProject.details.linkText || "Ver Proyecto"}</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
+                  <button
+                    onClick={() => setSelectedProject(null)}
+                    className="border border-neutral-300 dark:border-white/20 px-4 py-2 text-xs text-neutral-700 dark:text-neutral-300 hover:border-black dark:hover:border-white hover:text-black dark:hover:text-white transition uppercase font-mono"
+                  >
+                    Cerrar
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

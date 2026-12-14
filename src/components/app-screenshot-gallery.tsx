@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 
 export interface AppScreenshotItem {
@@ -16,6 +17,11 @@ interface AppScreenshotGalleryProps {
 export function AppScreenshotGallery({ title, items }: AppScreenshotGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [zoomOpen, setZoomOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   if (!items || items.length === 0) return null;
 
@@ -99,61 +105,64 @@ export function AppScreenshotGallery({ title, items }: AppScreenshotGalleryProps
       </div>
 
       {/* Lightbox Zoom */}
-      {zoomOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Vista ampliada de ${title}`}
-          className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
-          onClick={() => setZoomOpen(false)}
-        >
+      {zoomOpen &&
+        mounted &&
+        createPortal(
           <div
-            className="relative flex flex-col items-center gap-3 max-w-full max-h-full"
-            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Vista ampliada de ${title}`}
+            className="fixed inset-0 z-[70] flex flex-col items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+            onClick={() => setZoomOpen(false)}
           >
-            <div className="flex items-center justify-between w-full gap-4 text-white text-xs sm:text-sm font-semibold">
-              <span>
-                {title} &middot; {current.label}
-              </span>
-              <button
-                type="button"
-                onClick={() => setZoomOpen(false)}
-                aria-label="Cerrar vista ampliada"
-                className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center border border-white/25 bg-black/60 text-white hover:bg-white hover:text-black transition cursor-pointer"
-              >
-                <X className="h-5 w-5" />
-              </button>
+            <div
+              className="relative flex flex-col items-center gap-3 max-w-full max-h-full"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between w-full gap-4 text-white text-xs sm:text-sm font-semibold">
+                <span>
+                  {title} &middot; {current.label}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setZoomOpen(false)}
+                  aria-label="Cerrar vista ampliada"
+                  className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center border border-white/25 bg-black/60 text-white hover:bg-white hover:text-black transition cursor-pointer"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+
+              <div className="flex items-center gap-2 sm:gap-4">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="Captura anterior"
+                  className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center border border-white/25 bg-black/60 text-white hover:bg-white hover:text-black transition cursor-pointer"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={current.src}
+                  alt={`${title} - ${current.label}`}
+                  className="max-h-[78dvh] w-auto rounded-2xl border border-white/20 shadow-2xl object-contain"
+                />
+
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="Siguiente captura"
+                  className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center border border-white/25 bg-black/60 text-white hover:bg-white hover:text-black transition cursor-pointer"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </div>
             </div>
-
-            <div className="flex items-center gap-2 sm:gap-4">
-              <button
-                type="button"
-                onClick={handlePrev}
-                aria-label="Captura anterior"
-                className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center border border-white/25 bg-black/60 text-white hover:bg-white hover:text-black transition cursor-pointer"
-              >
-                <ChevronLeft className="h-5 w-5" />
-              </button>
-
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={current.src}
-                alt={`${title} - ${current.label}`}
-                className="max-h-[78dvh] w-auto rounded-2xl border border-white/20 shadow-2xl object-contain"
-              />
-
-              <button
-                type="button"
-                onClick={handleNext}
-                aria-label="Siguiente captura"
-                className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center border border-white/25 bg-black/60 text-white hover:bg-white hover:text-black transition cursor-pointer"
-              >
-                <ChevronRight className="h-5 w-5" />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 }
