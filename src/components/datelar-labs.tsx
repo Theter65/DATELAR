@@ -152,7 +152,7 @@ export function DatelarLabs() {
         images={LABS_IMAGES}
         direction="right"
         speedSeconds={110}
-        overlayClassName="lg:bg-gradient-to-b lg:from-white/95 lg:via-white/90 lg:to-white/95 dark:lg:from-black/95 dark:lg:via-black/85 dark:lg:to-black/95"
+        overlayClassName="lg:bg-gradient-to-b lg:from-white/80 lg:via-white/70 lg:via-50% lg:to-white/75 dark:lg:from-black/80 dark:lg:via-black/65 dark:lg:via-50% dark:lg:to-black/75"
         mobileOverlayClassName="bg-[linear-gradient(to_bottom,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.22)_38%,rgba(255,255,255,0.88)_60%,rgba(255,255,255,0.97)_100%)] dark:bg-[linear-gradient(to_bottom,rgba(0,0,0,0.12)_0%,rgba(0,0,0,0.30)_42%,rgba(0,0,0,0.82)_65%,rgba(0,0,0,0.96)_100%)]"
       />
 

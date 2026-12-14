@@ -97,7 +97,7 @@ export function Products() {
           images={SENTINEL_IMAGES}
           direction="left"
           speedSeconds={110}
-          overlayClassName="lg:bg-gradient-to-r lg:from-white lg:from-0% lg:via-white lg:via-55% lg:to-white/20 lg:to-100% dark:lg:from-black dark:lg:from-0% dark:lg:via-black/95 dark:lg:via-55% dark:lg:to-black/35 dark:lg:to-100%"
+          overlayClassName="lg:bg-gradient-to-r lg:from-white/95 lg:from-0% lg:via-white/75 lg:via-45% lg:to-white/5 lg:to-100% dark:lg:from-black/90 dark:lg:from-0% dark:lg:via-black/75 dark:lg:via-45% dark:lg:to-black/15 dark:lg:to-100%"
           mobileOverlayClassName="bg-[linear-gradient(to_bottom,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.22)_38%,rgba(255,255,255,0.88)_60%,rgba(255,255,255,0.97)_100%)] dark:bg-[linear-gradient(to_bottom,rgba(0,0,0,0.12)_0%,rgba(0,0,0,0.30)_42%,rgba(0,0,0,0.82)_65%,rgba(0,0,0,0.96)_100%)]"
         />
 
@@ -262,7 +262,7 @@ export function Products() {
           images={ACCESS_IMAGES}
           direction="right"
           speedSeconds={110}
-          overlayClassName="lg:bg-gradient-to-r lg:from-white lg:from-0% lg:via-white lg:via-55% lg:to-white/20 lg:to-100% dark:lg:from-black dark:lg:from-0% dark:lg:via-black/95 dark:lg:via-55% dark:lg:to-black/35 dark:lg:to-100%"
+          overlayClassName="lg:bg-gradient-to-r lg:from-white/95 lg:from-0% lg:via-white/75 lg:via-45% lg:to-white/5 lg:to-100% dark:lg:from-black/90 dark:lg:from-0% dark:lg:via-black/75 dark:lg:via-45% dark:lg:to-black/15 dark:lg:to-100%"
           mobileOverlayClassName="bg-[linear-gradient(to_bottom,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.22)_38%,rgba(255,255,255,0.88)_60%,rgba(255,255,255,0.97)_100%)] dark:bg-[linear-gradient(to_bottom,rgba(0,0,0,0.12)_0%,rgba(0,0,0,0.30)_42%,rgba(0,0,0,0.82)_65%,rgba(0,0,0,0.96)_100%)]"
         />
 
@@ -401,7 +401,7 @@ export function Products() {
           images={HARDWARE_IMAGES}
           direction="left"
           speedSeconds={110}
-          overlayClassName="lg:bg-gradient-to-r lg:from-white lg:from-0% lg:via-white lg:via-55% lg:to-white/20 lg:to-100% dark:lg:from-black dark:lg:from-0% dark:lg:via-black/95 dark:lg:via-55% dark:lg:to-black/35 dark:lg:to-100%"
+          overlayClassName="lg:bg-gradient-to-r lg:from-white/95 lg:from-0% lg:via-white/75 lg:via-45% lg:to-white/5 lg:to-100% dark:lg:from-black/90 dark:lg:from-0% dark:lg:via-black/75 dark:lg:via-45% dark:lg:to-black/15 dark:lg:to-100%"
           mobileOverlayClassName="bg-[linear-gradient(to_bottom,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.22)_38%,rgba(255,255,255,0.88)_60%,rgba(255,255,255,0.97)_100%)] dark:bg-[linear-gradient(to_bottom,rgba(0,0,0,0.12)_0%,rgba(0,0,0,0.30)_42%,rgba(0,0,0,0.82)_65%,rgba(0,0,0,0.96)_100%)]"
         />
 

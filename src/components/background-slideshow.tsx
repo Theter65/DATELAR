@@ -14,7 +14,7 @@ export function BackgroundSlideshow({
   images,
   direction = "left",
   speedSeconds = 110,
-  overlayClassName = "bg-gradient-to-r from-white from-0% via-white via-55% to-white/20 to-100% dark:from-black dark:from-0% dark:via-black/95 dark:via-55% dark:to-black/35 dark:to-100%",
+  overlayClassName = "bg-gradient-to-r from-white/95 from-0% via-white/75 via-45% to-white/5 to-100% dark:from-black/90 dark:from-0% dark:via-black/75 dark:via-45% dark:to-black/15 dark:to-100%",
   mobileOverlayClassName = "bg-[linear-gradient(to_bottom,rgba(255,255,255,0.08)_0%,rgba(255,255,255,0.22)_38%,rgba(255,255,255,0.88)_60%,rgba(255,255,255,0.97)_100%)] dark:bg-[linear-gradient(to_bottom,rgba(0,0,0,0.12)_0%,rgba(0,0,0,0.30)_42%,rgba(0,0,0,0.82)_65%,rgba(0,0,0,0.96)_100%)]",
 }: BackgroundSlideshowProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -97,7 +97,7 @@ export function BackgroundSlideshow({
               <img
                 src={src}
                 alt=""
-                className="w-full h-full object-cover opacity-90 dark:opacity-75 contrast-[1.05] brightness-95 transition-opacity"
+                className="w-full h-full object-cover opacity-95 dark:opacity-90 contrast-[1.05] brightness-95 transition-opacity"
                 loading={index < 4 ? "eager" : "lazy"}
               />
             </div>
