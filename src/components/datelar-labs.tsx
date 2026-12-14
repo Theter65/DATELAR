@@ -5,6 +5,7 @@ import { ArrowUpRight, Code2, X, ExternalLink, ShieldCheck, Music, Radio, Termin
 import { APP_LINKS } from "@/config/links";
 import { BackgroundSlideshow } from "./background-slideshow";
 import { BrandLogo } from "./brand-logo";
+import { AppScreenshotGallery, type AppScreenshotItem } from "./app-screenshot-gallery";
 
 const LABS_IMAGES = [
   "/backgrounds/labs-software.jpg",
@@ -29,6 +30,7 @@ interface LabProject {
     features: string[];
     link?: string;
     linkText?: string;
+    gallery?: AppScreenshotItem[];
   };
 }
 
@@ -79,25 +81,36 @@ export function DatelarLabs() {
         ],
         link: "https://github.com/Theter65/MusicMuv",
         linkText: "Ver Proyecto en GitHub",
+        gallery: [
+          { src: "/apps/music-muv/1.jpg", label: "Biblioteca" },
+          { src: "/apps/music-muv/2.jpg", label: "Reproductor" },
+          { src: "/apps/music-muv/3.jpg", label: "Espectrograma FLAC" },
+        ],
       },
     },
     {
       id: "nexred",
       title: "NEXRED",
       category: "DATELAR LABS // TELECOMUNICACIONES",
-      desc: "Calculadoras y utilidades prácticas para diseño y validación de radioenlaces y fibra óptica.",
+      desc: "Suite de diagnóstico y análisis de red móvil, espectrograma WiFi y utilidades técnicas en campo.",
       tag: "INGENIERÍA",
       authorTag: "DATELAR LABS",
       icon: Radio,
       details: {
-        subtitle: "Herramientas de Cálculo y Planificación de Redes",
+        subtitle: "Suite de Diagnóstico & Análisis de Red",
         description:
-          "Suite técnica para ingenieros de telecomunicaciones diseñada para acelerar el cálculo de parámetros de enlace en campo y diseño de infraestructura.",
+          "Aplicación técnica desarrollada por Datelar Labs para diagnóstico de redes WiFi y telefonía celular, telemetría IP, espectrograma de canales y pruebas en campo.",
         features: [
-          "Cálculo de zonas de Fresnel y despeje de obstáculos",
-          "Pérdidas de propagación en espacio libre (FSPL) y balance de potencias",
-          "Atenuación óptica y balance de enlaces de fibra",
-          "Estimación de cobertura y dimensionamiento de antenas",
+          "Diagnóstico WiFi, direccionamiento IP, DNS y telemetría de enlace",
+          "Espectrograma de canales WiFi (2.4 / 5 GHz) y cámara AR (HUD)",
+          "Telefonía celular (5G/4G, celda, RSRP), Speed Test y Wake-on-LAN",
+          "Historial de snapshots técnicos, WHOIS y consulta ASN",
+        ],
+        gallery: [
+          { src: "/apps/nexred/1.jpg", label: "Telemetría WiFi" },
+          { src: "/apps/nexred/2.jpg", label: "Diagnóstico IP" },
+          { src: "/apps/nexred/3.jpg", label: "Configuración" },
+          { src: "/apps/nexred/4.jpg", label: "Herramientas" },
         ],
       },
     },
@@ -227,7 +240,7 @@ export function DatelarLabs() {
                       onClick={() => setSelectedProject(item)}
                       className="min-h-[44px] text-neutral-900 dark:text-white hover:underline transition inline-flex items-center gap-1 font-sans text-xs font-semibold"
                     >
-                      <span>Abrir Portal</span>
+                      <span>{item.details.gallery ? "Ver App y Detalles" : "Abrir Portal"}</span>
                       <ArrowUpRight className="h-3 w-3" />
                     </button>
                   )}
@@ -240,40 +253,64 @@ export function DatelarLabs() {
 
       {/* Modal Interactivo de Información del Portal */}
       {selectedProject && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 dark:bg-black/80 backdrop-blur-sm">
-          <div className="w-full max-w-xl border border-neutral-200 dark:border-white/20 bg-white dark:bg-neutral-950 p-6 sm:p-8 space-y-6 shadow-2xl relative">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Detalles de ${selectedProject.title}`}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 dark:bg-black/80 backdrop-blur-sm"
+          onClick={() => setSelectedProject(null)}
+        >
+          <div
+            className={`w-full ${
+              selectedProject.details.gallery ? "max-w-3xl" : "max-w-xl"
+            } max-h-[90dvh] overflow-y-auto border border-neutral-200 dark:border-white/20 bg-white dark:bg-neutral-950 p-5 sm:p-8 space-y-5 shadow-2xl relative`}
+            onClick={(e) => e.stopPropagation()}
+          >
             <button
               onClick={() => setSelectedProject(null)}
-              className="absolute top-6 right-6 text-neutral-400 hover:text-black dark:hover:text-white transition"
+              className="absolute top-5 right-5 min-w-[36px] min-h-[36px] inline-flex items-center justify-center text-neutral-400 hover:text-black dark:hover:text-white transition"
               aria-label="Cerrar modal"
             >
               <X className="h-5 w-5" />
             </button>
 
-            <div className="space-y-2">
-              <div className="text-[10px] font-mono tracking-widest text-neutral-500 uppercase">
+            <div className="space-y-1.5 pr-8">
+              <div className="text-[11px] font-mono tracking-widest text-neutral-500 uppercase">
                 {selectedProject.category} &middot; {selectedProject.tag}
               </div>
               <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">{selectedProject.title}</h3>
-              <p className="text-xs font-mono text-neutral-500 dark:text-neutral-400">{selectedProject.details.subtitle}</p>
+              <p className="text-xs sm:text-sm font-mono text-neutral-500 dark:text-neutral-400">{selectedProject.details.subtitle}</p>
             </div>
 
-            <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed font-sans">
-              {selectedProject.details.description}
-            </p>
+            <div className={selectedProject.details.gallery ? "grid gap-5 md:grid-cols-12 items-start" : "space-y-5"}>
+              <div className={selectedProject.details.gallery ? "md:col-span-6 space-y-4" : "space-y-4"}>
+                <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed font-sans">
+                  {selectedProject.details.description}
+                </p>
 
-            <div className="border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-black/60 p-4 space-y-2">
-              <div className="text-[11px] font-mono tracking-wider text-neutral-900 dark:text-white uppercase">
-                CARACTERÍSTICAS DEL SISTEMA
+                <div className="border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-black/60 p-4 space-y-2">
+                  <div className="text-xs font-semibold tracking-wider text-neutral-900 dark:text-white uppercase">
+                    CARACTERÍSTICAS DEL SISTEMA
+                  </div>
+                  <ul className="space-y-1.5 text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 font-sans leading-relaxed">
+                    {selectedProject.details.features.map((feat, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <span className="text-neutral-900 dark:text-white font-semibold">&gt;</span>
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-              <ul className="space-y-1.5 text-xs text-neutral-600 dark:text-neutral-400 font-sans">
-                {selectedProject.details.features.map((feat, i) => (
-                  <li key={i} className="flex items-start gap-2">
-                    <span className="text-neutral-900 dark:text-white font-mono">&gt;</span>
-                    <span>{feat}</span>
-                  </li>
-                ))}
-              </ul>
+
+              {selectedProject.details.gallery && (
+                <div className="md:col-span-6">
+                  <AppScreenshotGallery
+                    title={selectedProject.title}
+                    items={selectedProject.details.gallery}
+                  />
+                </div>
+              )}
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-neutral-200 dark:border-white/10">

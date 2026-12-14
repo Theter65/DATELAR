@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { APP_LINKS } from "@/config/links";
 import { BackgroundSlideshow } from "./background-slideshow";
 import { SentinelConsole } from "./sentinel-console";
+import { AppScreenshotGallery } from "./app-screenshot-gallery";
 import {
   MapPin,
   AlertTriangle,
@@ -18,7 +19,16 @@ import {
   Layers,
   ChevronDown,
   ChevronUp,
+  Smartphone,
+  X,
 } from "lucide-react";
+
+const SENTINEL_MOBILE_SCREENSHOTS = [
+  { src: "/apps/sentnldrive/1.jpg", label: "Inicio & Ruta" },
+  { src: "/apps/sentnldrive/2.jpg", label: "Mapa GPS" },
+  { src: "/apps/sentnldrive/3.jpg", label: "Historial" },
+  { src: "/apps/sentnldrive/4.jpg", label: "Ajustes" },
+];
 
 const SENTINEL_IMAGES = [
   "/backgrounds/sentnldrive-fleet.jpg",
@@ -56,6 +66,7 @@ const ACCESS_METHODS = [
 export function Products() {
   const [showSentinelLive, setShowSentinelLive] = useState(false);
   const [showSentinelInfo, setShowSentinelInfo] = useState(false);
+  const [showSentinelAppGallery, setShowSentinelAppGallery] = useState(false);
   const [showAccessMethods, setShowAccessMethods] = useState(false);
   const [showHardwareCards, setShowHardwareCards] = useState(false);
   const [activeAccessStep, setActiveAccessStep] = useState(0);
@@ -166,6 +177,15 @@ export function Products() {
                 <span>{showSentinelInfo ? "MENOS INFO" : "MÁS INFO"}</span>
               </button>
 
+              <button
+                type="button"
+                onClick={() => setShowSentinelAppGallery(true)}
+                className="min-h-[42px] lg:min-h-[46px] inline-flex items-center gap-1.5 border border-neutral-300 dark:border-white/30 bg-white/90 dark:bg-neutral-950/90 backdrop-blur-sm hover:border-neutral-900 dark:hover:border-white px-4 lg:px-5 py-2 lg:py-3 text-[11px] lg:text-xs font-semibold tracking-[0.14em] text-neutral-900 dark:text-neutral-100 uppercase transition cursor-pointer"
+              >
+                <Smartphone className="h-3.5 w-3.5" />
+                <span>APP MÓVIL</span>
+              </button>
+
               <a
                 href={APP_LINKS.sentnldrive}
                 className="min-h-[42px] lg:min-h-[46px] inline-flex items-center justify-center border border-neutral-900 bg-neutral-900 text-white hover:bg-neutral-800 dark:border-white dark:bg-white dark:text-black dark:hover:bg-neutral-200 px-5 lg:px-7 py-2.5 lg:py-3 text-[11px] lg:text-xs font-semibold tracking-[0.16em] transition uppercase"
@@ -180,6 +200,48 @@ export function Products() {
             <SentinelConsole />
           </div>
         </div>
+
+        {/* Modal Galería SentnlDrive Móvil */}
+        {showSentinelAppGallery && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Capturas de SENTNLDRIVE Móvil"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+            onClick={() => setShowSentinelAppGallery(false)}
+          >
+            <div
+              className="w-full max-w-xl max-h-[90dvh] overflow-y-auto border border-neutral-200 dark:border-white/20 bg-white dark:bg-neutral-950 p-5 sm:p-7 space-y-4 shadow-2xl relative"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => setShowSentinelAppGallery(false)}
+                aria-label="Cerrar galería móvil"
+                className="absolute top-5 right-5 min-w-[36px] min-h-[36px] inline-flex items-center justify-center text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
+
+              <div className="space-y-1 pr-8">
+                <div className="text-xs font-semibold tracking-[0.2em] text-neutral-500 dark:text-neutral-400 uppercase">
+                  APLICACIÓN MÓVIL &middot; ANDROID
+                </div>
+                <h3 className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+                  SENTNLDRIVE MÓVIL
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                  Monitoreo de conducción personal, mapa GPS en vivo, historial de recorridos y configuración de umbrales de riesgo.
+                </p>
+              </div>
+
+              <AppScreenshotGallery
+                title="SENTNLDRIVE Móvil"
+                items={SENTINEL_MOBILE_SCREENSHOTS}
+              />
+            </div>
+          </div>
+        )}
       </section>
 
       {/* 2. DATELAR ACCESS */}
