@@ -140,7 +140,7 @@ export function DatelarLabs() {
       <div className="relative z-10 w-full">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-4 lg:pb-12">
           <div className="space-y-3 sm:space-y-4 max-w-2xl">
-            <span className="hidden lg:inline-block text-[11px] font-semibold tracking-[0.25em] text-neutral-500 dark:text-neutral-400 uppercase">
+            <span className="hidden lg:inline-block text-xs lg:text-[13px] font-semibold tracking-[0.22em] text-neutral-500 dark:text-neutral-400 uppercase">
               04 &middot; Innovación &amp; Software
             </span>
 

@@ -38,16 +38,16 @@ export function SentinelConsole() {
   const point = ROUTE_POINTS[tick % ROUTE_POINTS.length];
 
   return (
-    <div className="border border-neutral-200 dark:border-white/10 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm p-4 sm:p-6 font-mono text-xs shadow-sm">
+    <div className="border border-neutral-200 dark:border-white/10 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm p-4 sm:p-6 font-sans text-xs sm:text-sm shadow-sm">
       {/* Header */}
       <div className="flex items-center justify-between border-b border-neutral-200 dark:border-white/10 pb-3.5 sm:pb-4">
-        <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[#3CC6D9] animate-pulse" />
-          <span className="text-neutral-900 dark:text-white font-semibold tracking-wider">
+        <div className="flex items-center gap-2.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#3CC6D9] animate-pulse" />
+          <span className="text-neutral-900 dark:text-neutral-100 text-sm sm:text-base font-semibold tracking-wider">
             VEHÍCULO MONITOREADO
           </span>
         </div>
-        <span className="text-neutral-600 dark:text-neutral-400 text-[10px] tracking-widest border border-neutral-200 dark:border-white/10 px-2 py-0.5">
+        <span className="text-neutral-600 dark:text-neutral-300 text-[11px] sm:text-xs font-medium tracking-widest border border-neutral-200 dark:border-white/10 px-2.5 py-0.5">
           EN RUTA
         </span>
       </div>
@@ -55,17 +55,17 @@ export function SentinelConsole() {
       {/* Live Metrics */}
       <div className="grid grid-cols-2 gap-4 py-4 border-b border-neutral-200 dark:border-white/10">
         <div>
-          <div className="text-neutral-500 text-[10px] tracking-widest uppercase">VELOCIDAD</div>
-          <div className="text-2xl font-normal text-neutral-900 dark:text-white mt-1 tabular-nums">
-            {currentSpeed.toFixed(1)} <span className="text-xs text-neutral-500">KM/H</span>
+          <div className="text-neutral-500 dark:text-neutral-400 text-[11px] sm:text-xs font-medium tracking-widest uppercase">VELOCIDAD</div>
+          <div className="text-2xl sm:text-[1.75rem] font-semibold text-neutral-900 dark:text-neutral-100 mt-1 tabular-nums">
+            {currentSpeed.toFixed(1)} <span className="text-xs sm:text-sm font-medium text-neutral-500">KM/H</span>
           </div>
         </div>
 
         <div>
-          <div className="text-neutral-500 text-[10px] tracking-widest uppercase">EVENTOS DE RIESGO</div>
-          <div className="text-2xl font-normal text-neutral-900 dark:text-white mt-1 tabular-nums">
+          <div className="text-neutral-500 dark:text-neutral-400 text-[11px] sm:text-xs font-medium tracking-widest uppercase">EVENTOS DE RIESGO</div>
+          <div className="text-2xl sm:text-[1.75rem] font-semibold text-neutral-900 dark:text-neutral-100 mt-1 tabular-nums">
             {activeEventsCount}{" "}
-            <span className="text-xs text-neutral-500">
+            <span className="text-xs sm:text-sm font-medium text-neutral-500">
               {activeEventsCount === 1 ? "EVENTO" : "EVENTOS"}
             </span>
           </div>
@@ -73,7 +73,7 @@ export function SentinelConsole() {
       </div>
 
       {/* Interactive Toggles */}
-      <div className="pt-3 space-y-2 text-[11px]">
+      <div className="pt-3 space-y-2 text-xs sm:text-[13px] font-medium">
         <button
           type="button"
           onClick={() => setActivePanel(activePanel === "map" ? null : "map")}
@@ -94,7 +94,7 @@ export function SentinelConsole() {
 
         {activePanel === "map" && (
           <div className="border border-neutral-200 dark:border-white/15 bg-neutral-100/90 dark:bg-black/90 p-3 space-y-2">
-            <div className="flex items-center justify-between text-[10px] text-neutral-500 dark:text-neutral-400">
+            <div className="flex items-center justify-between text-[11px] sm:text-xs text-neutral-500 dark:text-neutral-400">
               <span>MAPA EN VIVO · COORD. {point.lat}, {point.lon}</span>
               <span className="text-[#3CC6D9]">GPS ACTIVO</span>
             </div>
@@ -171,7 +171,7 @@ export function SentinelConsole() {
             {visibleEvents.map((ev) => (
               <div
                 key={ev.id}
-                className="flex items-center justify-between gap-2 border-b last:border-b-0 border-neutral-200 dark:border-white/10 pb-1.5 last:pb-0 text-[10px]"
+                className="flex items-center justify-between gap-2 border-b last:border-b-0 border-neutral-200 dark:border-white/10 pb-1.5 last:pb-0 text-[11px] sm:text-xs"
               >
                 <span className="text-neutral-900 dark:text-white font-semibold">
                   {ev.id} &middot; {ev.title}

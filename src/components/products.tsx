@@ -88,10 +88,10 @@ export function Products() {
           <div className="space-y-4 lg:space-y-6 lg:col-span-7">
             {/* Etiqueta de sección visible solo en escritorio */}
             <div className="hidden lg:flex flex-wrap items-center gap-3">
-              <span className="text-[11px] font-semibold tracking-[0.25em] text-neutral-500 dark:text-neutral-400 uppercase">
+              <span className="text-xs lg:text-[13px] font-semibold tracking-[0.22em] text-neutral-500 dark:text-neutral-400 uppercase">
                 01 &middot; Telemetría Vehicular
               </span>
-              <span className="border border-neutral-300 dark:border-white/20 bg-neutral-100 dark:bg-white/5 px-2 py-0.5 text-[10px] font-mono tracking-wider text-neutral-800 dark:text-white whitespace-nowrap">
+              <span className="border border-neutral-300 dark:border-white/20 bg-neutral-100 dark:bg-white/5 px-2.5 py-0.5 text-[11px] sm:text-xs font-semibold tracking-wider text-neutral-800 dark:text-neutral-100 whitespace-nowrap">
                 FASE BETA
               </span>
             </div>
@@ -120,28 +120,28 @@ export function Products() {
             >
               <div className="border border-neutral-200 dark:border-white/10 p-3 sm:p-4 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3.5">
                 <MapPin className="h-4 w-4 sm:h-5 sm:w-5 text-neutral-900 dark:text-white shrink-0" />
-                <span className="text-[11px] sm:text-xs font-semibold text-neutral-900 dark:text-white tracking-wide uppercase leading-snug">
+                <span className="text-xs lg:text-[13px] font-semibold text-neutral-900 dark:text-neutral-100 tracking-wide uppercase leading-snug">
                   Monitoreo GPS en tiempo real
                 </span>
               </div>
 
               <div className="border border-neutral-200 dark:border-white/10 p-3 sm:p-4 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3.5">
                 <AlertTriangle className="h-4 w-4 sm:h-5 sm:w-5 text-neutral-900 dark:text-white shrink-0" />
-                <span className="text-[11px] sm:text-xs font-semibold text-neutral-900 dark:text-white tracking-wide uppercase leading-snug">
+                <span className="text-xs lg:text-[13px] font-semibold text-neutral-900 dark:text-neutral-100 tracking-wide uppercase leading-snug">
                   Detección de eventos de riesgo
                 </span>
               </div>
 
               <div className="border border-neutral-200 dark:border-white/10 p-3 sm:p-4 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3.5">
                 <Wrench className="h-4 w-4 sm:h-5 sm:w-5 text-neutral-900 dark:text-white shrink-0" />
-                <span className="text-[11px] sm:text-xs font-semibold text-neutral-900 dark:text-white tracking-wide uppercase leading-snug">
+                <span className="text-xs lg:text-[13px] font-semibold text-neutral-900 dark:text-neutral-100 tracking-wide uppercase leading-snug">
                   Gestión de flotas &amp; mantenimiento
                 </span>
               </div>
 
               <div className="border border-neutral-200 dark:border-white/10 p-3 sm:p-4 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3.5">
                 <Gauge className="h-4 w-4 sm:h-5 sm:w-5 text-neutral-900 dark:text-white shrink-0" />
-                <span className="text-[11px] sm:text-xs font-semibold text-neutral-900 dark:text-white tracking-wide uppercase leading-snug">
+                <span className="text-xs lg:text-[13px] font-semibold text-neutral-900 dark:text-neutral-100 tracking-wide uppercase leading-snug">
                   Alertas de velocidad en ruta
                 </span>
               </div>
@@ -198,7 +198,7 @@ export function Products() {
         <div className="grid gap-8 lg:gap-12 lg:grid-cols-12 lg:items-center relative z-10">
           <div className="space-y-4 lg:space-y-6 lg:col-span-7">
             <div className="hidden lg:flex items-center gap-3">
-              <span className="text-[11px] font-semibold tracking-[0.25em] text-neutral-500 dark:text-neutral-400 uppercase">
+              <span className="text-xs lg:text-[13px] font-semibold tracking-[0.22em] text-neutral-500 dark:text-neutral-400 uppercase">
                 02 &middot; Control de Accesos
               </span>
             </div>
@@ -226,25 +226,25 @@ export function Products() {
             </p>
 
             {/* Beneficios directos: visibles siempre en PC */}
-            <div className="hidden lg:grid grid-cols-2 gap-3 pt-2 max-w-xl font-mono text-xs">
-              <div className="border border-neutral-200 dark:border-white/10 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm p-3.5 shadow-sm">
-                <div className="text-neutral-900 dark:text-white font-sans text-xs font-semibold mb-0.5 leading-snug">CERO COLAS EN PUERTA</div>
-                <div className="text-neutral-600 dark:text-neutral-400 text-[11px]">Validación inmediata en menos de 1 segundo.</div>
+            <div className="hidden lg:grid grid-cols-2 gap-3 pt-2 max-w-xl font-sans">
+              <div className="border border-neutral-200 dark:border-white/10 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm p-4 shadow-sm">
+                <div className="text-neutral-900 dark:text-neutral-100 text-xs lg:text-sm font-semibold tracking-tight mb-0.5 leading-snug">CERO COLAS EN PUERTA</div>
+                <div className="text-neutral-600 dark:text-neutral-300 text-xs lg:text-[13px] leading-relaxed">Validación inmediata en menos de 1 segundo.</div>
               </div>
 
-              <div className="border border-neutral-200 dark:border-white/10 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm p-3.5 shadow-sm">
-                <div className="text-neutral-900 dark:text-white font-sans text-xs font-semibold mb-0.5 leading-snug">BOLETOS INFALSIFICABLES</div>
-                <div className="text-neutral-600 dark:text-neutral-400 text-[11px]">Códigos únicos con bloqueo anti-reventa.</div>
+              <div className="border border-neutral-200 dark:border-white/10 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm p-4 shadow-sm">
+                <div className="text-neutral-900 dark:text-neutral-100 text-xs lg:text-sm font-semibold tracking-tight mb-0.5 leading-snug">BOLETOS INFALSIFICABLES</div>
+                <div className="text-neutral-600 dark:text-neutral-300 text-xs lg:text-[13px] leading-relaxed">Códigos únicos con bloqueo anti-reventa.</div>
               </div>
 
-              <div className="border border-neutral-200 dark:border-white/10 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm p-3.5 shadow-sm">
-                <div className="text-neutral-900 dark:text-white font-sans text-xs font-semibold mb-0.5 leading-snug">100% OPERATIVO OFFLINE</div>
-                <div className="text-neutral-600 dark:text-neutral-400 text-[11px]">Funciona sin señal ni conexión a internet.</div>
+              <div className="border border-neutral-200 dark:border-white/10 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm p-4 shadow-sm">
+                <div className="text-neutral-900 dark:text-neutral-100 text-xs lg:text-sm font-semibold tracking-tight mb-0.5 leading-snug">100% OPERATIVO OFFLINE</div>
+                <div className="text-neutral-600 dark:text-neutral-300 text-xs lg:text-[13px] leading-relaxed">Funciona sin señal ni conexión a internet.</div>
               </div>
 
-              <div className="border border-neutral-200 dark:border-white/10 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm p-3.5 shadow-sm">
-                <div className="text-neutral-900 dark:text-white font-sans text-xs font-semibold mb-0.5 leading-snug">AFORO EN TIEMPO REAL</div>
-                <div className="text-neutral-600 dark:text-neutral-400 text-[11px]">Conteo exacto de asistentes al instante.</div>
+              <div className="border border-neutral-200 dark:border-white/10 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm p-4 shadow-sm">
+                <div className="text-neutral-900 dark:text-neutral-100 text-xs lg:text-sm font-semibold tracking-tight mb-0.5 leading-snug">AFORO EN TIEMPO REAL</div>
+                <div className="text-neutral-600 dark:text-neutral-300 text-xs lg:text-[13px] leading-relaxed">Conteo exacto de asistentes al instante.</div>
               </div>
             </div>
 
@@ -277,8 +277,8 @@ export function Products() {
 
           {/* Métodos de ingreso animados: siempre visibles en PC, animados al pulsar en móvil */}
           <div className={`${showAccessMethods ? "block" : "hidden lg:block"} lg:col-span-5`}>
-            <div className="border border-neutral-200 dark:border-white/15 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm p-4 sm:p-6 space-y-3 sm:space-y-4 shadow-sm">
-              <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-mono tracking-widest text-neutral-500 dark:text-neutral-400 uppercase border-b border-neutral-200 dark:border-white/10 pb-2.5 sm:pb-3">
+            <div className="border border-neutral-200 dark:border-white/15 bg-white/95 dark:bg-neutral-950/90 backdrop-blur-sm p-4 sm:p-6 space-y-3 sm:space-y-4 shadow-sm font-sans">
+              <div className="flex items-center justify-between text-xs sm:text-[13px] font-semibold tracking-[0.16em] text-neutral-500 dark:text-neutral-400 uppercase border-b border-neutral-200 dark:border-white/10 pb-2.5 sm:pb-3">
                 <span>MÉTODOS DE INGRESO SOPORTADOS</span>
                 {showAccessMethods && (
                   <span className="lg:hidden text-[#3CC6D9] font-semibold animate-pulse">ACTIVO</span>
@@ -305,7 +305,7 @@ export function Products() {
                           isHighlighted ? "text-[#3CC6D9]" : "text-neutral-900 dark:text-white"
                         }`}
                       />
-                      <span className="text-[11px] sm:text-xs font-medium text-neutral-900 dark:text-white tracking-wider uppercase">
+                      <span className="text-xs sm:text-[13px] font-semibold text-neutral-900 dark:text-neutral-100 tracking-wider uppercase">
                         {method.label}
                       </span>
                     </button>
@@ -313,7 +313,7 @@ export function Products() {
                 })}
               </div>
 
-              <div className="text-[9px] sm:text-[10px] font-mono text-neutral-500 text-center pt-1 sm:pt-2">
+              <div className="text-[11px] sm:text-xs font-medium tracking-wider text-neutral-500 dark:text-neutral-400 text-center pt-1 sm:pt-2">
                 FIESTAS &middot; BODAS &middot; GIMNASIOS &middot; TIENDAS &middot; LOCALES
               </div>
             </div>
@@ -336,7 +336,7 @@ export function Products() {
 
         <div>
         <div className="max-w-3xl space-y-3 sm:space-y-4 relative z-10">
-          <span className="hidden lg:inline-block text-[11px] font-semibold tracking-[0.25em] text-neutral-500 uppercase">
+          <span className="hidden lg:inline-block text-xs lg:text-[13px] font-semibold tracking-[0.22em] text-neutral-500 dark:text-neutral-400 uppercase">
             03 &middot; Dispositivos a Medida
           </span>
 

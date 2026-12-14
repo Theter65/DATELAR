@@ -30,7 +30,7 @@ export function Navbar() {
             <a
               key={link.label}
               href={link.href}
-              className="text-xs font-medium tracking-[0.16em] text-neutral-600 dark:text-neutral-400 transition hover:text-neutral-900 dark:hover:text-neutral-100"
+              className="text-xs lg:text-[13px] font-medium tracking-[0.15em] text-neutral-600 dark:text-neutral-400 transition hover:text-neutral-900 dark:hover:text-neutral-100"
             >
               {link.label}
             </a>
@@ -43,7 +43,7 @@ export function Navbar() {
           <div className="hidden lg:flex items-center">
             <a
               href="#contacto"
-              className="rounded-none border border-neutral-300 dark:border-white/30 bg-transparent px-4 py-2 text-xs font-semibold tracking-[0.15em] text-neutral-800 dark:text-neutral-100 transition hover:border-neutral-900 dark:hover:border-neutral-100 hover:bg-neutral-900 dark:hover:bg-neutral-100 hover:text-neutral-50 dark:hover:text-neutral-900 uppercase"
+              className="rounded-none border border-neutral-300 dark:border-white/30 bg-transparent px-4 py-2 text-xs lg:text-[13px] font-semibold tracking-[0.15em] text-neutral-800 dark:text-neutral-100 transition hover:border-neutral-900 dark:hover:border-neutral-100 hover:bg-neutral-900 dark:hover:bg-neutral-100 hover:text-neutral-50 dark:hover:text-neutral-900 uppercase"
             >
               CONTACTO
             </a>

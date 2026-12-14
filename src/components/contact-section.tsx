@@ -54,7 +54,7 @@ export function ContactSection() {
         {/* Left Column: Título limpio + botones de redes sociales (sin textos ni viñetas extra) */}
         <div className="space-y-5 sm:space-y-6 lg:col-span-5">
           <div className="space-y-3 sm:space-y-4">
-            <span className="hidden lg:inline-block text-[11px] font-semibold tracking-[0.25em] text-neutral-500 uppercase">
+            <span className="hidden lg:inline-block text-xs lg:text-[13px] font-semibold tracking-[0.22em] text-neutral-500 dark:text-neutral-400 uppercase">
               06 &middot; Consulta Directa
             </span>
 
@@ -68,7 +68,7 @@ export function ContactSection() {
               href={SOCIAL_LINKS.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-neutral-900 dark:text-white transition"
+              className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs sm:text-sm font-medium text-neutral-900 dark:text-neutral-100 transition"
             >
               <span className="inline-flex items-center gap-2">
                 <InstagramIcon className="h-4 w-4" />
@@ -81,7 +81,7 @@ export function ContactSection() {
               href={SOCIAL_LINKS.facebook}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-neutral-900 dark:text-white transition"
+              className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs sm:text-sm font-medium text-neutral-900 dark:text-neutral-100 transition"
             >
               <span className="inline-flex items-center gap-2">
                 <FacebookIcon className="h-4 w-4" />
@@ -94,7 +94,7 @@ export function ContactSection() {
               href={SOCIAL_LINKS.tiktok}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-neutral-900 dark:text-white transition"
+              className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs sm:text-sm font-medium text-neutral-900 dark:text-neutral-100 transition"
             >
               <span className="inline-flex items-center gap-2">
                 <TiktokIcon className="h-4 w-4" />
@@ -107,7 +107,7 @@ export function ContactSection() {
               href={SOCIAL_LINKS.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-neutral-900 dark:text-white transition"
+              className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs sm:text-sm font-medium text-neutral-900 dark:text-neutral-100 transition"
             >
               <span className="inline-flex items-center gap-2">
                 <LinkedinIcon className="h-4 w-4" />
@@ -120,7 +120,7 @@ export function ContactSection() {
               href={SOCIAL_LINKS.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-neutral-900 dark:text-white transition"
+              className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs sm:text-sm font-medium text-neutral-900 dark:text-neutral-100 transition"
             >
               <span className="inline-flex items-center gap-2">
                 <GithubIcon className="h-4 w-4" />
@@ -131,7 +131,7 @@ export function ContactSection() {
 
             <Link
               href="/contacto"
-              className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-neutral-900 dark:text-white transition"
+              className="min-h-[44px] border border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-neutral-950 hover:border-neutral-400 dark:hover:border-white/30 px-3.5 py-2.5 flex items-center justify-between text-xs sm:text-sm font-medium text-neutral-900 dark:text-neutral-100 transition"
             >
               <span className="inline-flex items-center gap-2">
                 <Nfc className="h-4 w-4" />
@@ -182,7 +182,7 @@ export function ContactSection() {
             >
               <div className="grid gap-4 sm:gap-6 sm:grid-cols-2">
                 <div className="space-y-1.5 sm:space-y-2">
-                  <label className="text-[11px] font-mono tracking-wider text-neutral-600 dark:text-neutral-400 uppercase">
+                  <label className="text-xs sm:text-[13px] font-semibold tracking-wider text-neutral-600 dark:text-neutral-400 uppercase">
                     NOMBRE O EMPRESA *
                   </label>
                   <input
@@ -196,7 +196,7 @@ export function ContactSection() {
                 </div>
 
                 <div className="space-y-1.5 sm:space-y-2">
-                  <label className="text-[11px] font-mono tracking-wider text-neutral-600 dark:text-neutral-400 uppercase">
+                  <label className="text-xs sm:text-[13px] font-semibold tracking-wider text-neutral-600 dark:text-neutral-400 uppercase">
                     CORREO ELECTRÓNICO *
                   </label>
                   <input
@@ -212,7 +212,7 @@ export function ContactSection() {
 
               <div className="grid gap-4 sm:gap-6 sm:grid-cols-2">
                 <div className="space-y-1.5 sm:space-y-2">
-                  <label className="text-[11px] font-mono tracking-wider text-neutral-600 dark:text-neutral-400 uppercase">
+                  <label className="text-xs sm:text-[13px] font-semibold tracking-wider text-neutral-600 dark:text-neutral-400 uppercase">
                     TELÉFONO // WHATSAPP *
                   </label>
                   <input
@@ -226,7 +226,7 @@ export function ContactSection() {
                 </div>
 
                 <div className="space-y-1.5 sm:space-y-2">
-                  <label className="text-[11px] font-mono tracking-wider text-neutral-600 dark:text-neutral-400 uppercase">
+                  <label className="text-xs sm:text-[13px] font-semibold tracking-wider text-neutral-600 dark:text-neutral-400 uppercase">
                     SERVICIO DE INTERÉS
                   </label>
                   <select
@@ -251,7 +251,7 @@ export function ContactSection() {
               </div>
 
               <div className="space-y-1.5 sm:space-y-2">
-                <label className="text-[11px] font-mono tracking-wider text-neutral-600 dark:text-neutral-400 uppercase">
+                <label className="text-xs sm:text-[13px] font-semibold tracking-wider text-neutral-600 dark:text-neutral-400 uppercase">
                   DETALLE DE LA CONSULTA *
                 </label>
                 <textarea

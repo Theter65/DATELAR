@@ -43,7 +43,7 @@ export function BrandLogo({ className = "", size = 28, showText = true }: BrandL
       </svg>
 
       {showText && (
-        <span className="text-sm font-semibold tracking-[0.25em] text-neutral-900 dark:text-white uppercase">
+        <span className="text-sm sm:text-base font-bold tracking-[0.22em] text-neutral-900 dark:text-neutral-100 uppercase">
           DATELAR
         </span>
       )}
